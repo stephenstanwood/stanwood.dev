@@ -14,7 +14,6 @@ import {
   teamMascot,
   isLive,
   isPostponedLike,
-  getGameDayLabel,
   fitHeroLines,
   formatGameTime,
   initSportsApp,
@@ -23,10 +22,13 @@ import {
   scoreToPercent,
   parseScore,
   getAwayHome,
-  ESPN_SPORTS_BASE,
+  fetchEspnScoreboard,
+  TIMEZONE,
 } from "./sportsCore";
 import { safeGet } from "./localStorage";
 import { clamp } from "./math";
+import { isoDateInTz } from "./dateFormat";
+import { MS_PER_DAY } from "./time";
 
 // ── MLB-specific types ──
 
@@ -49,7 +51,6 @@ interface MLBSituation {
 
 // ── MLB-specific constants ──
 
-const API_URL = `${ESPN_SPORTS_BASE}/baseball/mlb/scoreboard`;
 const MAX_WATCH_SCORE = 400;
 const CLOSENESS_PENALTY = 15;
 const EXTRA_INNINGS_MULTIPLIER = 3.5;
@@ -293,8 +294,9 @@ function statusLabel(status: Status | undefined): string {
   return detail;
 }
 
-function formatFirstPitch(dateStr: string): string {
-  return formatGameTime(dateStr, true);
+function formatFirstPitch(game: Game, zoneLabel: string): string {
+  if (game.competitions?.[0]?.timeValid === false) return "Time TBD";
+  return formatGameTime(game.date!, true) + " " + zoneLabel;
 }
 
 /** National broadcaster for the hero card, falling back to the streaming default. */
@@ -441,8 +443,7 @@ function renderGameRow(game: Game, rank: number, isPreGame: boolean, watchPct?: 
   const homeAbbrStr = teamAbbr(home);
 
   const showScores = !isPreGame;
-  const firstPitch = isPreGame ? formatFirstPitch(game.date!) : "";
-  const statusText = isPreGame ? firstPitch + " PT" : statusLabel(status);
+  const statusText = isPreGame ? formatFirstPitch(game, "PT") : statusLabel(status);
 
   const awayScoreStyle = scoreColorStyle(awayNum, homeNum, showScores, 8);
   const homeScoreStyle = scoreColorStyle(homeNum, awayNum, showScores, 8);
@@ -473,7 +474,7 @@ function renderNoGames(events: Game[]): string {
     const best = scheduled[0].game;
     const comp = best.competitions?.[0];
     const { away, home } = getAwayHome(comp?.competitors || []);
-    const time = formatFirstPitch(best.date!);
+    const time = formatFirstPitch(best, "pacific");
     const network = heroNetwork(comp!);
 
     return `
@@ -484,7 +485,7 @@ function renderNoGames(events: Game[]): string {
           <div class="hero-line hl-team">${teamMascot(away)}</div>
           <div class="hero-line">versus the</div>
           <div class="hero-line hl-team">${teamMascot(home)}</div>
-          <div class="hero-line hl-time">${esc(time)} pacific</div>
+          <div class="hero-line hl-time">${esc(time)}</div>
           <div class="hero-line">on <span class="hl-network">${esc(network)}</span></div>
           ${renderRecordsLine(away, home)}
         </div>
@@ -668,7 +669,7 @@ function render(allEvents: Game[]): void {
   const events = allEvents.filter((e) => !isPostponedLike(e));
 
   const liveGames = events.filter((e) => isLive(e.competitions?.[0]?.status));
-  const dayLabel = getGameDayLabel(events);
+  const dayLabel = "Today's Games";
 
   if (liveGames.length === 0) {
     content.innerHTML =
@@ -719,11 +720,33 @@ function highlightFavorites(): void {
   });
 }
 
-// ── Public init ──
+// ── Scoreboard and init ──
+
+export async function fetchMlbSlate(now: Date): Promise<{ events: Game[] }> {
+  const day = isoDateInTz(now, TIMEZONE);
+  const nextDay = new Date(Date.parse(day + "T00:00:00Z") + MS_PER_DAY).toISOString().slice(0, 10);
+
+  // ESPN can list a late Pacific start on the following scoreboard date.
+  const [today, tomorrow] = await Promise.all([
+    fetchEspnScoreboard<Game>("baseball/mlb", day.replaceAll("-", "")),
+    fetchEspnScoreboard<Game>("baseball/mlb", nextDay.replaceAll("-", "")),
+  ]);
+
+  const events = [...today.events, ...tomorrow.events].filter((game) => {
+    if (!game.date) return false;
+    // For a TBD start, ESPN's placeholder carries the scheduled date only.
+    const gameDay = game.competitions?.[0]?.timeValid === false
+      ? game.date.slice(0, 10)
+      : isoDateInTz(game.date, TIMEZONE);
+    return gameDay === day;
+  });
+  return { events };
+}
 
 export function init(): void {
   (window as unknown as Record<string, unknown>).__mlbHighlight = highlightFavorites;
-  initSportsApp(API_URL, render, {
+  initSportsApp(fetchMlbSlate, render, {
+    timeZone: TIMEZONE,
     errorBtnId: "mlb-retry-btn",
     retryBtnStyle: "background:rgba(0,0,0,0.3);color:#fbbf24;border:1px solid rgba(255,255,255,0.1);cursor:pointer;",
   });
