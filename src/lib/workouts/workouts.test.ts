@@ -222,6 +222,16 @@ describe("window and grouping", () => {
     ]);
     expect(day.classes.map((item) => item.id)).toEqual(["stream"]);
   });
+
+  it("omits Aqua Fit while keeping other pool workouts at Courtside", () => {
+    const [day] = buildDays("2026-11-16", [
+      workout({ id: "aqua-fit", title: "Aqua Fit (3 Lanes)", startMin: 660, endMin: 710 }),
+      workout({ id: "aqua-fit-variant", title: "AquaFit", club: "clublg", startMin: 660, endMin: 710 }),
+      workout({ id: "masters", title: "Santa Clara Masters Swim", startMin: 720, endMin: 770 }),
+      workout({ id: "water-hiit", title: "Water HIIT", startMin: 735, endMin: 780 }),
+    ]);
+    expect(day.classes.map((item) => item.id)).toEqual(["masters", "water-hiit"]);
+  });
 });
 
 describe("Courtside feed", () => {

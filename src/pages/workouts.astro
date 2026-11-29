@@ -19,6 +19,7 @@ const SCHEDULE_URLS: Record<ClubKey, string> = {
   courtside: COURTSIDE_SCHEDULE_URL,
   clublg: CLUBLG_SCHEDULE_URL,
 };
+const VENUE_NAMES = { ...CLUB_NAMES, courtside: "Bay Club Courtside" };
 const CHILDCARE = {
   courtside: "https://bayclubconnect.com/childcare",
   clublg: "https://www.theclublg.com/kidsclub",
@@ -134,7 +135,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
                       {item.substitute && <span class="sub"> (sub)</span>}
                     </span>
                     <span class="where">
-                      <span class="club">{CLUB_NAMES[item.club]}</span>{item.room && `, ${item.room}`}
+                      <span class="club">{VENUE_NAMES[item.club]}</span>{item.room && `, ${item.room}`}
                     </span>
                     {item.tags.length > 0 && (
                       <span class="tags">
