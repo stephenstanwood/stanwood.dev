@@ -1,8 +1,7 @@
 /**
- * /workouts: the coming week of classes at Courtside and Club LG, today first. Weekday classes
- * start at 3 PM or later and finish by 5:30 PM; Saturday and Sunday classes start at 8 AM or later
- * and finish by noon. Same rules as Stephen's /workouts chat skill: cancelled classes are left
- * out, and a streamed copy folds into its in-person class as "Also virtual".
+ * /workouts: the coming week of classes at Courtside and Club LG, today first. Each class must
+ * fit entirely inside one of the day's windows. Cancelled classes are left out, and a streamed
+ * copy folds into its in-person class as "Also virtual".
  */
 
 import { toErrMsg } from "../apiHelpers";
@@ -11,15 +10,18 @@ import { addDaysIso, isWeekday, monthDayLabel, pacificClock, shortDateLabel, wee
 import { fetchClubLg, fetchCourtside } from "./sources";
 import type { ClubKey, DayWindow, ScheduleDay, SourceStatus, WorkoutClass, WorkoutSchedule } from "./types";
 
-/** Weekdays, 3:00 to 5:30 PM. */
-export const WEEKDAY_WINDOW: DayWindow = { startMin: 15 * 60, endMin: 17 * 60 + 30 };
+/** Weekdays, 10 AM to 1 PM and 3 to 5:30 PM. */
+export const WEEKDAY_WINDOWS: readonly DayWindow[] = [
+  { startMin: 10 * 60, endMin: 13 * 60 },
+  { startMin: 15 * 60, endMin: 17 * 60 + 30 },
+];
 /** Saturday and Sunday, 8:00 AM to noon. */
-export const WEEKEND_WINDOW: DayWindow = { startMin: 8 * 60, endMin: 12 * 60 };
+export const WEEKEND_WINDOWS: readonly DayWindow[] = [{ startMin: 8 * 60, endMin: 12 * 60 }];
 /** Today and the six days after it; one more day waits in reserve. */
 const DAYS_SHOWN = 7;
 
-export function windowFor(date: string): DayWindow {
-  return isWeekday(date) ? WEEKDAY_WINDOW : WEEKEND_WINDOW;
+function windowsFor(date: string): readonly DayWindow[] {
+  return isWeekday(date) ? WEEKDAY_WINDOWS : WEEKEND_WINDOWS;
 }
 
 /** `count` consecutive dates starting with `todayIso`. */
@@ -27,10 +29,11 @@ export function upcomingDates(todayIso: string, count: number): string[] {
   return Array.from({ length: count }, (_, offset) => addDaysIso(todayIso, offset));
 }
 
-/** The class fits entirely inside its day's window. */
+/** The class fits entirely inside one of its day's windows. */
 export function inWindow(item: Pick<WorkoutClass, "date" | "startMin" | "endMin">): boolean {
-  const { startMin, endMin } = windowFor(item.date);
-  return item.startMin >= startMin && item.endMin <= endMin && item.endMin > item.startMin;
+  return item.endMin > item.startMin && windowsFor(item.date).some(
+    ({ startMin, endMin }) => item.startMin >= startMin && item.endMin <= endMin,
+  );
 }
 
 /**
@@ -93,7 +96,7 @@ export function buildDays(todayIso: string, classes: WorkoutClass[]): ScheduleDa
       heading,
       // A weekday heading already names the day; "Today"/"Tomorrow" need it spelled out.
       dateLabel: heading === weekdayName(date) ? monthDayLabel(date) : shortDateLabel(date),
-      window: windowFor(date),
+      windows: windowsFor(date),
       extra: index === DAYS_SHOWN,
       classes: eligible.filter((item) => item.date === date).sort(byTime),
     };

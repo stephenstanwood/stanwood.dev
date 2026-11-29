@@ -1,9 +1,8 @@
 /**
- * Wording shared by the /workouts page and its live script. Type-only imports, so the script bundle
- * stays tiny. Times skip AM/PM: the page says weekdays are afternoons and weekends are mornings.
+ * Wording shared by the /workouts page and its live script.
  */
 
-import type { ClubKey } from "./types";
+import type { ClubKey, DayWindow } from "./types";
 
 const NOON = 12 * 60;
 
@@ -12,26 +11,20 @@ export const CLUB_NAMES: Record<ClubKey, string> = {
   clublg: "Club LG",
 };
 
-/** 990 → "4:30", 480 → "8:00". */
+/** 990 → "4:30 PM", 480 → "8:00 AM", 720 → "noon". */
 export function clockLabel(minutes: number): string {
-  const hour = Math.floor(minutes / 60) % 12 || 12;
-  return `${hour}:${String(minutes % 60).padStart(2, "0")}`;
-}
-
-/** When a class lets out: "5:20", or "noon". */
-export function endLabel(minutes: number): string {
-  return minutes === NOON ? "noon" : clockLabel(minutes);
-}
-
-/** A window edge as said aloud: 900 → "3", 1050 → "5:30", 720 → "noon". */
-function edgeWords(minutes: number): string {
   if (minutes === NOON) return "noon";
-  return minutes % 60 === 0 ? String(Math.floor(minutes / 60) % 12 || 12) : clockLabel(minutes);
+  const hour = Math.floor(minutes / 60) % 12 || 12;
+  const minute = String(minutes % 60).padStart(2, "0");
+  const period = minutes < NOON ? "AM" : "PM";
+  return `${hour}:${minute} ${period}`;
 }
 
-/** "3 and 5:30", "8 and noon". */
-export function windowWords(startMin: number, endMin: number): string {
-  return `${edgeWords(startMin)} and ${edgeWords(endMin)}`;
+/** "10 AM–1 PM", "8 AM–noon". */
+export function windowLabel({ startMin, endMin }: DayWindow): string {
+  const start = clockLabel(startMin).replace(":00 ", " ");
+  const end = clockLabel(endMin).replace(":00 ", " ");
+  return `${start}–${end}`;
 }
 
 const SMALL = [

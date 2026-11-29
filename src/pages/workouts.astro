@@ -1,14 +1,13 @@
 ---
-// Personal, unlisted: classes at Courtside and Club LG that finish by 5:30 PM on weekdays and by
-// noon on weekends. Rendered per request from both clubs' live schedules; the CDN keeps a copy for
-// five minutes.
+// Personal, unlisted: classes in the weekday and weekend windows at Courtside and Club LG.
+// Rendered from both clubs' live schedules with a five-minute CDN cache.
 export const prerender = false;
 
 import "@fontsource/young-serif/latin-400.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CLUB_NAMES, clockLabel, daySummary, endLabel, windowWords } from "../lib/workouts/labels";
+import { CLUB_NAMES, clockLabel, daySummary, windowLabel } from "../lib/workouts/labels";
 import { MODALITY_LABELS, type Modality } from "../lib/workouts/modality";
-import { WEEKDAY_WINDOW, WEEKEND_WINDOW, getWorkoutSchedule } from "../lib/workouts/schedule";
+import { WEEKDAY_WINDOWS, WEEKEND_WINDOWS, getWorkoutSchedule } from "../lib/workouts/schedule";
 import { CLUBLG_SCHEDULE_URL, COURTSIDE_SCHEDULE_URL } from "../lib/workouts/sources";
 import type { ClubKey, ScheduleDay } from "../lib/workouts/types";
 import { PACIFIC_TZ, formatHourMinuteInTz } from "../lib/dateFormat";
@@ -30,11 +29,12 @@ const MODALITY_ORDER: Modality[] = ["strength", "pilates", "yoga", "cardio", "co
 const onScreen = schedule.days.filter((day) => !day.extra).flatMap((day) => day.classes);
 const legend = MODALITY_ORDER.filter((modality) => onScreen.some((item) => item.modality === modality));
 
-const between = (day: ScheduleDay) => windowWords(day.window.startMin, day.window.endMin);
+const classHours = `Weekdays ${WEEKDAY_WINDOWS.map(windowLabel).join(" and ")}. Weekends ${WEEKEND_WINDOWS.map(windowLabel).join(" and ")}.`;
+const windowLabelsFor = (day: ScheduleDay) => day.windows.map(windowLabel).join(" or ");
 
 // Today's one-line summary (first paint; the script keeps it current through the day).
 function summaryFor(day: ScheduleDay): string {
-  if (day.classes.length === 0) return `Nothing between ${between(day)} today.`;
+  if (day.classes.length === 0) return `No classes during ${windowLabelsFor(day)} today.`;
   return daySummary(day.classes.map((item) => ({ start: item.startMin, name: item.title })), 0);
 }
 
@@ -44,7 +44,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 
 <BaseLayout
   title="Workouts — stanwood.dev"
-  description="Classes at Bay Club Courtside and The Club at Los Gatos that finish by 5:30 PM on weekdays and by noon on weekends, today first."
+  description={`Classes at Bay Club Courtside and The Club at Los Gatos. ${classHours}`}
   slug="workouts"
   favicon="/favicon-workouts.svg"
   themeColor="#e7f2f4"
@@ -59,14 +59,11 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 
     <header class="head">
       <h1>Workouts</h1>
-      <p>
-        Classes at Courtside and Club LG that end by {endLabel(WEEKDAY_WINDOW.endMin)} on weekdays and by
-        {endLabel(WEEKEND_WINDOW.endMin)} on weekends.
-      </p>
+      <p>Classes at Courtside and Club LG. {classHours}</p>
     </header>
 
     <p class="care">
-      <strong>Childcare</strong> runs 3–7 weekdays and 8–1 weekends at both clubs. Reserve at
+      <strong>Childcare</strong> at both clubs is open 10 AM–1 PM and 3–7 PM weekdays and 8 AM–1 PM weekends. Reserve at
       <a href={CHILDCARE.courtside} target="_blank" rel="noopener">Courtside</a> or
       <a href={CHILDCARE.clublg} target="_blank" rel="noopener">Club LG</a>.
     </p>
@@ -102,8 +99,8 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
         aria-labelledby={`day-${day.date}`}
         data-date={day.date}
         data-heading={day.heading}
-        data-window-end={day.window.endMin}
-        data-window-label={between(day)}
+        data-window-end={day.windows.at(-1)?.endMin}
+        data-window-label={windowLabelsFor(day)}
         data-extra={day.extra ? "" : undefined}
         hidden={day.extra}
       >
@@ -128,7 +125,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
                 <a href={item.url} target="_blank" rel="noopener">
                   <span class="time">
                     <span class="start">{clockLabel(item.startMin)}</span>
-                    <span class="end">to {endLabel(item.endMin)}</span>
+                    <span class="end">to {clockLabel(item.endMin)}</span>
                   </span>
                   <span class="info">
                     <span class="name">{item.title}</span>
@@ -153,7 +150,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
           </ol>
         ) : null}
         <p class="empty" data-day-empty hidden={day.classes.length > 0 || day.isToday}>
-          {failed.length === 2 ? "No schedule to show." : `Nothing between ${between(day)}.`}
+          {failed.length === 2 ? "No schedule to show." : `No classes during ${windowLabelsFor(day)}.`}
         </p>
       </section>
     ))}
@@ -177,7 +174,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 
 <script>
   // Keeps today current without pressure: classes that have ended drop away, the one under way
-  // is marked, and once today's window closes the reserve day keeps a full week on screen.
+  // is marked, and once today's classes are done the reserve day keeps a full week on screen.
   // Updates each minute.
   import { CLUB_NAMES, daySummary } from "../lib/workouts/labels";
 
@@ -214,8 +211,8 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
       return "No schedule to show.";
     }
     return selectedClub === "both"
-      ? `Nothing between ${day.dataset.windowLabel}.`
-      : `No ${CLUB_NAMES[selectedClub]} classes between ${day.dataset.windowLabel}.`;
+      ? `No classes during ${day.dataset.windowLabel}.`
+      : `No ${CLUB_NAMES[selectedClub]} classes during ${day.dataset.windowLabel}.`;
   }
 
   function update() {
@@ -514,7 +511,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
   }
   .cls a {
     display: grid;
-    grid-template-columns: 68px 1fr;
+    grid-template-columns: 6rem 1fr;
     gap: 14px;
     padding: 14px 16px;
     color: inherit;
@@ -540,6 +537,7 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
     color: var(--deep);
     font-variant-numeric: tabular-nums;
     line-height: 1.15;
+    white-space: nowrap;
   }
   .start {
     font-size: 19px;
@@ -655,7 +653,6 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
       margin-top: 44px;
     }
     .cls a {
-      grid-template-columns: 76px 1fr;
       gap: 18px;
       padding: 16px 20px;
     }

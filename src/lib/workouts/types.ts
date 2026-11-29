@@ -1,4 +1,4 @@
-/** Shared shapes for /workouts — weekday afternoon and weekend morning classes at two clubs. */
+/** Shared shapes for /workouts — weekday and weekend classes at two clubs. */
 
 import type { Modality } from "./modality";
 
@@ -60,9 +60,9 @@ export interface ScheduleDay {
   heading: string;
   /** e.g. "Fri, Nov 13" */
   dateLabel: string;
-  /** Weekday afternoon or weekend morning. */
-  window: DayWindow;
-  /** Rendered only once today's window has passed (keeps a full week on screen). */
+  /** The day's eligible windows, in chronological order. */
+  windows: readonly DayWindow[];
+  /** Rendered once today's classes are done (keeps a full week on screen). */
   extra: boolean;
   /** Cancelled classes are already left out. */
   classes: WorkoutClass[];

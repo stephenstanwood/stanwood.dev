@@ -11,9 +11,9 @@
   `LINKEDIN_TRACKER_DATABASE_URL`. Never commit contact exports or normalized
   person rows here; source and ingestion stay in the private `stoa.works` repo.
 
-- `/workouts` (noindex, out of the sitemap): Stephen's weekday 3:00–5:30 PM class board for
-  Bay Club Courtside + The Club at Los Gatos, today first, in a deliberately calm design, with a
-  "Childcare 3–7" note. Rendered per request from the clubs' own live sources
+- `/workouts` (noindex, out of the sitemap): Bay Club Courtside + The Club at Los Gatos classes
+  today first, weekdays 10 AM–1 PM and 3–5:30 PM, weekends 8 AM–noon, with shared childcare
+  hours. Rendered per request from the clubs' own live sources
   (`src/lib/workouts/`) and CDN-cached 5 minutes; no cron, no stored data. `?at=16:40`
   previews today's live states.
 
