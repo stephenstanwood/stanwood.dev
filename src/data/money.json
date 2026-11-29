@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T14:10:12.414Z",
+  "lastUpdated": "2026-11-29T20:10:14.764Z",
   "apiSpend": {
     "months": [
       {
@@ -544,50 +544,50 @@
       },
       {
         "month": "2026-11",
-        "collectedAt": "2026-11-29T14:10:12.414Z",
+        "collectedAt": "2026-11-29T20:10:14.764Z",
         "services": {
           "vercel": {
-            "totalCents": 9197,
+            "totalCents": 9326,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 7337
+                "cents": 7426
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 899
+                "cents": 915
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 574
+                "cents": 590
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 125
+                "cents": 127
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 99
+                "cents": 101
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 92
+                "cents": 93
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
-                "cents": 28
+                "cents": 29
               },
               {
                 "name": "Function Invocations",
-                "cents": 16
+                "cents": 17
+              },
+              {
+                "name": "Image Optimization Transformation",
+                "cents": 6
               },
               {
                 "name": "Blob Simple Operations",
                 "cents": 6
-              },
-              {
-                "name": "Image Optimization Transformation",
-                "cents": 5
               },
               {
                 "name": "Blob Storage Size",
