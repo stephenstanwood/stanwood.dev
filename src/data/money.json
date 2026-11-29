@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T20:10:12.290Z",
+  "lastUpdated": "2026-11-29T02:10:11.260Z",
   "apiSpend": {
     "months": [
       {
@@ -544,34 +544,34 @@
       },
       {
         "month": "2026-11",
-        "collectedAt": "2026-11-28T20:10:12.290Z",
+        "collectedAt": "2026-11-29T02:10:11.260Z",
         "services": {
           "vercel": {
-            "totalCents": 8994,
+            "totalCents": 9064,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 7192
+                "cents": 7239
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 878
+                "cents": 886
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 554
+                "cents": 559
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 121
+                "cents": 122
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 89
+                "cents": 97
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 89
+                "cents": 90
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
@@ -613,19 +613,19 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 10514,
+            "totalCents": 11475,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 7256
+                "cents": 7461
               },
               {
                 "name": "claude-opus-5-5",
-                "cents": 2021
+                "cents": 2699
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 1237
+                "cents": 1315
               }
             ],
             "note": "computed from API key token usage; skipped unpriced Anthropic tokens"
