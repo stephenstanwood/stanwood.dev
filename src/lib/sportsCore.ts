@@ -48,6 +48,7 @@ export interface Status {
 }
 
 export interface Competition {
+  timeValid?: boolean;
   competitors?: Competitor[];
   status?: Status;
   situation?: unknown;
@@ -355,14 +356,35 @@ export function fitHeroLines(): void {
   container.style.overflow = "hidden";
 }
 
+type ScoreboardSource = string | ((now: Date) => Promise<{ events: Game[] }>);
+
+interface SportsAppOptions {
+  errorBtnId?: string;
+  retryBtnStyle?: string;
+  timeZone?: string;
+}
+
+function setDateLabel(now: Date, timeZone?: string): void {
+  const dateLabel = document.getElementById("dateLabel");
+  if (dateLabel) {
+    dateLabel.textContent = now.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone,
+    }).toUpperCase();
+  }
+}
+
 /**
  * Standard fetch→render loop used by all sports engines.
  * Handles loading/content/error element visibility and retry button.
  */
 function createFetchLoop(
-  apiUrl: string,
+  source: ScoreboardSource,
   renderFn: (events: Game[]) => void,
-  opts: { errorBtnId?: string; retryBtnStyle?: string } = {},
+  opts: SportsAppOptions = {},
 ) {
   const errorBtnId = opts.errorBtnId || "retryBtn";
   let inFlight = false;
@@ -379,8 +401,11 @@ function createFetchLoop(
       retry.textContent = "RETRYING…";
     }
 
+    const now = new Date();
     try {
-      const { events } = await fetchScoreboard<Game>(apiUrl);
+      const { events } = await (typeof source === "string"
+        ? fetchScoreboard<Game>(source)
+        : source(now));
 
       loading.style.display = "none";
       errorEl.style.display = "none";
@@ -403,6 +428,7 @@ function createFetchLoop(
       `;
       document.getElementById(errorBtnId)?.addEventListener("click", fetchAndRender);
     } finally {
+      if (opts.timeZone) setDateLabel(now, opts.timeZone);
       inFlight = false;
     }
   }
@@ -414,23 +440,13 @@ function createFetchLoop(
  * Standard init: set date label, start polling, listen for resize.
  */
 export function initSportsApp(
-  apiUrl: string,
+  source: ScoreboardSource,
   renderFn: (events: Game[]) => void,
-  opts: { errorBtnId?: string; retryBtnStyle?: string } = {},
+  opts: SportsAppOptions = {},
 ): void {
-  const dateLabelEl = document.getElementById("dateLabel");
-  if (dateLabelEl) {
-    dateLabelEl.textContent = new Date()
-      .toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      })
-      .toUpperCase();
-  }
+  setDateLabel(new Date(), opts.timeZone);
 
-  const fetchAndRender = createFetchLoop(apiUrl, renderFn, opts);
+  const fetchAndRender = createFetchLoop(source, renderFn, opts);
   fetchAndRender();
   // Start polling, but skip when tab is hidden
   setInterval(() => {
