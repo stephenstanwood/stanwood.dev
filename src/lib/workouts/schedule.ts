@@ -19,6 +19,7 @@ export const WEEKDAY_WINDOWS: readonly DayWindow[] = [
 export const WEEKEND_WINDOWS: readonly DayWindow[] = [{ startMin: 8 * 60, endMin: 12 * 60 }];
 /** Today and the six days after it; one more day waits in reserve. */
 const DAYS_SHOWN = 7;
+const AQUA_FIT = /^aqua[\s-]*fit\b/i;
 
 function windowsFor(date: string): readonly DayWindow[] {
   return isWeekday(date) ? WEEKDAY_WINDOWS : WEEKEND_WINDOWS;
@@ -84,9 +85,11 @@ function dayHeading(date: string, todayIso: string): string {
  */
 export function buildDays(todayIso: string, classes: WorkoutClass[]): ScheduleDay[] {
   const dates = upcomingDates(todayIso, DAYS_SHOWN + 1);
-  // Cancellations go first, so a stream whose in-person twin was cancelled still shows.
+  // Filter before merging so a stream whose in-person twin was cancelled still shows.
   const eligible = mergeVirtualTwins(
-    classes.filter((item) => !item.cancelled && dates.includes(item.date) && inWindow(item)),
+    classes.filter(
+      (item) => !item.cancelled && !AQUA_FIT.test(item.title) && dates.includes(item.date) && inWindow(item),
+    ),
   );
   return dates.map((date, index) => {
     const heading = dayHeading(date, todayIso);
