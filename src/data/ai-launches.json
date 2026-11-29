@@ -1,5 +1,21 @@
 [
   {
+    "name": "OpenCode for iPhone and iPad",
+    "org": "Anomaly Innovations",
+    "date": "2026-11-28",
+    "type": "tool",
+    "summary": "Check on a coding session, send a prompt, or approve the next step from an iPhone or iPad. The free app requires iOS or iPadOS 26 and OpenCode V2 running on a computer or server.",
+    "url": "https://apps.apple.com/us/app/opencode/id6788226734"
+  },
+  {
+    "name": "Tripo Studio MCP",
+    "org": "Tripo",
+    "date": "2026-11-27",
+    "type": "tool",
+    "summary": "Turn a sketch or description into a textured 3D prop for a game using Claude Code, Codex, or Cursor. The connector uses your Studio credits, including those on the free plan.",
+    "url": "https://www.tripo3d.ai/blog/tripo-studio-mcp"
+  },
+  {
     "name": "v2.video",
     "org": "Agent Native",
     "date": "2026-11-27",
@@ -8,28 +24,12 @@
     "url": "https://github.com/agentnativeinc/v2"
   },
   {
-    "name": "GigaEdge Enhance",
-    "org": "Sber",
-    "date": "2026-11-27",
-    "type": "tool",
-    "summary": "Cut background noise in your app’s calls and recordings as people speak. The open-source kit runs in browsers and on iOS and Android, so audio can stay on the device.",
-    "url": "https://github.com/salute-developers/giga-edge-enhance"
-  },
-  {
     "name": "Ming-Image-0.2-Design",
     "org": "inclusionAI",
     "date": "2026-11-26",
     "type": "model",
     "summary": "Generate storefront banners or interface mockups with text in the image. Download the MIT-licensed weights, including a compressed version for ComfyUI.",
     "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
-  },
-  {
-    "name": "Pax",
-    "org": "Pydantic",
-    "date": "2026-11-25",
-    "type": "tool",
-    "summary": "Resume a Claude Code or Codex session in a terminal coding agent that lets you switch models. Install the open-source beta and connect an API key, a ChatGPT subscription, or GitHub Copilot.",
-    "url": "https://pydantic.dev/articles/pax-harness-beta"
   },
   {
     "name": "Install artifacts as apps",
