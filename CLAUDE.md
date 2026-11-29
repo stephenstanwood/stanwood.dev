@@ -16,15 +16,15 @@
   wired to the Samsung Q80C), `/money`, `/li`, `/lg`, `/workouts`. `/office` 301s to `/tv`.
 
 - `/workouts`: Stephen's class board for Bay Club Courtside + The Club at Los Gatos over
-  the coming week, today first: weekdays 3:00–5:30 PM and Saturday/Sunday 8:00 AM–noon
-  (a class must fit inside its day's window). Deliberately calm design (he found a loud
-  countdown version stressful) with a childcare note: 3–7 weekdays (his call: treat both
-  clubs as 3–7) and 8–1 weekends. Cancelled classes are simply left out, with no
+  the coming week, today first: weekdays 10 AM–1 PM and 3–5:30 PM, weekends 8 AM–noon
+  (a class must fit inside one window). Deliberately calm design (he found a loud
+  countdown version stressful) with shared childcare hours: weekdays 10 AM–1 PM and 3–7 PM,
+  weekends 8 AM–1 PM. Cancelled classes are simply left out, with no
   "Cancelled:" note, and Club LG's "*Elements Required*" gets no tag (he has met it); both
   were his calls on 2026-11-13. Rendered per request from
   the clubs' own live sources (`src/lib/workouts/`; Bay Club's classes JSON, Club LG's
-  Mindbody widget payload) and CDN-cached 5 minutes; no cron, no stored data. Filtering
-  rules match the `/workouts` chat skill. `?at=16:40` previews today's live states.
+  Mindbody widget payload) and CDN-cached 5 minutes; no cron, no stored data. `?at=16:40`
+  previews today's live states.
 
 - Private ScatosSwip house browsing: `/lg`, signed household profiles with
   `SCATOS_PASSWORD`, state in `SCATOS_DATABASE_URL` (`scatosswip` schema).

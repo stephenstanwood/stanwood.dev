@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { cleanClubLgName, cleanCourtsideTitle, displayName, isAdultGroupClass, isCalledOff } from "./clean";
 import { pacificClock, parseInstant } from "./clock";
 import { extractFlightPayload, parseFlightRows, resolveRefs } from "./flight";
-import { clockLabel, countWord, daySummary, endLabel, windowWords } from "./labels";
+import { clockLabel, countWord, daySummary, windowLabel } from "./labels";
 import { modalityOf } from "./modality";
-import { WEEKDAY_WINDOW, WEEKEND_WINDOW, buildDays, inWindow, mergeVirtualTwins, upcomingDates } from "./schedule";
+import { WEEKDAY_WINDOWS, WEEKEND_WINDOWS, buildDays, inWindow, mergeVirtualTwins, upcomingDates } from "./schedule";
 import { extractClubLgClasses, normalizeClubLg, normalizeCourtside } from "./sources";
 import type { WorkoutClass } from "./types";
 
@@ -100,13 +100,12 @@ describe("clock and labels", () => {
     expect(start && pacificClock(start)).toEqual({ date: "2026-11-12", minutes: 16 * 60 + 30 });
   });
 
-  it("labels times without AM/PM, and noon as noon", () => {
-    expect(clockLabel(990)).toBe("4:30");
-    expect(clockLabel(480)).toBe("8:00");
-    expect(endLabel(1050)).toBe("5:30");
-    expect(endLabel(12 * 60)).toBe("noon");
-    expect(windowWords(WEEKDAY_WINDOW.startMin, WEEKDAY_WINDOW.endMin)).toBe("3 and 5:30");
-    expect(windowWords(WEEKEND_WINDOW.startMin, WEEKEND_WINDOW.endMin)).toBe("8 and noon");
+  it("labels times with AM/PM and spells out noon", () => {
+    expect(clockLabel(990)).toBe("4:30 PM");
+    expect(clockLabel(480)).toBe("8:00 AM");
+    expect(clockLabel(12 * 60)).toBe("noon");
+    expect(WEEKDAY_WINDOWS.map(windowLabel)).toEqual(["10 AM–1 PM", "3 PM–5:30 PM"]);
+    expect(WEEKEND_WINDOWS.map(windowLabel)).toEqual(["8 AM–noon"]);
   });
 
   it("spells out counts that open a sentence", () => {
@@ -120,11 +119,11 @@ describe("clock and labels", () => {
 
   it("summarizes what's left today", () => {
     const at = (start: number, name = "Barre") => ({ start, name });
-    expect(daySummary([at(990), at(990)], 0)).toBe("Two classes, all at 4:30.");
+    expect(daySummary([at(990), at(990)], 0)).toBe("Two classes, all at 4:30 PM.");
     expect(daySummary([at(480), at(510), ...Array(21).fill(at(600))], 0)).toBe(
-      "Twenty-three classes, the first at 8:00.",
+      "Twenty-three classes, the first at 8:00 AM.",
     );
-    expect(daySummary([at(600, "Sweat60")], 2)).toBe("One more: Sweat60 at 10:00.");
+    expect(daySummary([at(600, "Sweat60")], 2)).toBe("One more: Sweat60 at 10:00 AM.");
     expect(daySummary([], 3)).toBe("Nothing else starts today.");
   });
 
@@ -135,8 +134,14 @@ describe("clock and labels", () => {
 });
 
 describe("window and grouping", () => {
-  it("weekdays: allows a 5:30 finish but not a later one, and nothing before 3", () => {
+  it("weekdays: requires the entire class to fit inside either window", () => {
     const monday = "2026-11-16";
+    expect(inWindow({ date: monday, startMin: 600, endMin: 650 })).toBe(true);
+    expect(inWindow({ date: monday, startMin: 720, endMin: 780 })).toBe(true);
+    expect(inWindow({ date: monday, startMin: 599, endMin: 650 })).toBe(false);
+    expect(inWindow({ date: monday, startMin: 720, endMin: 781 })).toBe(false);
+    expect(inWindow({ date: monday, startMin: 780, endMin: 830 })).toBe(false);
+    expect(inWindow({ date: monday, startMin: 750, endMin: 930 })).toBe(false);
     expect(inWindow({ date: monday, startMin: 990, endMin: 1050 })).toBe(true);
     expect(inWindow({ date: monday, startMin: 1005, endMin: 1080 })).toBe(false);
     expect(inWindow({ date: monday, startMin: 885, endMin: 935 })).toBe(false);
@@ -170,6 +175,7 @@ describe("window and grouping", () => {
       workout({ id: "late", date: "2026-11-13", startMin: 1005, endMin: 1080 }),
       workout({ id: "b", date: "2026-11-13", startMin: 990, endMin: 1040 }),
       workout({ id: "a", date: "2026-11-13", startMin: 930, endMin: 980 }),
+      workout({ id: "fri-midday", date: "2026-11-13", startMin: 720, endMin: 780 }),
       workout({ id: "sat-am", date: "2026-11-14", startMin: 540, endMin: 590 }),
       workout({ id: "sat-pm", date: "2026-11-14", startMin: 990, endMin: 1040 }),
       workout({ id: "sun-noon", date: "2026-11-15", startMin: 660, endMin: 720 }),
@@ -185,11 +191,11 @@ describe("window and grouping", () => {
       ["Thursday", "Nov 19", false],
       ["Friday", "Nov 20", true],
     ]);
-    expect(days[0].classes.map((item) => item.id)).toEqual(["a", "b"]);
+    expect(days[0].classes.map((item) => item.id)).toEqual(["fri-midday", "a", "b"]);
     expect(days[1].classes.map((item) => item.id)).toEqual(["sat-am"]);
-    expect(days[1].window).toEqual(WEEKEND_WINDOW);
+    expect(days[1].windows).toEqual(WEEKEND_WINDOWS);
     expect(days[2].classes.map((item) => item.id)).toEqual(["sun-noon"]);
-    expect(days[3].window).toEqual(WEEKDAY_WINDOW);
+    expect(days[3].windows).toEqual(WEEKDAY_WINDOWS);
     expect(days[5].classes).toEqual([]);
   });
 
@@ -206,7 +212,7 @@ describe("window and grouping", () => {
       "Saturday",
     ]);
     expect(days.map((day) => day.extra)).toEqual([false, false, false, false, false, false, false, true]);
-    expect(days[0].window).toEqual(WEEKEND_WINDOW);
+    expect(days[0].windows).toEqual(WEEKEND_WINDOWS);
   });
 
   it("keeps a stream whose in-person twin was cancelled", () => {
