@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T07:10:12.453Z",
+  "lastUpdated": "2026-11-29T14:10:12.414Z",
   "apiSpend": {
     "months": [
       {
@@ -544,34 +544,34 @@
       },
       {
         "month": "2026-11",
-        "collectedAt": "2026-11-29T07:10:12.453Z",
+        "collectedAt": "2026-11-29T14:10:12.414Z",
         "services": {
           "vercel": {
-            "totalCents": 9148,
+            "totalCents": 9197,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 7304
+                "cents": 7337
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 893
+                "cents": 899
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 567
+                "cents": 574
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 124
+                "cents": 125
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 98
+                "cents": 99
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 91
+                "cents": 92
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
