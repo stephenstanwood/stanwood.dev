@@ -58,10 +58,21 @@ const DATE_LABEL = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 const MONTH_DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const WEEKDAY_SHORT = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
 
 /** "Monday" */
 export function weekdayName(iso: string): string {
   return WEEKDAY_LONG.format(isoToUtcNoon(iso));
+}
+
+/** "Mon" */
+export function weekdayShort(iso: string): string {
+  return WEEKDAY_SHORT.format(isoToUtcNoon(iso));
+}
+
+/** 30 for "2026-11-30". */
+export function dayOfMonth(iso: string): number {
+  return Number(iso.slice(8, 10));
 }
 
 /** "Fri, Nov 13" */

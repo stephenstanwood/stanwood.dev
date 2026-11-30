@@ -5,9 +5,18 @@ export const prerender = false;
 
 import "@fontsource/young-serif/latin-400.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CLUB_NAMES, clockLabel, daySummary, windowLabel } from "../lib/workouts/labels";
+import { dayOfMonth, weekdayShort } from "../lib/workouts/clock";
+import {
+  CLUB_NAMES,
+  clockLabel,
+  clockParts,
+  daySummary,
+  endLabel,
+  windowLabel,
+  windowName,
+} from "../lib/workouts/labels";
 import { MODALITY_LABELS, type Modality } from "../lib/workouts/modality";
-import { WEEKDAY_WINDOWS, WEEKEND_WINDOWS, getWorkoutSchedule } from "../lib/workouts/schedule";
+import { WEEKDAY_WINDOWS, WEEKEND_WINDOWS, getWorkoutSchedule, slotsByWindow } from "../lib/workouts/schedule";
 import { CLUBLG_SCHEDULE_URL, COURTSIDE_SCHEDULE_URL } from "../lib/workouts/sources";
 import type { ClubKey, ScheduleDay } from "../lib/workouts/types";
 import { PACIFIC_TZ, formatHourMinuteInTz } from "../lib/dateFormat";
@@ -19,7 +28,6 @@ const SCHEDULE_URLS: Record<ClubKey, string> = {
   courtside: COURTSIDE_SCHEDULE_URL,
   clublg: CLUBLG_SCHEDULE_URL,
 };
-const VENUE_NAMES = { ...CLUB_NAMES, courtside: "Bay Club Courtside" };
 const CHILDCARE = {
   courtside: "https://bayclubconnect.com/childcare",
   clublg: "https://www.theclublg.com/kidsclub",
@@ -39,8 +47,15 @@ function summaryFor(day: ScheduleDay): string {
   return daySummary(day.classes.map((item) => ({ start: item.startMin, name: item.title })), 0);
 }
 
+const classesWord = (count: number) => (count === 1 ? "class" : "classes");
 const rowId = (id: string) => `c-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
+const days = schedule.days.map((day) => ({ ...day, groups: slotsByWindow(day) }));
+const clubChoices: [string, string][] = [
+  ["both", "Both"],
+  ["courtside", CLUB_NAMES.courtside],
+  ["clublg", CLUB_NAMES.clublg],
+];
 ---
 
 <BaseLayout
@@ -59,33 +74,57 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
     <a href="/" class="retro-back">← stanwood.dev</a>
 
     <header class="head">
-      <h1>Workouts</h1>
-      <p>Classes at Courtside and Club LG. {classHours}</p>
+      <div class="head-title">
+        <h1>Workouts</h1>
+        <p class="lede">
+          This week’s classes at <strong>Bay Club Courtside</strong> and <strong>The Club at Los Gatos</strong>, today
+          first.
+        </p>
+      </div>
+
+      <div class="head-tools">
+        <search class="club-filter" aria-label="Filter classes by club" data-club-filter hidden>
+          <fieldset>
+            <legend class="sr-only">Show classes at</legend>
+            <div class="club-options">
+              {clubChoices.map(([value, label]) => (
+                <div class="club-option">
+                  <input class="sr-only" type="radio" name="club" id={`club-${value}`} value={value} checked={value === "both"} />
+                  <label for={`club-${value}`}>
+                    {value !== "both" && <span class:list={["club-key", `c-${value}`]} aria-hidden="true"></span>}
+                    {label}
+                  </label>
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        </search>
+
+        <p class="care">
+          <strong>Childcare</strong> at both clubs runs 10 AM–1 PM and 3–7 PM weekdays, 8 AM–1 PM weekends.
+          Reserve at <a href={CHILDCARE.courtside} target="_blank" rel="noopener">Courtside</a> or
+          <a href={CHILDCARE.clublg} target="_blank" rel="noopener">Club LG</a>.
+        </p>
+      </div>
     </header>
 
-    <p class="care">
-      <strong>Childcare</strong> at both clubs is open 10 AM–1 PM and 3–7 PM weekdays and 8 AM–1 PM weekends. Reserve at
-      <a href={CHILDCARE.courtside} target="_blank" rel="noopener">Courtside</a> or
-      <a href={CHILDCARE.clublg} target="_blank" rel="noopener">Club LG</a>.
-    </p>
-
-    <search class="club-filter" aria-label="Filter classes by club" data-club-filter hidden>
-      <fieldset>
-        <legend class="sr-only">Show classes at</legend>
-        <div class="club-options">
-          {[
-            ["both", "Both"],
-            ["courtside", CLUB_NAMES.courtside],
-            ["clublg", CLUB_NAMES.clublg],
-          ].map(([value, label]) => (
-            <div class="club-option">
-              <input class="sr-only" type="radio" name="club" id={`club-${value}`} value={value} checked={value === "both"} />
-              <label for={`club-${value}`}>{label}</label>
-            </div>
-          ))}
-        </div>
-      </fieldset>
-    </search>
+    <nav class="week" aria-label="Jump to a day" data-week>
+      <ol>
+        {days.map((day) => (
+          <li class:list={["wk", { "is-today": day.isToday }]} data-wk={day.date} hidden={day.extra}>
+            <a href={`#d-${day.date}`}>
+              <span class="wk-day">
+                <span class="wk-dow">{day.isToday && <span class="sr-only">Today, </span>}{weekdayShort(day.date)}</span>
+                <span class="wk-num">{dayOfMonth(day.date)}</span>
+              </span>
+              <span class="wk-count">
+                <span data-wk-count>{day.classes.length}</span><span class="wk-unit" data-wk-unit> {classesWord(day.classes.length)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
 
     {failed.map((club) => (
       <p class="alert" role="status" data-source-club={club}>
@@ -94,62 +133,88 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
       </p>
     ))}
 
-    {schedule.days.map((day) => (
+    {days.map((day) => (
       <section
         class:list={["day", { "is-today": day.isToday }]}
+        id={`d-${day.date}`}
         aria-labelledby={`day-${day.date}`}
         data-date={day.date}
-        data-heading={day.heading}
         data-window-end={day.windows.at(-1)?.endMin}
         data-window-label={windowLabelsFor(day)}
         data-extra={day.extra ? "" : undefined}
         hidden={day.extra}
       >
-        <h2 class="day-head" id={`day-${day.date}`}>
-          {day.heading}
-          <span class="day-date">{day.dateLabel}</span>
-        </h2>
-        {day.isToday && <p class="day-summary" data-day-summary aria-live="polite" aria-atomic="true">{summaryFor(day)}</p>}
+        <div class="day-head">
+          <h2 id={`day-${day.date}`}>
+            {day.heading}
+            <span class="day-date">{day.dateLabel}</span>
+          </h2>
+          {day.isToday && <p class="day-summary" data-day-summary aria-live="polite" aria-atomic="true">{summaryFor(day)}</p>}
+        </div>
 
-        {day.classes.length > 0 ? (
-          <ol class="classes">
-            {day.classes.map((item) => (
-              <li
-                class:list={["cls", `m-${item.modality}`]}
-                id={rowId(item.id)}
-                data-start={item.startMin}
-                data-end={item.endMin}
-                data-name={item.title}
-                data-club={item.club}
-                data-modality={item.modality}
-              >
-                <a href={item.url} target="_blank" rel="noopener">
-                  <span class="time">
-                    <span class="start">{clockLabel(item.startMin)}</span>
-                    <span class="end">to {clockLabel(item.endMin)}</span>
-                  </span>
-                  <span class="info">
-                    <span class="name">{item.title}</span>
-                    <span class="who">
-                      {item.instructor ?? "Instructor not listed"}
-                      {item.substitute && <span class="sub"> (sub)</span>}
-                    </span>
-                    <span class="where">
-                      <span class="club">{VENUE_NAMES[item.club]}</span>{item.room && `, ${item.room}`}
-                    </span>
-                    {item.tags.length > 0 && (
-                      <span class="tags">
-                        {item.tags.map((tag) => <span class:list={["tag", tag.kind]}>{tag.label}</span>)}
-                      </span>
-                    )}
-                    <span class="state" data-state hidden></span>
-                  </span>
-                  <span class="sr-only"> Opens the {CLUB_NAMES[item.club]} schedule.</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        ) : null}
+        <div class="day-card" data-day-card hidden={day.classes.length === 0}>
+          {day.groups.map(({ window, slots }) => (
+            <div class="win" data-win hidden={slots.length === 0}>
+              <h3 class="win-head">
+                <span class="win-name">{windowName(window)}</span>
+                <span class="win-range">{windowLabel(window)}</span>
+              </h3>
+              <ol class="slots">
+                {slots.map((slot) => {
+                  const [digits, period] = clockParts(slot.startMin);
+                  return (
+                    <li class="slot" data-slot>
+                      <p class="slot-time" aria-hidden="true">
+                        <span class="slot-digits">{digits}</span>
+                        {period && <span class="slot-ap">{period}</span>}
+                      </p>
+                      <ul class="slot-classes">
+                        {slot.classes.map((item) => (
+                          <li
+                            class:list={["cls", `m-${item.modality}`]}
+                            id={rowId(item.id)}
+                            data-start={item.startMin}
+                            data-end={item.endMin}
+                            data-name={item.title}
+                            data-club={item.club}
+                            data-modality={item.modality}
+                          >
+                            <a href={item.url} target="_blank" rel="noopener">
+                              <span class="sr-only">{clockLabel(item.startMin)} to {clockLabel(item.endMin)}: </span>
+                              <span class="name">{item.title}</span>
+                              <span class="end" aria-hidden="true">to {endLabel(item.startMin, item.endMin)}</span>
+                              <span class="meta">
+                                <span class:list={["club", `c-${item.club}`]}>{CLUB_NAMES[item.club]}</span>{" "}
+                                {item.room && (
+                                  <span class="room">
+                                    {item.room}
+                                    <span class="sep" aria-hidden="true">{" ·"}</span>
+                                  </span>
+                                )}{" "}
+                                <span class:list={["who", { unlisted: !item.instructor }]}>
+                                  {item.instructor ?? "Instructor not listed"}
+                                  {item.substitute && <span class="sub"> (sub)</span>}
+                                </span>
+                              </span>
+                              {item.tags.length > 0 && (
+                                <span class="tags">
+                                  {item.tags.map((tag) => <span class:list={["tag", `t-${tag.kind}`]}>{tag.label}</span>)}
+                                </span>
+                              )}
+                              <span class="state" data-state hidden></span>
+                              <span class="sr-only"> Opens the {CLUB_NAMES[item.club]} schedule.</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
+
         <p class="empty" data-day-empty hidden={day.classes.length > 0 || day.isToday}>
           {failed.length === 2 ? "No schedule to show." : `No classes during ${windowLabelsFor(day)}.`}
         </p>
@@ -174,9 +239,9 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 </BaseLayout>
 
 <script>
-  // Keeps today current without pressure: classes that have ended drop away, the one under way
-  // is marked, and once today's classes are done the reserve day keeps a full week on screen.
-  // Updates each minute.
+  // Keeps the board current without pressure: classes that have ended drop away, the one under
+  // way is marked, the week strip counts what's left, and once today's classes are done the
+  // reserve day keeps a full week on screen. Updates each minute.
   import { CLUB_NAMES, daySummary } from "../lib/workouts/labels";
 
   const TZ = "America/Los_Angeles";
@@ -202,9 +267,14 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
   }
 
   const root = document.querySelector<HTMLElement>("[data-workouts]");
+  const week = root?.querySelector<HTMLElement>("[data-week]");
   type ClubFilter = "both" | "courtside" | "clublg";
   const STORAGE_KEY = "workouts-club";
   let selectedClub: ClubFilter = "both";
+
+  const startOf = (row: HTMLElement) => Number(row.dataset.start);
+  const endOf = (row: HTMLElement) => Number(row.dataset.end);
+  const isShown = (row: HTMLElement) => !row.hidden && !row.classList.contains("is-over");
 
   function emptyMessage(day: HTMLElement) {
     const unavailable = (root?.dataset.unavailable ?? "").split(",").filter(Boolean);
@@ -216,26 +286,45 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
       : `No ${CLUB_NAMES[selectedClub]} classes during ${day.dataset.windowLabel}.`;
   }
 
+  /** Marks today's finished and under-way classes; true once nothing is left to start or finish. */
+  function markToday(today: HTMLElement, minutes: number): boolean {
+    const rows = [...today.querySelectorAll<HTMLElement>(".cls")];
+    let underway = 0;
+    for (const row of rows) {
+      const over = endOf(row) <= minutes;
+      const live = startOf(row) <= minutes && !over;
+      if (live) underway++;
+      row.classList.toggle("is-over", over);
+      row.classList.toggle("is-underway", live);
+      const state = row.querySelector<HTMLElement>("[data-state]");
+      if (state) {
+        state.hidden = !live;
+        state.textContent = live ? "Under way now" : "";
+      }
+    }
+    return (
+      minutes >= Number(today.dataset.windowEnd) ||
+      (rows.length > 0 && rows.every((row) => startOf(row) <= minutes) && underway === 0)
+    );
+  }
+
+  function summarizeToday(today: HTMLElement, minutes: number, over: boolean) {
+    const summary = today.querySelector<HTMLElement>("[data-day-summary]");
+    if (!summary) return;
+    const rows = [...today.querySelectorAll<HTMLElement>(".cls")].filter((row) => !row.hidden);
+    if (!rows.length) {
+      summary.textContent = emptyMessage(today);
+    } else if (over || rows.every((row) => endOf(row) <= minutes)) {
+      summary.textContent = "That’s it for today.";
+    } else {
+      const upcoming = rows.filter((row) => startOf(row) > minutes);
+      const next = upcoming.map((row) => ({ start: startOf(row), name: row.dataset.name ?? "" }));
+      summary.textContent = daySummary(next, rows.length - upcoming.length);
+    }
+  }
+
   function update() {
     if (!root) return;
-    root.querySelectorAll<HTMLElement>(".day").forEach((day) => {
-      const rows = [...day.querySelectorAll<HTMLElement>(".cls")];
-      rows.forEach((row) => {
-        row.hidden = selectedClub !== "both" && row.dataset.club !== selectedClub;
-      });
-      const hasClasses = rows.some((row) => !row.hidden);
-      const list = day.querySelector<HTMLElement>(".classes");
-      if (list) list.hidden = !hasClasses;
-      const empty = day.querySelector<HTMLElement>("[data-day-empty]");
-      if (empty) {
-        empty.hidden = hasClasses || day.classList.contains("is-today");
-        empty.textContent = emptyMessage(day);
-      }
-    });
-    root.querySelectorAll<HTMLElement>("[data-source-club]").forEach((alert) => {
-      alert.hidden = selectedClub !== "both" && alert.dataset.sourceClub !== selectedClub;
-    });
-
     const now = pacificNow();
     if (now.date !== root.dataset.today) {
       // Rendered on an earlier day: fetch a fresh copy (the query string skips the CDN copy).
@@ -248,51 +337,79 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
     }
 
     const today = root.querySelector<HTMLElement>(".day.is-today");
-    if (!today) return;
-    const windowEnd = Number(today.dataset.windowEnd);
-    const allRows = [...today.querySelectorAll<HTMLElement>(".cls")];
-    let underwayCount = 0;
-    for (const row of allRows) {
-      const start = Number(row.dataset.start);
-      const end = Number(row.dataset.end);
-      const over = end <= now.minutes;
-      const underway = start <= now.minutes && !over;
-      if (underway) underwayCount++;
-      row.classList.toggle("is-over", over);
-      row.classList.toggle("is-underway", underway);
-      const state = row.querySelector<HTMLElement>("[data-state]");
-      if (state) {
-        state.hidden = !underway;
-        state.textContent = underway ? "Under way now" : "";
-      }
-    }
-    const rows = allRows.filter((row) => !row.hidden);
-    const selectedOver = rows.length > 0 && rows.every((row) => Number(row.dataset.end) <= now.minutes);
-    const list = today.querySelector<HTMLElement>(".classes");
-    if (list) list.hidden = !rows.length || selectedOver;
-    const upcoming = rows.filter((row) => Number(row.dataset.start) > now.minutes);
-    const started = rows.length - upcoming.length;
-    const over = now.minutes >= windowEnd || (
-      allRows.length > 0 && allRows.every((row) => Number(row.dataset.start) <= now.minutes) && underwayCount === 0
-    );
-    today.classList.toggle("is-done", over);
+    const todayOver = today ? markToday(today, now.minutes) : false;
 
-    const summary = today.querySelector<HTMLElement>("[data-day-summary]");
-    if (summary) {
-      if (!rows.length) {
-        summary.textContent = emptyMessage(today);
-      } else if (over || selectedOver) {
-        summary.textContent = "That’s it for today.";
-      } else {
-        const next = upcoming.map((row) => ({ start: Number(row.dataset.start), name: row.dataset.name ?? "" }));
-        summary.textContent = daySummary(next, started);
-      }
-    }
+    root.querySelectorAll<HTMLElement>(".day").forEach((day) => {
+      const isToday = day === today;
+      const rows = [...day.querySelectorAll<HTMLElement>(".cls")];
+      for (const row of rows) row.hidden = selectedClub !== "both" && row.dataset.club !== selectedClub;
 
+      day.querySelectorAll<HTMLElement>("[data-slot]").forEach((slot) => {
+        const shown = [...slot.querySelectorAll<HTMLElement>(".cls")].filter(isShown);
+        slot.hidden = shown.length === 0;
+        slot.classList.toggle("is-underway", shown.length > 0 && shown.every((row) => row.classList.contains("is-underway")));
+      });
+      day.querySelectorAll<HTMLElement>("[data-win]").forEach((win) => {
+        win.hidden = !win.querySelector("[data-slot]:not([hidden])");
+      });
+
+      const left = isToday && todayOver ? 0 : rows.filter(isShown).length;
+      const card = day.querySelector<HTMLElement>("[data-day-card]");
+      if (card) card.hidden = left === 0;
+      const empty = day.querySelector<HTMLElement>("[data-day-empty]");
+      if (empty) {
+        empty.hidden = left > 0 || isToday;
+        empty.textContent = emptyMessage(day);
+      }
+
+      const chip = week?.querySelector<HTMLElement>(`[data-wk="${day.dataset.date}"]`);
+      if (chip) {
+        chip.hidden = day.hasAttribute("data-extra") && !todayOver;
+        chip.classList.toggle("is-zero", left === 0);
+        const count = chip.querySelector<HTMLElement>("[data-wk-count]");
+        const unit = chip.querySelector<HTMLElement>("[data-wk-unit]");
+        if (count) count.textContent = String(left);
+        if (unit) unit.textContent = left === 1 ? " class" : " classes";
+      }
+    });
+
+    if (today) summarizeToday(today, now.minutes, todayOver);
     // Once today is over, the reserve day keeps a full week on the page.
     root.querySelectorAll<HTMLElement>("[data-extra]").forEach((section) => {
-      section.hidden = !over;
+      section.hidden = !todayOver;
     });
+    root.querySelectorAll<HTMLElement>("[data-source-club]").forEach((alert) => {
+      alert.hidden = selectedClub !== "both" && alert.dataset.sourceClub !== selectedClub;
+    });
+    queueSpy();
+  }
+
+  // The week strip follows the scroll: the day under the strip is the highlighted one.
+  let spyQueued = false;
+  function spy() {
+    spyQueued = false;
+    if (!root || !week) return;
+    const line = week.getBoundingClientRect().bottom + 24;
+    const visible = [...root.querySelectorAll<HTMLElement>(".day:not([hidden])")];
+    let current = visible[0];
+    for (const day of visible) {
+      if (day.getBoundingClientRect().top > line) break;
+      current = day;
+    }
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = visible.at(-1) ?? current;
+    week.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+      if (link.closest<HTMLElement>("[data-wk]")?.dataset.wk === current?.dataset.date) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+  function queueSpy() {
+    if (spyQueued) return;
+    spyQueued = true;
+    requestAnimationFrame(spy);
   }
 
   try {
@@ -318,6 +435,8 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
   const filter = root?.querySelector<HTMLElement>("[data-club-filter]");
   if (filter) filter.hidden = false;
   setInterval(update, 60_000);
+  window.addEventListener("scroll", queueSpy, { passive: true });
+  window.addEventListener("resize", queueSpy);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden || !root) return;
     if (Date.now() - Date.parse(root.dataset.generated ?? "") > STALE_MS) location.reload();
@@ -327,31 +446,39 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 
 <style is:global>
   :root {
-    --wo-canvas: #fbfcfc;
+    --wo-canvas: #f6f9fa;
     --wo-sky: #e7f2f4;
-    --wo-ink: #1f2a33;
-    --wo-muted: #63707a;
-    --wo-line: #e4eaed;
+    --wo-ink: #1b2731;
+    --wo-muted: #56636d;
+    --wo-line: #dce4e8;
+    --wo-hair: #e9eef1;
     --wo-card: #ffffff;
-    --wo-accent: #2c7c87;
+    --wo-accent: #22707c;
+    --wo-club: #1d4257;
   }
   html {
-    scroll-padding-top: 24px;
+    scroll-padding-top: 92px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     margin: 0;
     color: var(--wo-ink);
-    background: linear-gradient(180deg, var(--wo-sky) 0, var(--wo-canvas) 420px) no-repeat, var(--wo-canvas);
+    background: linear-gradient(180deg, var(--wo-sky) 0, var(--wo-canvas) 380px) no-repeat, var(--wo-canvas);
     font-family: "Cabin Variable", "Cabin", system-ui, sans-serif;
   }
-  /* Class-type tints: a soft fill and a deeper shade for text on it. */
-  .m-strength { --tint: #fbe3da; --deep: #a2462e; }
-  .m-pilates { --tint: #e2e7fb; --deep: #3d4e9f; }
-  .m-yoga { --tint: #dcefe2; --deep: #2c6b48; }
-  .m-cardio { --tint: #fbefc8; --deep: #7a590c; }
-  .m-court { --tint: #e7f1cc; --deep: #4f6419; }
-  .m-swim { --tint: #d7eef2; --deep: #1d6676; }
-  .m-other { --tint: #eceff1; --deep: #4a5560; }
+  /* Class-type colors (bumper plates, then court and pool): a rail for the row, a soft fill and a
+     deeper shade. */
+  .m-strength { --rail: #e2795a; --tint: #fbe3da; --deep: #9c412a; }
+  .m-pilates { --rail: #7489e0; --tint: #e2e7fb; --deep: #3d4e9f; }
+  .m-yoga { --rail: #5fae7f; --tint: #dcefe2; --deep: #2c6b48; }
+  .m-cardio { --rail: #e3b53a; --tint: #fbefc8; --deep: #735308; }
+  .m-court { --rail: #93b440; --tint: #e7f1cc; --deep: #4a5e17; }
+  .m-swim { --rail: #45a3b5; --tint: #d7eef2; --deep: #1d6676; }
+  .m-other { --rail: #a3adb5; --tint: #eceff1; --deep: #4a5560; }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -369,32 +496,44 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 <style>
   .wo {
     --serif: "Young Serif", Georgia, serif;
-    width: min(100% - 32px, 640px);
+    width: min(100% - 24px, 1120px);
     margin: 0 auto;
-    padding: 18px 0 56px;
+    padding: 10px 0 56px;
+  }
+  .wo [hidden] {
+    display: none !important;
   }
 
+  /* Header */
   .head {
-    margin: 30px 0 22px;
+    display: grid;
+    gap: 14px;
+    margin: 10px 4px 16px;
   }
   .head h1 {
     margin: 0;
-    font: 400 clamp(40px, 10vw, 54px) / 1.05 var(--serif);
-    letter-spacing: -0.01em;
+    font: 400 clamp(42px, 11vw, 66px) / 1 var(--serif);
+    letter-spacing: -0.015em;
   }
-  .head p {
+  .lede {
+    max-width: 36em;
     margin: 10px 0 0;
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.5;
     color: var(--wo-muted);
+    text-wrap: pretty;
+  }
+  .lede strong {
+    font-weight: 650;
+    color: var(--wo-ink);
+  }
+  .head-tools {
+    display: grid;
+    gap: 10px;
+    align-content: start;
   }
 
-  .wo [hidden] {
-    display: none;
-  }
-  .club-filter {
-    margin-top: 22px;
-  }
+  /* Club filter */
   .club-filter fieldset {
     min-inline-size: 0;
     margin: 0;
@@ -404,60 +543,151 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
   .club-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    padding: 4px;
+    gap: 3px;
+    padding: 3px;
     border: 1px solid var(--wo-line);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.72);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.8);
   }
   .club-option label {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-block-size: 48px;
+    gap: 7px;
+    min-block-size: 44px;
     padding-inline: 6px;
     border-radius: 11px;
     color: var(--wo-muted);
-    font-size: 1rem;
+    font-size: 15.5px;
     font-weight: 650;
     cursor: pointer;
   }
   .club-option label:hover {
+    color: var(--wo-ink);
     background: var(--wo-sky);
   }
   .club-option input:checked + label {
     color: #fff;
-    background: var(--wo-accent);
-    box-shadow: 0 1px 3px rgba(31, 42, 51, 0.12);
+    background: var(--wo-ink);
   }
   .club-option input:focus-visible + label {
-    outline: 2px solid var(--wo-ink);
+    outline: 2px solid var(--wo-accent);
     outline-offset: 2px;
   }
+  /* The same solid/outlined marks the class rows use for each club. */
+  .club-key {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+  }
+  .club-key.c-courtside {
+    background: currentColor;
+  }
 
-  /* A quiet reminder, not a card. */
   .care {
     margin: 0;
-    padding: 11px 15px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.72);
+    padding: 10px 14px;
     border: 1px solid var(--wo-line);
-    font-size: 15px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 14.5px;
     line-height: 1.5;
     color: var(--wo-muted);
+    text-wrap: pretty;
   }
   .care strong {
-    color: var(--wo-ink);
     font-weight: 650;
+    color: var(--wo-ink);
   }
   .care a {
-    color: var(--wo-accent);
     font-weight: 650;
+    color: var(--wo-accent);
     text-underline-offset: 2px;
   }
 
+  /* Week strip */
+  .week {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 -12px;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--wo-line);
+    background: rgba(246, 249, 250, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .week ol {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wk a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    color: var(--wo-ink);
+    text-decoration: none;
+  }
+  .wk a:hover {
+    background: #fff;
+  }
+  .wk-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .wk-dow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wo-muted);
+  }
+  .wk.is-today .wk-dow {
+    color: var(--wo-accent);
+  }
+  .wk-num {
+    font: 400 19px/1.05 var(--serif);
+  }
+  .wk-count {
+    font-size: 11.5px;
+    font-weight: 650;
+    line-height: 1;
+    color: var(--wo-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .wk-unit {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .wk.is-zero .wk-count {
+    opacity: 0.6;
+  }
+  .wk a[aria-current] {
+    color: #fff;
+    background: var(--wo-ink);
+  }
+  .wk a[aria-current] :is(.wk-dow, .wk-count) {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
   .alert {
-    margin: 18px 0 0;
+    margin: 16px 0 0;
     padding: 12px 16px;
     border-radius: 14px;
     background: #fff4e5;
@@ -473,155 +703,270 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 
   /* Days */
   .day {
-    margin-top: 32px;
-  }
-  .day[hidden] {
-    display: none;
+    margin-top: 24px;
   }
   .day-head {
     display: flex;
-    align-items: baseline;
     flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin: 0 4px 10px;
+  }
+  .day-head h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     gap: 2px 10px;
-    margin: 0 0 12px 4px;
-    font: 400 27px/1.15 var(--serif);
+    margin: 0;
+    font: 400 28px/1.15 var(--serif);
   }
   .day-date {
-    font: 600 15px/1 "Cabin Variable", "Cabin", sans-serif;
+    font: 650 14.5px/1 "Cabin Variable", "Cabin", sans-serif;
     color: var(--wo-muted);
   }
   .day-summary {
-    margin: -4px 0 12px 4px;
-    font-size: 16px;
-    line-height: 1.45;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--wo-muted);
+  }
+  .day-card {
+    overflow: hidden;
+    border: 1px solid var(--wo-line);
+    border-radius: 18px;
+    background: var(--wo-card);
+    box-shadow: 0 1px 2px rgba(27, 39, 49, 0.04), 0 8px 20px -14px rgba(27, 39, 49, 0.16);
+  }
+
+  /* Windows (midday, afternoon, morning) */
+  .win:not([hidden]) ~ .win:not([hidden]) {
+    border-top: 1px solid var(--wo-line);
+  }
+  .win-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    padding: 11px 14px 3px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--wo-accent);
+  }
+  .win-range {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
     color: var(--wo-muted);
   }
 
-  .classes {
+  /* Start times, each with the classes that begin then */
+  .slots {
+    margin: 0;
+    padding: 0 0 4px;
     list-style: none;
+  }
+  .slot {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 6px;
+    padding: 6px 4px 6px 12px;
+  }
+  .slot:not([hidden]) ~ .slot:not([hidden]) {
+    border-top: 1px solid var(--wo-hair);
+  }
+  .slot-time {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding-top: 8px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .slot-digits {
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+  .slot-ap {
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--wo-muted);
+  }
+  .slot.is-underway .slot-time {
+    opacity: 0.5;
+  }
+  .slot-classes {
+    display: grid;
     margin: 0;
     padding: 0;
-    background: var(--wo-card);
-    border: 1px solid var(--wo-line);
-    border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(31, 42, 51, 0.04);
-    overflow: hidden;
+    list-style: none;
   }
-  .cls:not([hidden]):not(.is-over) ~ .cls:not([hidden]):not(.is-over) a {
-    border-top: 1px solid var(--wo-line);
-  }
+
+  /* Class rows */
   .cls a {
+    position: relative;
     display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 14px;
-    padding: 14px 16px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name end"
+      "meta meta"
+      "tags tags"
+      "state state";
+    column-gap: 10px;
+    padding: 7px 8px 8px 13px;
+    border-radius: 10px;
     color: inherit;
     text-decoration: none;
   }
+  .cls a::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--rail);
+  }
   .cls a:hover {
-    background: #f6f9fa;
+    background: #f3f7f8;
   }
   .cls a:hover .name {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
-
-  .time {
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 9px 4px 8px;
-    border-radius: 14px;
-    background: var(--tint);
-    color: var(--deep);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-  .start {
-    font-size: 19px;
-    font-weight: 700;
-  }
-  .end {
-    font-size: 12.5px;
-    font-weight: 600;
-    opacity: 0.85;
-  }
-
-  .info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    padding-top: 2px;
-  }
   .name {
-    font-size: 17.5px;
+    grid-area: name;
+    font-size: 16.5px;
     font-weight: 650;
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
-  .who {
-    font-size: 15px;
-  }
-  .sub {
+  .end {
+    grid-area: end;
+    padding-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
     color: var(--wo-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  .where {
+  /* Club, room and instructor as one line of text that wraps between the room and the instructor. */
+  .meta {
+    grid-area: meta;
+    margin-top: 3px;
     font-size: 14px;
+    line-height: 1.55;
     color: var(--wo-muted);
+  }
+  .sep {
+    color: #97a3ab;
+  }
+  .who {
+    white-space: nowrap;
+  }
+  .who.unlisted {
+    font-style: italic;
   }
   .club {
-    font-weight: 650;
-    color: var(--wo-ink);
+    display: inline-flex;
+    align-items: center;
+    height: 19px;
+    margin-right: 2px;
+    padding: 1px 6px 0;
+    vertical-align: 1px;
+    border: 1.5px solid var(--wo-club);
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .club.c-courtside {
+    color: #fff;
+    background: var(--wo-club);
+  }
+  .club.c-clublg {
+    color: var(--wo-club);
+    background: #fff;
   }
   .tags {
+    grid-area: tags;
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
     margin-top: 6px;
   }
   .tag {
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1;
-    padding: 5px 9px;
+    padding: 4px 8px;
     border-radius: 999px;
-    border: 1px solid var(--wo-line);
-    color: var(--wo-muted);
-    background: #fff;
+    background: #eff3f5;
+    color: #46535d;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+  }
+  .t-heated {
+    background: #fdece2;
+    color: #8f3f1b;
+  }
+  .t-full {
+    background: #fbe7e4;
+    color: #93311f;
+  }
+  .t-fee,
+  .t-spots,
+  .t-booking,
+  .t-prereq {
+    background: #fbf1d6;
+    color: #6a4f07;
+  }
+  .t-free,
+  .t-popup {
+    background: #e2f2e7;
+    color: #285f40;
+  }
+  .t-virtual {
+    background: #ebeefb;
+    color: #39498f;
   }
   .state {
-    margin-top: 4px;
-    font-size: 14px;
-    font-weight: 650;
+    grid-area: state;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--wo-accent);
-  }
-  .state[hidden] {
-    display: none;
   }
 
   /* Live states */
-  .cls.is-over,
-  .is-done .classes,
-  .is-done .empty {
+  .cls.is-over {
     display: none;
   }
-  .cls.is-underway :is(.time, .name, .who, .where, .tags) {
+  .cls.is-underway :is(.name, .end, .meta, .tags) {
     opacity: 0.55;
   }
 
   .empty {
-    margin: 10px 0 0 4px;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed #cdd7dc;
+    border-radius: 16px;
     font-size: 15px;
     line-height: 1.45;
     color: var(--wo-muted);
   }
 
   .foot {
-    margin-top: 40px;
+    margin-top: 36px;
     font-size: 13.5px;
     line-height: 1.55;
     color: var(--wo-muted);
@@ -633,29 +978,150 @@ const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
     color: inherit;
   }
   .legend {
-    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 6px 16px;
     margin: 0;
     padding: 0;
+    list-style: none;
   }
   .legend-item {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--tint);
-    color: var(--deep);
-    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
     font-weight: 650;
+  }
+  .legend-item::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    border-radius: 4px;
+    background: var(--rail);
   }
 
   @media (min-width: 720px) {
+    .wo {
+      width: min(100% - 48px, 1120px);
+    }
     .head {
-      margin-top: 44px;
+      margin: 26px 0 22px;
+    }
+    .week {
+      margin: 0 -8px;
+      padding: 8px;
+    }
+    .wk a {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px 10px;
+      padding: 9px 6px;
+    }
+    .wk-day {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .wk-dow {
+      font-size: 11.5px;
+    }
+    .wk-num {
+      font-size: 20px;
+    }
+    .wk-count {
+      flex-basis: 100%;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .wk-unit {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+    .day {
+      margin-top: 30px;
+    }
+    .day-head h2 {
+      font-size: 32px;
+    }
+    .slot {
+      grid-template-columns: 64px minmax(0, 1fr);
+      padding-inline: 18px 12px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+      align-items: end;
+      column-gap: 48px;
+    }
+
+    /* Wide screens line each class up in columns: class, club, room, instructor, end. */
+    .slot {
+      grid-template-columns: 96px minmax(0, 1fr);
+      padding-inline: 22px 14px;
+    }
+    .slot-time {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 5px;
+      padding-top: 11px;
+    }
+    .slot-digits {
+      font-size: 18px;
+    }
+    .slot-ap {
+      margin-top: 0;
     }
     .cls a {
-      gap: 18px;
-      padding: 16px 20px;
+      grid-template-columns: minmax(0, 2.4fr) 92px minmax(0, 1.5fr) minmax(0, 1.3fr) 72px;
+      grid-template-areas:
+        "name club room who end"
+        "tags . . . ."
+        "state . . . .";
+      align-items: baseline;
+      column-gap: 16px;
+      padding: 9px 12px 9px 16px;
+    }
+    .meta {
+      display: contents;
+    }
+    .club {
+      grid-area: club;
+      justify-self: start;
+      height: 21px;
+      padding-inline: 7px;
+      font-size: 11px;
+    }
+    .room {
+      grid-area: room;
+    }
+    .who {
+      grid-area: who;
+    }
+    .sep {
+      display: none;
+    }
+    .end {
+      text-align: right;
+    }
+  }
+
+  @media print {
+    .week,
+    .club-filter,
+    .retro-back {
+      display: none !important;
+    }
+    .day-card {
+      box-shadow: none;
+    }
+    .slot {
+      break-inside: avoid;
     }
   }
 </style>

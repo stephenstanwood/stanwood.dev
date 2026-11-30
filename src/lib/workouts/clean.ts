@@ -50,7 +50,9 @@ export function cleanCourtsideTitle(raw: string): { title: string; tags: ClassTa
   title = title
     .replace(/[™®©]/g, "")
     .replace(/\s*\|\s*/g, ": ")
-    .replace(/\s+-\s+/g, ": ");
+    .replace(/\s+-\s+/g, ": ")
+    // A level range typed with a stray space: "Intermediate- Advanced" → "Intermediate-Advanced".
+    .replace(/(\p{L})-\s+(?=\p{L})/gu, "$1-");
   title = normalizeClassWhitespace(title).replace(EDGE_PUNCTUATION, "");
   return { title, tags };
 }

@@ -19,7 +19,9 @@
   the coming week, today first: weekdays 10 AM–1 PM and 3–5:30 PM, weekends 8 AM–noon
   (a class must fit inside one window). Deliberately calm design (he found a loud
   countdown version stressful) with shared childcare hours: weekdays 10 AM–1 PM and 3–7 PM,
-  weekends 8 AM–1 PM. Cancelled classes are simply left out, with no
+  weekends 8 AM–1 PM. A sticky week strip jumps between days; each day is a timetable by
+  window and start time, every class carries a club chip (solid Courtside, outlined Club LG),
+  and wide screens line classes up in columns (2026-11-30 redesign). Cancelled classes are simply left out, with no
   "Cancelled:" note, and Club LG's "*Elements Required*" gets no tag (he has met it); both
   were his calls on 2026-11-13. Rendered per request from
   the clubs' own live sources (`src/lib/workouts/`; Bay Club's classes JSON, Club LG's

@@ -13,7 +13,8 @@
 
 - `/workouts` (noindex, out of the sitemap): Bay Club Courtside + The Club at Los Gatos classes
   today first, weekdays 10 AM–1 PM and 3–5:30 PM, weekends 8 AM–noon, with shared childcare
-  hours. Rendered per request from the clubs' own live sources
+  hours. A sticky week strip, a timetable per day by window and start time, and a club chip
+  on every class (solid Courtside, outlined Club LG). Rendered per request from the clubs' own live sources
   (`src/lib/workouts/`) and CDN-cached 5 minutes; no cron, no stored data. `?at=16:40`
   previews today's live states.
 
