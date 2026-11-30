@@ -1,7 +1,7 @@
 # stanwood.dev
 
 ## Architecture
-- Astro 5 + Vercel + React + Tailwind v4
+- Astro + Vercel + React + Tailwind v4
 - Shared layout: `src/layouts/BaseLayout.astro`
 - Shared sports engine: `src/lib/sportsCore.ts` + `src/styles/sports.css`
 - ESPN API integration for MLB GameRank
@@ -25,12 +25,12 @@
 
 ## Rules
 - NBA Now links to https://nbanow.app (external) — leave NBA Now page alone
-- See `.claude/projects/*/memory/nbanow-sync.md` for nbanow.app sync instructions
+- nbanow.app sync instructions: `~/.claude/projects/-Users-stephenstanwood-My-Drive-stanwood-dev--claude-worktrees-jovial-solomon/memory/nbanow-sync.md`
 - Project pages get the "more from stanwood.dev" footer band via `src/components/ExploreMore.astro` (rendered by BaseLayout). New project pages: add entries to its TILES + RELATED maps.
 
 ## Scheduled jobs (run on Mac Mini)
 - `dev.stanwood.scatosswip-refresh` (launchd, 4:45 AM Pacific) — official LGHS boundary first, then live listing collection and atomic publication to private Postgres. Installed at `~/.local/share/scatosswip`; verify `~/.local/state/scatosswip/latest-run.json`. No daily git commits.
 - `dev.stanwood.big-inning-sync` (launchd, 11:15 AM Pacific) — checks the MLB Big Inning schedule via Puppeteer; publishes valid changes from an isolated worktree. Verified seasonal absence preserves the saved schedule. Canonical source, tests and installation: `scripts/big-inning-sync/README.md`; runtime: `~/scripts/big-inning-sync` on Mini. Receipt: `~/.local/state/big-inning-sync/latest-run.json`.
 
-## Scheduled tasks (run via Claude desktop app on the laptop)
+## Driverless page maintenance
 - Driverless maintenance: the current page renders `src/data/driverless/guide.ts` through `src/components/driverless/DriverlessDashboard.tsx`. Maintain its concise, sourced and dated Waymo availability/safety snapshot, including comparison limits. The old `src/data/driverless/data.ts` is no longer rendered; do not restore retired dashboard panels. Any refresh should open a sourced PR for review (no auto-merge).
