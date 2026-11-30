@@ -106,6 +106,30 @@ export function buildDays(todayIso: string, classes: WorkoutClass[]): ScheduleDa
   });
 }
 
+export interface ClassSlot {
+  startMin: number;
+  classes: WorkoutClass[];
+}
+
+export interface WindowSlots {
+  window: DayWindow;
+  slots: ClassSlot[];
+}
+
+/** A day's classes by window, then by start time, for the timetable (classes arrive sorted). */
+export function slotsByWindow(day: Pick<ScheduleDay, "windows" | "classes">): WindowSlots[] {
+  return day.windows.map((window) => {
+    const slots: ClassSlot[] = [];
+    for (const item of day.classes) {
+      if (item.startMin < window.startMin || item.endMin > window.endMin) continue;
+      const last = slots.at(-1);
+      if (last?.startMin === item.startMin) last.classes.push(item);
+      else slots.push({ startMin: item.startMin, classes: [item] });
+    }
+    return { window, slots };
+  });
+}
+
 function settledStatus(result: PromiseSettledResult<unknown>, club: ClubKey): SourceStatus {
   if (result.status === "fulfilled") return { ok: true };
   console.warn(`[workouts] ${club} schedule unavailable`, result.reason);

@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { cleanClubLgName, cleanCourtsideTitle, displayName, isAdultGroupClass, isCalledOff } from "./clean";
-import { pacificClock, parseInstant } from "./clock";
+import { dayOfMonth, pacificClock, parseInstant, weekdayShort } from "./clock";
 import { extractFlightPayload, parseFlightRows, resolveRefs } from "./flight";
-import { clockLabel, countWord, daySummary, windowLabel } from "./labels";
+import { clockLabel, clockParts, countWord, daySummary, endLabel, windowLabel, windowName } from "./labels";
 import { modalityOf } from "./modality";
-import { WEEKDAY_WINDOWS, WEEKEND_WINDOWS, buildDays, inWindow, mergeVirtualTwins, upcomingDates } from "./schedule";
+import {
+  WEEKDAY_WINDOWS,
+  WEEKEND_WINDOWS,
+  buildDays,
+  inWindow,
+  mergeVirtualTwins,
+  slotsByWindow,
+  upcomingDates,
+} from "./schedule";
 import { extractClubLgClasses, normalizeClubLg, normalizeCourtside } from "./sources";
 import type { WorkoutClass } from "./types";
 
@@ -46,6 +54,10 @@ describe("names and titles", () => {
       tags: [{ kind: "booking", label: "Booking required" }],
     });
     expect(cleanCourtsideTitle("Les Mills CORE™").title).toBe("Les Mills CORE");
+    expect(cleanCourtsideTitle("Pilates Reformer | Intermediate- Advanced Prep $").title).toBe(
+      "Pilates Reformer: Intermediate-Advanced Prep",
+    );
+    expect(cleanCourtsideTitle("Pre-Masters Swim").title).toBe("Pre-Masters Swim");
   });
 
   it("pulls heat, prerequisites and pop-ups out of Club LG names", () => {
@@ -106,6 +118,31 @@ describe("clock and labels", () => {
     expect(clockLabel(12 * 60)).toBe("noon");
     expect(WEEKDAY_WINDOWS.map(windowLabel)).toEqual(["10 AM–1 PM", "3 PM–5:30 PM"]);
     expect(WEEKEND_WINDOWS.map(windowLabel)).toEqual(["8 AM–noon"]);
+  });
+
+  it("splits start times for the timetable column", () => {
+    expect(clockParts(600)).toEqual(["10:00", "AM"]);
+    expect(clockParts(990)).toEqual(["4:30", "PM"]);
+    expect(clockParts(12 * 60)).toEqual(["Noon", ""]);
+  });
+
+  it("drops AM/PM from an end time in the same half of the day", () => {
+    expect(endLabel(600, 650)).toBe("10:50");
+    expect(endLabel(990, 1040)).toBe("5:20");
+    expect(endLabel(720, 770)).toBe("12:50");
+    expect(endLabel(660, 720)).toBe("noon");
+    expect(endLabel(690, 740)).toBe("12:20 PM");
+  });
+
+  it("names each class window", () => {
+    expect(WEEKDAY_WINDOWS.map(windowName)).toEqual(["Midday", "Afternoon"]);
+    expect(WEEKEND_WINDOWS.map(windowName)).toEqual(["Morning"]);
+  });
+
+  it("labels the week strip", () => {
+    expect(weekdayShort("2026-11-30")).toBe("Mon");
+    expect(weekdayShort("2026-12-06")).toBe("Sun");
+    expect(dayOfMonth("2026-12-01")).toBe(1);
   });
 
   it("spells out counts that open a sentence", () => {
@@ -213,6 +250,23 @@ describe("window and grouping", () => {
     ]);
     expect(days.map((day) => day.extra)).toEqual([false, false, false, false, false, false, false, true]);
     expect(days[0].windows).toEqual(WEEKEND_WINDOWS);
+  });
+
+  it("groups a day into windows and shared start times", () => {
+    const [monday] = buildDays("2026-11-16", [
+      workout({ id: "pump", startMin: 600, endMin: 650 }),
+      workout({ id: "vinyasa", club: "clublg", startMin: 600, endMin: 660 }),
+      workout({ id: "flow", startMin: 615, endMin: 665 }),
+      workout({ id: "barre", startMin: 990, endMin: 1040 }),
+    ]);
+    const groups = slotsByWindow(monday);
+    expect(groups.map((group) => group.window)).toEqual(WEEKDAY_WINDOWS);
+    expect(groups[0].slots.map((slot) => [slot.startMin, slot.classes.map((item) => item.id)])).toEqual([
+      [600, ["pump", "vinyasa"]],
+      [615, ["flow"]],
+    ]);
+    expect(groups[1].slots.map((slot) => slot.classes.map((item) => item.id))).toEqual([["barre"]]);
+    expect(slotsByWindow({ windows: WEEKEND_WINDOWS, classes: [] })).toEqual([{ window: WEEKEND_WINDOWS[0], slots: [] }]);
   });
 
   it("keeps a stream whose in-person twin was cancelled", () => {

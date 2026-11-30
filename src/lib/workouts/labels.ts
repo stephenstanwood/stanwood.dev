@@ -20,11 +20,31 @@ export function clockLabel(minutes: number): string {
   return `${hour}:${minute} ${period}`;
 }
 
+/** A time split for a timetable column: 990 → ["4:30", "PM"], 720 → ["Noon", ""]. */
+export function clockParts(minutes: number): [digits: string, period: string] {
+  if (minutes === NOON) return ["Noon", ""];
+  const [digits, period] = clockLabel(minutes).split(" ");
+  return [digits, period];
+}
+
+/** When a class ends, as read after its start: "10:50", "noon", or "12:20 PM" across noon. */
+export function endLabel(startMin: number, endMin: number): string {
+  const full = clockLabel(endMin);
+  if (endMin === NOON) return full;
+  return (startMin < NOON) === (endMin < NOON) ? full.split(" ")[0] : full;
+}
+
 /** "10 AM–1 PM", "8 AM–noon". */
 export function windowLabel({ startMin, endMin }: DayWindow): string {
   const start = clockLabel(startMin).replace(":00 ", " ");
   const end = clockLabel(endMin).replace(":00 ", " ");
   return `${start}–${end}`;
+}
+
+/** What to call a class window: "Morning" before 10, "Midday" before 2 PM, else "Afternoon". */
+export function windowName({ startMin }: DayWindow): string {
+  if (startMin < 10 * 60) return "Morning";
+  return startMin < 14 * 60 ? "Midday" : "Afternoon";
 }
 
 const SMALL = [
