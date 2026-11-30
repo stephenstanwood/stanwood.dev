@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T07:10:11.801Z",
+  "lastUpdated": "2026-11-30T14:10:13.705Z",
   "apiSpend": {
     "months": [
       {
@@ -544,26 +544,26 @@
       },
       {
         "month": "2026-11",
-        "collectedAt": "2026-11-30T07:10:11.801Z",
+        "collectedAt": "2026-11-30T14:10:13.705Z",
         "services": {
           "vercel": {
-            "totalCents": 9530,
+            "totalCents": 9577,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 7584
+                "cents": 7617
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 940
+                "cents": 946
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 601
+                "cents": 605
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 130
+                "cents": 131
               },
               {
                 "name": "Web Analytics Events",
@@ -571,7 +571,7 @@
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 96
+                "cents": 97
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
@@ -590,16 +590,16 @@
                 "cents": 6
               },
               {
-                "name": "Blob Storage Size",
-                "cents": 4
-              },
-              {
                 "name": "Blob Advanced Operations",
-                "cents": 4
+                "cents": 5
               },
               {
                 "name": "Image Optimization Cache Writes",
-                "cents": 3
+                "cents": 4
+              },
+              {
+                "name": "Blob Storage Size",
+                "cents": 4
               },
               {
                 "name": "Image Optimization Cache Reads",
@@ -650,10 +650,10 @@
   "subscriptions": [
     {
       "name": "Anthropic",
-      "cents": 36037,
+      "cents": 38539,
       "category": "ai",
       "url": "https://console.anthropic.com/settings/billing",
-      "note": "Mercury actual Nov 2026; 7 Mercury charges combined"
+      "note": "Mercury actual Nov 2026; 8 Mercury charges combined"
     },
     {
       "name": "Cursor",
