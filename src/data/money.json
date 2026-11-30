@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T20:10:14.764Z",
+  "lastUpdated": "2026-11-30T02:10:12.798Z",
   "apiSpend": {
     "months": [
       {
@@ -544,34 +544,34 @@
       },
       {
         "month": "2026-11",
-        "collectedAt": "2026-11-29T20:10:14.764Z",
+        "collectedAt": "2026-11-30T02:10:12.798Z",
         "services": {
           "vercel": {
-            "totalCents": 9326,
+            "totalCents": 9373,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 7426
+                "cents": 7462
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 915
+                "cents": 920
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 590
+                "cents": 592
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 127
+                "cents": 128
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 101
+                "cents": 102
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 93
+                "cents": 94
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
@@ -583,7 +583,7 @@
               },
               {
                 "name": "Image Optimization Transformation",
-                "cents": 6
+                "cents": 7
               },
               {
                 "name": "Blob Simple Operations",
@@ -613,19 +613,19 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 11475,
+            "totalCents": 12201,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 7461
+                "cents": 7608
               },
               {
                 "name": "claude-opus-5-5",
-                "cents": 2699
+                "cents": 3211
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 1315
+                "cents": 1382
               }
             ],
             "note": "computed from API key token usage; skipped unpriced Anthropic tokens"
