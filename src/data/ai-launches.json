@@ -1,5 +1,21 @@
 [
   {
+    "name": "Claude Security GitHub Action",
+    "org": "Anthropic",
+    "date": "2026-11-30",
+    "type": "tool",
+    "summary": "Check every pull request for vulnerabilities, get fixes you can commit, and optionally block risky merges. The beta runs on GitHub-hosted Linux runners and bills scans to your Claude API key, not a plan subscription.",
+    "url": "https://code.claude.com/docs/en/claude-security"
+  },
+  {
+    "name": "Mistral Multimodal Embed",
+    "org": "Mistral AI",
+    "date": "2026-11-30",
+    "type": "model",
+    "summary": "Search your photos, video clips, and multilingual text in one index with a 1B embedding model. The Apache 2.0 weights run locally through Hugging Face Transformers.",
+    "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+  },
+  {
     "name": "OpenCode for iPhone and iPad",
     "org": "Anomaly Innovations",
     "date": "2026-11-28",
@@ -46,21 +62,5 @@
     "type": "model",
     "summary": "Run a coding and tool-using agent on your own machine in about 6 GB, with no cloud calls. The Apache 2.0 weights are on Hugging Face and run via llama.cpp or MLX on Macs, iPhones, and iPads.",
     "url": "https://prismml.com/news/bonsai-2-5-27b"
-  },
-  {
-    "name": "MAGI-2",
-    "org": "Sand.ai",
-    "date": "2026-11-24",
-    "type": "model",
-    "summary": "Make a video of up to 30 seconds in 1080p with matching sound in one pass, guided by your own images, clips, or audio. Use it now on Higgsfield, where the API runs $0.08 per second.",
-    "url": "https://sand.ai/blog/magi-2"
-  },
-  {
-    "name": "OCRia-nano-1",
-    "org": "LlamaIndex",
-    "date": "2026-11-23",
-    "type": "model",
-    "summary": "Turn scanned PDFs into Markdown with tables intact, right on your laptop with no GPU or API key. It installs through the open-source LiteParse tool and is free for personal use and businesses under $2M in revenue and funding.",
-    "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1"
   }
 ]
