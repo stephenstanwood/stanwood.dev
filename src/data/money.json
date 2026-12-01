@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T02:10:12.635Z",
+  "lastUpdated": "2026-12-01T14:10:14.172Z",
   "apiSpend": {
     "months": [
       {
@@ -644,6 +644,68 @@
             "note": "track manually at recraft.ai"
           }
         }
+      },
+      {
+        "month": "2026-12",
+        "collectedAt": "2026-12-01T14:10:14.172Z",
+        "services": {
+          "vercel": {
+            "totalCents": 1116,
+            "breakdown": [
+              {
+                "name": "Build CPU Minutes",
+                "cents": 1001
+              },
+              {
+                "name": "Blob Data Transfer",
+                "cents": 54
+              },
+              {
+                "name": "Fast Origin Transfer",
+                "cents": 40
+              },
+              {
+                "name": "Fluid Provisioned Memory",
+                "cents": 8
+              },
+              {
+                "name": "Fluid Active CPU",
+                "cents": 6
+              },
+              {
+                "name": "Web Analytics Events",
+                "cents": 5
+              },
+              {
+                "name": "Function Invocations",
+                "cents": 1
+              },
+              {
+                "name": "CDN Requests - Additional CPU Duration",
+                "cents": 1
+              }
+            ],
+            "note": null
+          },
+          "anthropic": {
+            "totalCents": 0,
+            "breakdown": [],
+            "note": "computed from API key token usage (excludes Claude Code on Max)"
+          },
+          "openai": {
+            "totalCents": 0,
+            "breakdown": [],
+            "note": null
+          },
+          "neon": {
+            "totalCents": null,
+            "note": "manual from Neon usage recap email"
+          },
+          "recraft": {
+            "totalCents": null,
+            "note": "track manually at recraft.ai"
+          }
+        }
       }
     ]
   },
@@ -768,6 +830,13 @@
       "note": "Mercury actual Nov 2026; 3 Mercury charges combined"
     },
     {
+      "name": "Brave",
+      "cents": 1677,
+      "category": "tools",
+      "url": "https://brave.com",
+      "note": "Mercury actual Dec 2026"
+    },
+    {
       "name": "Flickr Pro",
       "cents": 1100,
       "category": "media",
@@ -787,13 +856,6 @@
       "category": "tools",
       "url": "https://momentumdash.com",
       "note": null
-    },
-    {
-      "name": "Brave",
-      "cents": 260,
-      "category": "tools",
-      "url": "https://brave.com",
-      "note": "Mercury actual Nov 2026"
     }
   ],
   "domains": [
