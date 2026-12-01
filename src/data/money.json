@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T14:10:14.172Z",
+  "lastUpdated": "2026-12-01T20:10:10.121Z",
   "apiSpend": {
     "months": [
       {
@@ -647,7 +647,7 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-01T14:10:14.172Z",
+        "collectedAt": "2026-12-01T20:10:10.121Z",
         "services": {
           "vercel": {
             "totalCents": 1116,
@@ -823,13 +823,6 @@
       "note": "Stoa Works bookkeeping"
     },
     {
-      "name": "Google Workspace",
-      "cents": 1734,
-      "category": "infra",
-      "url": "https://admin.google.com/ac/billing/subscriptions",
-      "note": "Mercury actual Nov 2026; 3 Mercury charges combined"
-    },
-    {
       "name": "Brave",
       "cents": 1677,
       "category": "tools",
@@ -849,6 +842,13 @@
       "category": "infra",
       "url": "https://improvmx.com",
       "note": "email forwarding"
+    },
+    {
+      "name": "Google Workspace",
+      "cents": 840,
+      "category": "infra",
+      "url": "https://admin.google.com/ac/billing/subscriptions",
+      "note": "Mercury actual Dec 2026"
     },
     {
       "name": "Momentum Plus",
