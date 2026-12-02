@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T02:10:09.911Z",
+  "lastUpdated": "2026-12-02T07:10:09.487Z",
   "apiSpend": {
     "months": [
       {
@@ -647,34 +647,34 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-02T02:10:09.911Z",
+        "collectedAt": "2026-12-02T07:10:09.487Z",
         "services": {
           "vercel": {
-            "totalCents": 1178,
+            "totalCents": 1343,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 1058
+                "cents": 1214
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 55
+                "cents": 56
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 42
+                "cents": 44
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 9
-              },
-              {
-                "name": "Web Analytics Events",
-                "cents": 6
+                "cents": 11
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 6
+                "cents": 8
+              },
+              {
+                "name": "Web Analytics Events",
+                "cents": 7
               },
               {
                 "name": "Function Invocations",
@@ -682,6 +682,10 @@
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
+                "cents": 1
+              },
+              {
+                "name": "Blob Advanced Operations",
                 "cents": 1
               }
             ],
@@ -832,6 +836,13 @@
       "note": "Stoa Works bookkeeping"
     },
     {
+      "name": "Google Workspace",
+      "cents": 1680,
+      "category": "infra",
+      "url": "https://admin.google.com/ac/billing/subscriptions",
+      "note": "Mercury actual Dec 2026; 2 Mercury charges combined"
+    },
+    {
       "name": "Brave",
       "cents": 1677,
       "category": "tools",
@@ -851,13 +862,6 @@
       "category": "infra",
       "url": "https://improvmx.com",
       "note": "email forwarding"
-    },
-    {
-      "name": "Google Workspace",
-      "cents": 840,
-      "category": "infra",
-      "url": "https://admin.google.com/ac/billing/subscriptions",
-      "note": "Mercury actual Dec 2026"
     },
     {
       "name": "Momentum Plus",
