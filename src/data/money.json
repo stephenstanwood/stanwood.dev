@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T20:10:10.121Z",
+  "lastUpdated": "2026-12-02T02:10:09.911Z",
   "apiSpend": {
     "months": [
       {
@@ -647,34 +647,34 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-01T20:10:10.121Z",
+        "collectedAt": "2026-12-02T02:10:09.911Z",
         "services": {
           "vercel": {
-            "totalCents": 1116,
+            "totalCents": 1178,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 1001
+                "cents": 1058
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 54
+                "cents": 55
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 40
+                "cents": 42
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 8
+                "cents": 9
+              },
+              {
+                "name": "Web Analytics Events",
+                "cents": 6
               },
               {
                 "name": "Fluid Active CPU",
                 "cents": 6
-              },
-              {
-                "name": "Web Analytics Events",
-                "cents": 5
               },
               {
                 "name": "Function Invocations",
@@ -688,8 +688,17 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 0,
-            "breakdown": [],
+            "totalCents": 337,
+            "breakdown": [
+              {
+                "name": "claude-sonnet-5-5",
+                "cents": 273
+              },
+              {
+                "name": "claude-fable-5-1",
+                "cents": 64
+              }
+            ],
             "note": "computed from API key token usage (excludes Claude Code on Max)"
           },
           "openai": {
