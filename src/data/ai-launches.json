@@ -1,5 +1,37 @@
 [
   {
+    "name": "Gemini 4 Live and Live Translate",
+    "org": "Google",
+    "date": "2026-12-02",
+    "type": "model",
+    "summary": "Build a voice assistant that can help with what the camera sees, or add live speech translation in more than 70 languages. Both models are rolling out in Google AI Studio and the Gemini Live API.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+  },
+  {
+    "name": "Dots for ChatGPT Plus",
+    "org": "OpenAI",
+    "date": "2026-12-02",
+    "type": "tool",
+    "summary": "Hand off recurring tasks like scanning your inbox for follow-ups or putting together a daily brief. Dots are now included with ChatGPT Plus for adults in supported regions.",
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+  },
+  {
+    "name": "Amazon Ergo",
+    "org": "Amazon",
+    "date": "2026-12-01",
+    "type": "model",
+    "summary": "Build a coding assistant that can turn a design brief into a feature and check its work. Use the model through Amazon Bedrock or Vercel’s AI Gateway, or download the weights to run on your own servers.",
+    "url": "https://www.aboutamazon.com/amazon-ergo"
+  },
+  {
+    "name": "DR Tulu 2",
+    "org": "Ai2",
+    "date": "2026-12-01",
+    "type": "model",
+    "summary": "Build a research assistant that looks up sources, reads pages, and writes a report. The downloadable model uses an Apache 2.0 license and needs a search tool for live web research.",
+    "url": "https://allenai.org/blog/dr-tulu2"
+  },
+  {
     "name": "Claude Security GitHub Action",
     "org": "Anthropic",
     "date": "2026-11-30",
@@ -16,14 +48,6 @@
     "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
   },
   {
-    "name": "OpenCode for iPhone and iPad",
-    "org": "Anomaly Innovations",
-    "date": "2026-11-28",
-    "type": "tool",
-    "summary": "Check on a coding session, send a prompt, or approve the next step from an iPhone or iPad. The free app requires iOS or iPadOS 26 and OpenCode V2 running on a computer or server.",
-    "url": "https://apps.apple.com/us/app/opencode/id6788226734"
-  },
-  {
     "name": "Tripo Studio MCP",
     "org": "Tripo",
     "date": "2026-11-27",
@@ -32,35 +56,11 @@
     "url": "https://www.tripo3d.ai/blog/tripo-studio-mcp"
   },
   {
-    "name": "v2.video",
-    "org": "Agent Native",
-    "date": "2026-11-27",
-    "type": "tool",
-    "summary": "Compare and restore cuts of a video you’re making with Claude Code or Codex. This open-source Mac and Linux tool saves the prompts behind each edit and lets you leave notes at specific moments.",
-    "url": "https://github.com/agentnativeinc/v2"
-  },
-  {
     "name": "Ming-Image-0.2-Design",
     "org": "inclusionAI",
     "date": "2026-11-26",
     "type": "model",
     "summary": "Generate storefront banners or interface mockups with text in the image. Download the MIT-licensed weights, including a compressed version for ComfyUI.",
     "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
-  },
-  {
-    "name": "Install artifacts as apps",
-    "org": "Anthropic",
-    "date": "2026-11-24",
-    "type": "tool",
-    "summary": "Turn a Claude artifact into a desktop app on Mac or Windows with notifications and keyboard shortcuts. The beta is rolling out across Claude plans and requires you to be online and signed in.",
-    "url": "https://claude.com/resources/articles/install-as-app"
-  },
-  {
-    "name": "Ternary Bonsai 2.5 27B",
-    "org": "PrismML",
-    "date": "2026-11-24",
-    "type": "model",
-    "summary": "Run a coding and tool-using agent on your own machine in about 6 GB, with no cloud calls. The Apache 2.0 weights are on Hugging Face and run via llama.cpp or MLX on Macs, iPhones, and iPads.",
-    "url": "https://prismml.com/news/bonsai-2-5-27b"
   }
 ]
