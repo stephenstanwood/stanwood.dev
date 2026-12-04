@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T20:10:05.595Z",
+  "lastUpdated": "2026-12-04T02:10:08.430Z",
   "apiSpend": {
     "months": [
       {
@@ -647,34 +647,34 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-03T20:10:05.595Z",
+        "collectedAt": "2026-12-04T02:10:08.430Z",
         "services": {
           "vercel": {
-            "totalCents": 2136,
+            "totalCents": 2285,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 1908
+                "cents": 2050
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 105
+                "cents": 107
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 72
+                "cents": 74
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 19
+                "cents": 20
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 13
+                "cents": 14
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 11
+                "cents": 12
               },
               {
                 "name": "Function Invocations",
@@ -696,15 +696,19 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 526,
+            "totalCents": 1460,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 462
+                "cents": 676
+              },
+              {
+                "name": "claude-opus-5-5",
+                "cents": 652
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 64
+                "cents": 132
               }
             ],
             "note": "computed from API key token usage (excludes Claude Code on Max)"
