@@ -40,13 +40,8 @@ export function addDaysIso(iso: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** 0 = Sunday … 6 = Saturday. */
-export function weekdayOf(iso: string): number {
-  return isoToUtcNoon(iso).getUTCDay();
-}
-
 export function isWeekday(iso: string): boolean {
-  const day = weekdayOf(iso);
+  const day = isoToUtcNoon(iso).getUTCDay();
   return day >= 1 && day <= 5;
 }
 
