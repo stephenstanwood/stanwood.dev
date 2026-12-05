@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T07:10:09.562Z",
+  "lastUpdated": "2026-12-05T14:10:07.704Z",
   "apiSpend": {
     "months": [
       {
@@ -647,22 +647,22 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-05T07:10:09.562Z",
+        "collectedAt": "2026-12-05T14:10:07.704Z",
         "services": {
           "vercel": {
-            "totalCents": 3739,
+            "totalCents": 3753,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 3401
+                "cents": 3409
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 168
+                "cents": 169
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 89
+                "cents": 91
               },
               {
                 "name": "Fluid Provisioned Memory",
@@ -670,11 +670,11 @@
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 21
+                "cents": 22
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 16
+                "cents": 17
               },
               {
                 "name": "Function Invocations",
@@ -682,7 +682,7 @@
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
-                "cents": 4
+                "cents": 5
               },
               {
                 "name": "Image Optimization Cache Writes",
@@ -819,10 +819,10 @@
     },
     {
       "name": "Neon via Vercel",
-      "cents": 2212,
+      "cents": 2205,
       "category": "infra",
       "url": "https://vercel.com/marketplace/neon",
-      "note": "Mercury actual Nov 2026"
+      "note": "Mercury actual Dec 2026"
     },
     {
       "name": "Vercel Pro",
