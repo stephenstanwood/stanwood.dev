@@ -5,6 +5,7 @@
  */
 
 import { toErrMsg } from "../apiHelpers";
+import { MS_PER_MINUTE } from "../time";
 import { createTtlCache } from "../ttlCache";
 import { addDaysIso, isWeekday, monthDayLabel, pacificClock, shortDateLabel, weekdayName } from "./clock";
 import { fetchClubLg, fetchCourtside } from "./sources";
@@ -30,10 +31,18 @@ export function upcomingDates(todayIso: string, count: number): string[] {
   return Array.from({ length: count }, (_, offset) => addDaysIso(todayIso, offset));
 }
 
+function extendsBeyondWindow(
+  item: Pick<WorkoutClass, "startMin" | "endMin">,
+  window: DayWindow,
+): boolean {
+  return item.startMin < window.startMin || item.endMin > window.endMin;
+}
+
 /** The class fits entirely inside one of its day's windows. */
 export function inWindow(item: Pick<WorkoutClass, "date" | "startMin" | "endMin">): boolean {
-  return item.endMin > item.startMin && windowsFor(item.date).some(
-    ({ startMin, endMin }) => item.startMin >= startMin && item.endMin <= endMin,
+  return (
+    item.endMin > item.startMin &&
+    windowsFor(item.date).some((window) => !extendsBeyondWindow(item, window))
   );
 }
 
@@ -64,7 +73,7 @@ export function mergeVirtualTwins(classes: WorkoutClass[]): WorkoutClass[] {
 
 const CLUB_ORDER: Record<ClubKey, number> = { courtside: 0, clublg: 1 };
 
-function byTime(a: WorkoutClass, b: WorkoutClass): number {
+function compareScheduledClasses(a: WorkoutClass, b: WorkoutClass): number {
   return (
     a.startMin - b.startMin ||
     a.endMin - b.endMin ||
@@ -73,18 +82,13 @@ function byTime(a: WorkoutClass, b: WorkoutClass): number {
   );
 }
 
-function dayHeading(date: string, todayIso: string): string {
-  if (date === todayIso) return "Today";
-  if (date === addDaysIso(todayIso, 1)) return "Tomorrow";
-  return weekdayName(date);
-}
-
 /**
  * Group classes into day sections, today first. The reserve day (`extra`, the same weekday next
  * week) shows once today's window has passed, so a full week stays on screen.
  */
 export function buildDays(todayIso: string, classes: WorkoutClass[]): ScheduleDay[] {
   const dates = upcomingDates(todayIso, DAYS_SHOWN + 1);
+  const tomorrowIso = dates[1];
   // Filter before merging so a stream whose in-person twin was cancelled still shows.
   const eligible = mergeVirtualTwins(
     classes.filter(
@@ -92,16 +96,18 @@ export function buildDays(todayIso: string, classes: WorkoutClass[]): ScheduleDa
     ),
   );
   return dates.map((date, index) => {
-    const heading = dayHeading(date, todayIso);
+    let relativeHeading: string | undefined;
+    if (date === todayIso) relativeHeading = "Today";
+    else if (date === tomorrowIso) relativeHeading = "Tomorrow";
     return {
       date,
       isToday: index === 0,
-      heading,
+      heading: relativeHeading ?? weekdayName(date),
       // A weekday heading already names the day; "Today"/"Tomorrow" need it spelled out.
-      dateLabel: heading === weekdayName(date) ? monthDayLabel(date) : shortDateLabel(date),
+      dateLabel: relativeHeading ? shortDateLabel(date) : monthDayLabel(date),
       windows: windowsFor(date),
       extra: index === DAYS_SHOWN,
-      classes: eligible.filter((item) => item.date === date).sort(byTime),
+      classes: eligible.filter((item) => item.date === date).sort(compareScheduledClasses),
     };
   });
 }
@@ -121,9 +127,9 @@ export function slotsByWindow(day: Pick<ScheduleDay, "windows" | "classes">): Wi
   return day.windows.map((window) => {
     const slots: ClassSlot[] = [];
     for (const item of day.classes) {
-      if (item.startMin < window.startMin || item.endMin > window.endMin) continue;
-      const last = slots.at(-1);
-      if (last?.startMin === item.startMin) last.classes.push(item);
+      if (extendsBeyondWindow(item, window)) continue;
+      const lastSlot = slots.at(-1);
+      if (lastSlot?.startMin === item.startMin) lastSlot.classes.push(item);
       else slots.push({ startMin: item.startMin, classes: [item] });
     }
     return { window, slots };
@@ -136,7 +142,9 @@ function settledStatus(result: PromiseSettledResult<unknown>, club: ClubKey): So
   return { ok: false, error: toErrMsg(result.reason) };
 }
 
-const scheduleCache = createTtlCache<WorkoutSchedule>(4 * 60_000);
+// CLEANUP-FLAG: concurrent requests on a cold instance can each fetch the whole
+// week. Sharing in-flight refreshes would need to account for Pacific-date rollovers.
+const scheduleCache = createTtlCache<WorkoutSchedule>(4 * MS_PER_MINUTE);
 
 export async function getWorkoutSchedule(now = new Date()): Promise<WorkoutSchedule> {
   const todayIso = pacificClock(now).date;
