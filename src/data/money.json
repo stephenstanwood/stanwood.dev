@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T02:10:08.756Z",
+  "lastUpdated": "2026-12-05T07:10:09.562Z",
   "apiSpend": {
     "months": [
       {
@@ -647,38 +647,38 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-05T02:10:08.756Z",
+        "collectedAt": "2026-12-05T07:10:09.562Z",
         "services": {
           "vercel": {
-            "totalCents": 3248,
+            "totalCents": 3739,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 2933
+                "cents": 3401
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 154
+                "cents": 168
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 87
+                "cents": 89
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 27
+                "cents": 29
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 19
+                "cents": 21
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 15
+                "cents": 16
               },
               {
                 "name": "Function Invocations",
-                "cents": 4
+                "cents": 5
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
@@ -698,6 +698,10 @@
               },
               {
                 "name": "Blob Simple Operations",
+                "cents": 1
+              },
+              {
+                "name": "ISR Reads",
                 "cents": 1
               },
               {
@@ -743,13 +747,6 @@
     ]
   },
   "subscriptions": [
-    {
-      "name": "Anthropic",
-      "cents": 38539,
-      "category": "ai",
-      "url": "https://console.anthropic.com/settings/billing",
-      "note": "Mercury actual Nov 2026; 8 Mercury charges combined"
-    },
     {
       "name": "Cursor",
       "cents": 20000,
@@ -812,6 +809,13 @@
       "category": "media",
       "url": "https://account.adobe.com/plans",
       "note": "PDF wrangling — AI Assistant tier cancelled"
+    },
+    {
+      "name": "Anthropic",
+      "cents": 2511,
+      "category": "ai",
+      "url": "https://console.anthropic.com/settings/billing",
+      "note": "Mercury actual Dec 2026"
     },
     {
       "name": "Neon via Vercel",
