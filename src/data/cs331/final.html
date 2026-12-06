@@ -220,23 +220,6 @@ footer {
   color: #52647c;
   margin-bottom: 0;
 }
-.intro-diagram {
-  background: #e6eef8;
-  border-radius: 50% 10px 10px 10px;
-  padding: 30px 26px 0;
-}
-.diagram-heading {
-  display: block;
-  text-align: right;
-  padding-right: 28px;
-  color: #44617f;
-  font-size: 0.88rem;
-}
-.intro-diagram svg {
-  width: 100%;
-  display: block;
-  opacity: 0.85;
-}
 .home-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -854,92 +837,137 @@ legend {
   font-size: 1.02rem;
   color: var(--muted);
 }
+/* The reader keeps one worked lesson on the page at a time. */
 .learn-layout {
   display: grid;
-  grid-template-columns: 235px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(175px, 225px) minmax(0, 760px);
+  align-items: start;
+  gap: clamp(24px, 4vw, 58px);
+  justify-content: center;
+  padding-block: 12px 0;
 }
-.lesson-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+.study-index h1 {
+  margin: 0 0 22px;
+  font-size: 2.3rem;
+  line-height: 1.12;
 }
-.lesson-nav button {
-  display: flex;
-  gap: 12px;
-  text-align: left;
-  border-radius: 8px;
-  padding: 13px;
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.45;
+.lesson-nav { display: grid; }
+.lesson-nav a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: baseline;
+  gap: 5px;
+  border-left: 2px solid var(--line);
+  padding: 11px 12px;
+  color: #445568;
+  text-decoration: none;
+  line-height: 1.4;
+  font-size: .94rem;
 }
-.lesson-nav button span {
-  font-size: 0.78rem;
-  min-width: 23px;
-  margin-top: 2px;
-}
-.lesson-nav [aria-current] {
-  color: #174d98;
-  background: #e0eafa;
+.lesson-nav a span { font-variant-numeric: tabular-nums; font-size: .8rem; }
+.lesson-nav a:hover { background: #eaf0f6; }
+.lesson-nav a[aria-current] {
+  border-color: var(--lesson-ink);
+  background: white;
+  color: var(--ink);
   font-weight: 650;
 }
+.mobile-modules { display: none; }
 .lesson {
+  min-width: 0;
   background: #fff;
-  border: 1px solid var(--line);
-  padding: 35px 40px;
-  border-radius: 12px;
-  max-width: 840px;
+  border: 1px solid #d3dce3;
+  border-radius: 9px;
+  padding: clamp(22px, 3.5vw, 46px);
 }
-.lesson h2 {
-  font-size: 1.85rem;
-  margin: 13px 0 24px;
-  line-height: 1.3;
+.lesson-tools, .lesson-footer, .lesson-paging {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
-.lesson p {
-  line-height: 1.8;
-  font-size: 0.98rem;
-}
-.scope-note {
-  color: #566a82;
-  font-size: 0.85rem !important;
-  background: #eef3f9;
-  padding: 15px 18px;
-  border-radius: 6px;
-}
-.lesson table {
-  font-size: 0.83rem;
-  width: 100%;
-  border-collapse: collapse;
-  margin: 25px 0;
-}
-.lesson th,
-.lesson td {
-  text-align: left;
-  vertical-align: top;
-  padding: 11px;
+.lesson-tools {
+  color: #48596b;
   border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  font-size: .86rem;
 }
-.lesson th {
+.lesson-tools > span { color: var(--lesson-ink); font-weight: 650; }
+.lesson-contents { position: relative; }
+.lesson-contents summary, .lesson-footer summary, .lesson-check summary {
+  color: #24526f;
   font-weight: 650;
+  padding-block: 6px;
 }
-.lesson caption {
-  text-align: left;
-  font-weight: 650;
-  font-size: 0.93rem;
-  padding-bottom: 10px;
+.lesson-contents ol {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  width: min(320px, 75vw);
+  margin: 4px 0 0;
+  padding: 9px 14px 9px 36px;
+  border: 1px solid #bcccd8;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 6px 20px #172c411a;
+  color: #4b6275;
 }
+.lesson-contents li::marker { font-variant-numeric: tabular-nums; }
+.lesson-contents a { display: block; padding: 7px 2px; color: #315670; }
+.lesson-contents a[aria-current] { font-weight: 700; color: var(--ink); }
+.lesson h2 {
+  margin: 0 0 16px;
+  max-width: 28ch;
+  font: 500 clamp(1.7rem, 3.1vw, 2.45rem)/1.14 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.lesson h3 { margin-bottom: 8px; font-size: 1.04rem; line-height: 1.4; }
+.lesson p, .worked-steps { font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.lesson-idea { margin: 0 0 24px; }
+.lesson p.lesson-formula {
+  margin: -8px 0 24px;
+  font: 500 clamp(.98rem, 2.2vw, 1.3rem)/1.45 Georgia, serif;
+  color: var(--ink);
+  word-spacing: .05em;
+}
+.lesson-formula span { white-space: nowrap; }
+.further-example { margin: -6px 0 22px; }
+.further-example summary { color: #24526f; font-weight: 600; padding-block: 5px; }
+.further-example p { margin: 5px 0 0; }
+.concept-link { display: inline-block; margin-top: 10px; font-size: .9rem; }
+.worked-example { padding-top: 20px; border-top: 1px solid var(--line); }
+.worked-example h3, .lesson-check h3 { color: var(--lesson-ink); }
+.example-prompt { margin: 0 0 15px; font-weight: 550; }
+.worked-steps { padding-left: 1.7em; margin: 12px 0 24px; }
+.worked-steps li { padding-left: .36em; margin-block: 0 10px; }
+.worked-steps li::marker { font-weight: 700; color: var(--lesson-ink); }
+.lesson .probability { background: #f6f8fa; border-radius: 5px; overflow-x: auto; }
+.lesson .probability caption { font-size: .88rem; }
+.lesson .probability th { background: #edf1f5; }
+.lesson .probability td, .lesson .probability th { font-variant-numeric: tabular-nums; }
+.lesson-check { border-left: 3px solid var(--lesson-ink); background: #f4f7f8; padding: 16px 19px; }
+.lesson-check p { margin: 0; }
+.lesson-check summary { width: fit-content; margin-top: 4px; font-size: .9rem; }
+.lesson-check details p { margin-top: 6px; }
+.lesson-paging { margin-top: 24px; border-block: 1px solid var(--line); padding: 14px 0; }
+.lesson-paging:empty { display: none; }
+.lesson-paging a { line-height: 1.4; }
+.lesson-prev { color: #4d6176; font-size: .88rem; }
+.lesson-next { margin-left: auto; text-align: right; font-weight: 650; text-decoration: none; }
+.lesson-next:hover { text-decoration: underline; }
+.lesson-next small { display: block; margin-bottom: 2px; font-weight: 450; color: var(--muted); }
+.lesson-footer { justify-content: flex-start; margin-top: 20px; }
+.lesson-footer details { margin-left: auto; font-size: .85rem; }
+.lesson-footer details div { display: grid; gap: 8px; margin-top: 5px; }
 .actions {
   display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-}
-.lesson .actions {
-  margin-top: 30px;
-}
-.lesson .actions a {
-  font-size: 0.83rem;
 }
 .bank-toolbar {
   background: #e6edf7;
@@ -1293,9 +1321,6 @@ dialog .actions {
   .home-intro {
     gap: 20px;
   }
-  .intro-diagram {
-    padding: 20px 8px 0;
-  }
   .home-grid {
     grid-template-columns: 1.2fr 1fr;
     gap: 20px;
@@ -1318,13 +1343,6 @@ dialog .actions {
     grid-template-columns: repeat(10, 1fr);
   }
   .question-card {
-    padding: 28px;
-  }
-  .learn-layout {
-    grid-template-columns: 180px 1fr;
-    gap: 22px;
-  }
-  .lesson {
     padding: 28px;
   }
   .module-coverage {
@@ -1394,9 +1412,6 @@ dialog .actions {
   }
   .intro-copy {
     font-size: 1rem;
-  }
-  .intro-diagram {
-    display: none;
   }
   .home-grid {
     grid-template-columns: 1fr;
@@ -1578,50 +1593,19 @@ dialog .actions {
   .page-heading > p:last-child {
     font-size: 0.92rem;
   }
-  .learn-layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .lesson-nav {
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 2px 2px 8px;
-    gap: 7px;
-  }
-  .lesson-nav button {
-    flex: none;
-    max-width: 145px;
-    font-size: 0.76rem;
-    padding: 10px;
-    border: 1px solid #d1dceb;
-    gap: 6px;
-  }
-  .lesson-nav button span {
-    min-width: 15px;
-  }
-  .lesson {
-    padding: 24px 18px;
-  }
-  .lesson h2 {
-    font-size: 1.5rem;
-  }
-  .lesson p {
-    font-size: 0.91rem;
-    line-height: 1.75;
-  }
-  .lesson table {
-    font-size: 0.72rem;
-    display: block;
-    overflow-x: auto;
-  }
-  .lesson td,
-  .lesson th {
-    padding: 8px;
-  }
-  .lesson .actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+  .learn-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 0; }
+  .study-index { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+  .study-index h1 { margin: 0; font-size: 1.65rem; }
+  .lesson-nav { display: none; }
+  .mobile-modules { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: .8rem; }
+  .mobile-modules select { min-width: 0; max-width: 52vw; min-height: 40px; border: 1px solid var(--line); padding: 5px; border-radius: 4px; color: var(--ink); background: white; }
+  .lesson { padding: 18px 16px; }
+  .lesson-tools { gap: 6px 10px; margin-bottom: 17px; font-size: .78rem; }
+  .lesson-contents ol { width: min(260px, calc(100vw - 88px)); }
+  .lesson p, .worked-steps { font-size: .96rem; }
+  .lesson .probability th, .lesson .probability td { padding: 6px; font-size: .79rem; }
+  .lesson-check { padding: 12px 14px; }
+  .lesson-footer { gap: 9px; }
   .bank-toolbar {
     padding: 1px 14px 18px;
   }
@@ -1919,39 +1903,27 @@ dialog .actions {
 
 .bayes-preview {
   margin: 0;
-  padding: clamp(20px, 4vw, 42px);
-  background: #e2edf9;
-  border: 1px solid #c6d9ee;
-  color: var(--ink);
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid #c6ceca;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: #223934;
 }
-.bayes-preview figcaption {
-  font-weight: 650;
-  color: #365977;
-}
-.bayes-preview p {
-  color: #405a74;
-  margin: 16px 0 0;
-  font-size: 0.92rem;
-}
-.equation {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  margin-top: 12px;
-  font-weight: 600;
-}
-.fraction {
-  display: inline-grid;
-  text-align: center;
-}
-.fraction > span {
-  padding: 3px 6px;
-}
-.fraction > :first-child {
-  border-bottom: 1px solid currentColor;
-}
+.bayes-preview figcaption { font: 500 clamp(1.5rem, 2.5vw, 2.05rem)/1.1 Georgia, serif; letter-spacing: -.025em; }
+.bayes-preview > p { margin: 7px 0 16px; line-height: 1.4; color: #3d514a; }
+.bayes-observation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 3vw, 32px); border-block: 1px solid #d9ded5; padding: 15px 0; }
+.bayes-strip { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; }
+.bayes-strip i, .bayes-key span::before { border: 1px solid #99a49a; background: repeating-linear-gradient(135deg, #d2dad0 0 1px, #f4f5ed 1px 4px); }
+.bayes-strip i { height: clamp(19px, 2.4vw, 28px); border-radius: 2px; }
+.bayes-strip i:nth-child(-n+6), .bayes-key span:first-child::before { background: #28644e; border-color: #28644e; }
+.bayes-key { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 6px; color: #40544a; font-size: .78rem; }
+.bayes-key span::before { content: ''; display: inline-block; width: .65em; height: .65em; margin-right: .35em; }
+.bayes-result { text-align: right; }
+.bayes-result strong { display: block; color: #245a46; font: 500 clamp(2rem, 3.6vw, 3rem)/1 Georgia, serif; letter-spacing: -.045em; }
+.bayes-result strong span { font-size: .65em; }
+.bayes-result small { color: #4e6156; font-size: .76rem; }
+.bayes-preview a { display: inline-block; padding-top: 11px; color: #245a46; font-size: .87rem; font-weight: 650; }
+.bayes-preview a span { display: inline-block; margin-left: .3em; }
 .probability {
   margin: 0 0 1rem;
   background: #f2f6fb;
@@ -1988,9 +1960,6 @@ dialog .actions {
   display: block;
   margin-top: 0.6rem;
 }
-.lesson section {
-  margin-block: 1.1rem;
-}
 @media (max-width: 700px) {
   header nav {
     gap: 2px;
@@ -2012,7 +1981,537 @@ dialog .actions {
   <body>
     <div id="app"></div>
     <noscript>Enable JavaScript to answer questions and save your progress.</noscript>
-    <script type="module">const canvas = 'https://canvas.oregonstate.edu/courses/2079176';
+    <script type="module">const LESSONS = [
+  {
+    module: 6,
+    sections: [
+      {
+        id: 'reading-rules',
+        questions: ['canvas-6-3', 'canvas-6-4', 'canvas-6-5', '6-implication', '6-contrapositive'],
+        title: 'Read a rule in symbols',
+        idea: 'A **proposition** is a statement that can be true or false. Give each statement a short name. Greek letters such as α and β can stand for whole statements too. Let R mean “it is raining” and W mean “the path is wet.” Read ¬R as “it is not raining,” R ∧ W as “both,” and R ∨ W as “at least one, possibly both.” Parentheses show which statements belong together.',
+        example: 'You are checking the rule “If it rains, the path is wet.” Which observation breaks it?',
+        table: {
+          caption: 'The truth table for R → W',
+          headings: ['Raining?', 'Wet path?', 'Rule holds?'],
+          rows: [['Yes', 'Yes', 'Yes'], ['Yes', 'No', 'No'], ['No', 'Yes', 'Yes'], ['No', 'No', 'Yes']],
+        },
+        steps: [
+          'An **implication**, R → W, promises a wet path on every rainy occasion. Only a rainy day with a dry path breaks the promise. Rain is sufficient for wetness under this rule. Wetness is necessary for rain.',
+          'A dry path therefore rules out rain. This equivalent way of stating the rule, ¬W → ¬R, is its **contrapositive**. Seeing a wet path leaves the cause open. A sprinkler could have made it wet.',
+          '“If and only if,” written R ↔ W, makes two promises, R → W and W → R. The sprinkler example would break the second promise.',
+        ],
+        further: {
+          title: 'Classify an implication inside another implication',
+          body: 'Try (R → W) → (¬R → ¬W). When R is false and W is true, the first inner rule is true and the second false, so the outer rule fails. With R and W both true, both inner rules hold and so does the outer rule. One true row and one false row make the full formula neither valid (always true) nor unsatisfiable (always false).',
+        },
+        check: ['A lamp turns on whenever a door opens. You see the lamp on. Can you conclude the door opened?', 'No. A second switch could also light the lamp. The rule lets you infer that an unlit lamp rules out an open door.'],
+      },
+      {
+        id: 'models',
+        questions: ['canvas-6-1', 'canvas-6-2', '6-tell', '6-ask', '6-breeze', '6-breeze-possible', '6-semantics', '6-entailment'],
+        title: 'Decide what the evidence guarantees',
+        idea: 'An **agent** observes its surroundings and chooses actions. Its **knowledge base** (KB) stores facts and rules. A robot uses **TELL** to record an observation and **ASK** to query what follows. Deriving a conclusion from stored statements is **inference**. A **model** is an assignment of truth values that makes the statements under consideration true. KB ⊨ Q means Q holds in every model of the KB. One possible world where the KB holds and Q fails is a **counterexample**.',
+        example: 'A robot has two neighboring squares, left and right. Its square is breezy exactly when at least one neighbor contains a pit. What can the robot infer?',
+        steps: [
+          'TELL the KB “there is a breeze.” The rule requires a pit on the left, on the right, or on both sides. ASK “Is the left square a pit?” A right-only pit fits all the evidence. A definite yes would go too far.',
+          'Suppose the robot instead records calm air. Either neighboring pit would have caused a breeze. Every model with calm air therefore has both neighbors pit-free. The rule says nothing about more distant squares.',
+          'A **valid** statement holds in every assignment. P ∨ ¬P is one example, also called a **tautology**. A **satisfiable** one holds in at least one, as P ∧ Q does. An **unsatisfiable** one, such as P ∧ ¬P, holds in none. A valid statement is also satisfiable.',
+        ],
+        check: ['If P and Q together entail P ∧ Q, must either fact alone entail it?', 'No. P true and Q false is a counterexample for P alone. P false and Q true is a counterexample for Q alone. Similarly, knowing P ∨ Q leaves open which individual statement is true.'],
+      },
+      {
+        id: 'clauses',
+        questions: ['canvas-6-6', '6-demorgan', '6-cnf', '6-distribute'],
+        title: 'Put a rule into clause form',
+        idea: 'A **literal** is one proposition or its negation, such as R or ¬R. A **clause** joins literals with OR. **Conjunctive normal form** (CNF) joins clauses with AND. A lone literal counts as a clause. In an unparenthesized formula, ¬ binds first, then ∧, then ∨. Thus A ∧ B ∨ C groups as (A ∧ B) ∨ C.',
+        example: 'An alarm should imply both a light and a bell. Convert A → (L ∧ B) to CNF.',
+        steps: [
+          'Remove the arrow. “If A then X” has the same truth table as ¬A ∨ X. Our sentence becomes ¬A ∨ (L ∧ B). For a two-way arrow, first write one implication for each direction.',
+          'Push any negations down to single propositions. De Morgan’s laws turn ¬(L ∨ B) into ¬L ∧ ¬B and ¬(L ∧ B) into ¬L ∨ ¬B. Two negations cancel. Here ¬A is already a literal.',
+          'Distribute OR across AND. The result is (¬A ∨ L) ∧ (¬A ∨ B). When the alarm is active, the first clause requires the light and the second requires the bell.',
+        ],
+        check: ['How would you write ¬(P ∨ Q) ∨ R as an AND of clauses?', 'Push the negation inward to get (¬P ∧ ¬Q) ∨ R. Distribute R to obtain (¬P ∨ R) ∧ (¬Q ∨ R).'],
+      },
+      {
+        id: 'resolution',
+        questions: ['canvas-6-8', '6-resolve', '6-resolve-chain'],
+        title: 'Resolve one pair of opposite literals',
+        idea: '**Resolution** combines two clauses. Pick a proposition that appears positively in one and negatively in the other. Remove that one complementary pair and join everything left with OR. The clause you derive is called the **resolvent**.',
+        example: 'One note says “the key is in the bag or the drawer” (B ∨ D). A second says “if it is in the drawer, it is tagged” (¬D ∨ T). What follows?',
+        steps: [
+          'Circle D in the first clause and ¬D in the second. The letters must refer to the same fact.',
+          'Remove those two literals. B remains on the left and T on the right. The result is B ∨ T.',
+          'Check the reasoning by cases. With D false, the first note requires B. With D true, the second requires T. Either way the new clause holds.',
+        ],
+        check: ['Resolve (A ∨ B) with (¬A ∨ ¬B) on A. Does this give the empty clause?', 'The result is B ∨ ¬B, which is always true. Removing both pairs at once would incorrectly produce a contradiction. One binary resolution step removes exactly one pair.'],
+      },
+      {
+        id: 'refutation',
+        questions: ['6-refutation', '6-empty'],
+        title: 'Prove a claim by trying to refute it',
+        idea: 'To prove KB ⊨ Goal, ask whether the rules could all hold while Goal is false. Add ¬Goal to the KB, convert to clauses, then resolve. Deriving the **empty clause** (□) means that the combined assumptions cannot all hold. The original KB therefore entails Goal.',
+        example: 'A badge was scanned. A scan unlocks the door, and an unlocked door lights the entry lamp. Must the lamp be lit?',
+        steps: [
+          'Write S for scanned, U for unlocked, and L for lit. The facts and rules in clause form are S, (¬S ∨ U), and (¬U ∨ L). Add ¬L, the opposite of the proposed conclusion.',
+          'Resolve S with (¬S ∨ U) to get U. Resolve U with (¬U ∨ L) to get L.',
+          'Resolve L with ¬L. Nothing remains, giving □. No assignment can make the original facts and ¬L true together. A search that has merely paused without finding □ proves nothing yet.',
+        ],
+        check: ['Could the rule S → L alone prove L by refutation? Try to build a counterexample.', 'Set S and L both false. The rule still holds and ¬L holds too. This is a model of the combined assumptions, so a sound proof cannot derive □.'],
+      },
+      {
+        id: 'chaining',
+        questions: ['canvas-6-7', 'canvas-6-9', '6-definite', '6-chaining'],
+        title: 'Work forward from facts or backward from a goal',
+        idea: 'A **definite clause** has exactly one positive literal. In ¬Wet ∨ ¬Cold ∨ Icy, Icy is the only positive one. Read the clause as Wet ∧ Cold → Icy. The facts on the left are the **premises**. Once every premise holds, the rule gives its conclusion. A positive fact on its own is also a definite clause.',
+        example: 'A maintenance log contains Wet, Cold, Wet ∧ Cold → Icy, and Icy → ClosePath.',
+        steps: [
+          '**Forward chaining** starts with Wet and Cold, derives Icy, then derives ClosePath. This is useful when new observations arrive and you want all their consequences.',
+          '**Backward chaining** starts with “Should we close the path?” It looks for rules that conclude ClosePath. That leads to Icy, then to the two required observations. Finding both in the log proves the goal.',
+          'Check the shape of the rules before choosing an algorithm. A clause like ClosePath ∨ SendCrew allows two positive alternatives. Standard definite-clause chaining cannot directly use the whole base in that form. General propositional resolution can.',
+        ],
+        check: ['Why does the single observation Cold fail to fire the first rule?', 'Its premises are joined by AND. You still need Wet. In backward chaining, Wet would remain an unproved subgoal.'],
+      },
+    ],
+  },
+  {
+    module: 7,
+    sections: [
+      {
+        id: 'terms',
+        questions: ['canvas-7-2', '7-language', '7-representation', '7-grounding'],
+        title: 'Name an object and make a claim about it',
+        idea: 'Propositional logic gives each whole fact a name. **First-order logic** lets us talk about the objects inside a fact. The collection of objects you are talking about is the **domain**. A **constant** names one object (Ada). A **variable** stands for an object (x). A **function** returns an object (OwnerOf(Bike7)). These are all **terms**. A **predicate** applied to terms makes a claim that can be true or false.',
+        example: 'Read Borrowed(Ada, Bike7) and Insured(OwnerOf(Bike7)) aloud.',
+        steps: [
+          'Borrowed is a two-place predicate. Its first argument is the borrower and its second is the item. Swapping the two changes the claim. Bike7 by itself names an object.',
+          'Read OwnerOf(Bike7) from the inside out. It returns the owner. Insured then makes a claim about that person. An expression with no variables, such as this one, is **ground**.',
+          'To say that two bikes are red, write Red(Bike7) ∧ Red(Bike8). Each side is a complete claim. Red(Bike7 ∧ Bike8) is malformed because AND connects claims and each bike name is just a term.',
+        ],
+        further: {
+          title: 'Replace a variable with every name in a small domain',
+          body: 'Suppose there are exactly two objects, A and B. The symbol ∃ means “there is at least one.” Grounding ∃x Connected(A, x) gives Connected(A, A) ∨ Connected(A, B). Either instance is enough. The symbol ∀ means “for every.” Grounding ∀x Connected(A, x) joins the same two instances with ∧ because both must hold.',
+        },
+        check: ['In Knows(Ada, GuideOf(x)), which part returns a person, and which part makes a claim?', 'GuideOf(x) returns a person. Knows makes the claim that Ada knows that person. The free variable x still needs an assignment or a quantifier.'],
+      },
+      {
+        id: 'quantifiers',
+        questions: ['canvas-7-3', 'canvas-7-4', '7-all', '7-some', '7-none', '7-vacuous'],
+        title: 'Translate “every,” “some,” and “only”',
+        idea: 'A **quantifier** says how many objects a claim covers. ∀x means “for every object x in the domain.” ∃x means “there exists at least one object x.” For “every A is B,” use ∀x (A(x) → B(x)). For “some A is B,” use ∃x (A(x) ∧ B(x)). The arrow restricts a universal rule. AND makes one witness meet both requirements.',
+        example: 'Translate “Some guide leads only beginners.” Let Leads(g, p) mean that guide g leads person p.',
+        steps: [
+          'Choose one guide with ∃g. Require Guide(g) of that same object. For “only beginners,” consider every person p that g might lead.',
+          'Write ∃g (Guide(g) ∧ ∀p (Leads(g, p) → Beginner(p))). Someone g does not lead places no demand on this rule. A guide with no participants also satisfies this “only” condition. To require a participant, add ∃p Leads(g, p) inside the guide’s scope.',
+          '“A guide leads two different people” needs two witnesses and an inequality, ∃p ∃q (Leads(g, p) ∧ Leads(g, q) ∧ p ≠ q), for the chosen guide g. Without p ≠ q, the same person can fill both places.',
+        ],
+        check: ['Does ∀x (Guide(x) → Trained(x)) say that any guides exist?', 'No. It rules out an untrained guide. In a domain containing only hikers, the rule is true because no guide breaks it. This is called vacuous truth.'],
+      },
+      {
+        id: 'scope',
+        questions: ['canvas-7-1', 'canvas-7-7', '7-order', '7-negation'],
+        title: 'Track which choice depends on which',
+        idea: 'The **scope** of a quantifier is the part of the formula it governs. Within that scope, the variable it names is **bound**. A variable outside a matching quantifier is **free**. A **sentence** has no free variables. When quantifiers are nested, an inner choice can depend on choices made outside it.',
+        example: 'Two hikers have different guides. Compare ∀h ∃g Guides(g, h) and ∃g ∀h Guides(g, h), taking h over hikers and g over guides.',
+        steps: [
+          'Read the first from left to right. Pick any hiker, then find a guide for that hiker. Ada can have Lee while Bo has Jo. Every hiker has a guide.',
+          'In the second, choose a single guide before considering the hikers. That person must guide everyone. Separate guides who each lead only their own hiker make the first sentence true and the second false.',
+          'Negating “every” asks for a counterexample. ¬∀x (A(x) ∧ B(x)) becomes ∃x (¬A(x) ∨ ¬B(x)). Negating “some” works the other way, so ¬∃x A(x) becomes ∀x ¬A(x). Only the bound variable changes quantifier.',
+        ],
+        check: ['In ¬∀x (P(x) ∧ R(w)), is w bound after the negation is moved inward?', 'No. The result is ∃x (¬P(x) ∨ ¬R(w)). Only x was quantified. By contrast, ∀x (P(x) ∨ ¬P(x)) is a closed, valid sentence because each object either has P or lacks it.'],
+      },
+      {
+        id: 'witnesses',
+        questions: ['canvas-7-8', '7-universal-instantiation', '7-existential-instantiation', '7-skolem'],
+        title: 'Use a universal rule or name a witness',
+        idea: '**Universal instantiation** uses an “every” rule on a particular term. **Existential instantiation** gives an unnamed witness a fresh name. Knowing that someone holds a key lets us reason about that holder. It does not tell us the holder is any particular person we already know.',
+        example: 'A register says every locker has an owner. How can a proof refer to that owner?',
+        steps: [
+          'Write ∀l ∃p Owns(p, l), with l ranging over lockers. For locker L7, universal instantiation gives ∃p Owns(p, L7). A fresh constant K can name a witness in this instance.',
+          'To prepare the original rule for resolution before choosing a locker, replace p with a fresh function Keeper(l). The result is ∀l Owns(Keeper(l), l). Different lockers may have different owners, and two lockers may share one.',
+          'This removal of existential quantifiers is **Skolemization**. A witness depends on universally quantified variables already in scope. With none, use a fresh constant. The transformed clauses preserve whether a model exists, which suffices for a contradiction proof.',
+        ],
+        check: ['For ∀a ∃b ∀c R(a, b, c), should the new term for b be F(a) or F(a, c)?', 'F(a). Choose b after seeing a but before c is chosen. The result is ∀a ∀c R(a, F(a), c). A function of c would permit a different witness for each later value.'],
+      },
+      {
+        id: 'unification',
+        questions: ['canvas-7-5', 'canvas-7-6', '7-unify', '7-unify-function', '7-repeat', '7-occurs'],
+        title: 'Find one substitution that makes two expressions match',
+        idea: '**Unification** finds replacements for variables that make two expressions identical. Write x ↦ Ada for “replace every x with Ada.” Match outer names and argument counts, then compare arguments in order. Push each binding through what remains. A **most general unifier** leaves every choice open that the match does not force.',
+        example: 'Match Carries(x, BagOf(x)) with Carries(GuideOf(y), z).',
+        steps: [
+          'The outer predicate and its two argument positions agree. The first position forces x ↦ GuideOf(y). Substitute this inside BagOf(x) too.',
+          'The second position now forces z ↦ BagOf(GuideOf(y)). With both replacements, the two expressions read Carries(GuideOf(y), BagOf(GuideOf(y))). The match leaves y free.',
+          'A repeated variable must get one value. Pair(x, x) cannot match Pair(A, B) for different constant symbols A and B. The **occurs check** also rejects x ↦ BagOf(x) because expanding that binding would require an infinite term.',
+        ],
+        check: ['Can Pair(x, x) match Pair(F(y), F(A))? Give the bindings.', 'Yes. The second position requires F(y) and F(A) to match, so y ↦ A. Then x ↦ F(A) satisfies both positions. Verify by substituting in each expression.'],
+      },
+      {
+        id: 'apply-rules',
+        questions: ['7-gmp', '7-gmp-binding'],
+        title: 'Carry the same binding through a rule',
+        idea: '**Modus ponens** says that from P and P → Q you can infer Q. **Generalized modus ponens** applies the same idea to predicates with variables and several premises. Find one consistent set of bindings that makes every premise match a known fact, then apply it to the conclusion.',
+        example: 'The rule is Owns(p, b) ∧ Insured(b) → Covered(p). The facts are Owns(Ada, Bike7), Owns(Bo, Bike8), and Insured(Bike7).',
+        steps: [
+          'Try the first ownership fact. It binds p to Ada and b to Bike7. The next premise now asks for Insured(Bike7), which is present.',
+          'Use that same substitution in Covered(p) to derive Covered(Ada). This is forward chaining. Starting with the goal Covered(Ada) and looking for a bike Ada owns that is insured is backward chaining.',
+          'Trying Bo binds b to Bike8. The insurance fact about Bike7 cannot finish that proof. A missing insurance fact leaves Bo’s coverage unknown.',
+        ],
+        check: ['If you add Insured(Bike8), which new conclusion follows and why?', 'Covered(Bo). The two premises now match with the single substitution p ↦ Bo and b ↦ Bike8.'],
+      },
+      {
+        id: 'first-order-resolution',
+        questions: ['canvas-7-9', 'canvas-7-10', '7-fol-resolution'],
+        title: 'Resolve clauses that contain variables',
+        idea: 'First-order resolution adds unification to propositional resolution. Start with clauses in OR form. First give variables from different clauses distinct names, a step called **standardizing apart**, so unrelated variables can take different values. Pick opposite literals with matching predicates, unify their arguments, delete that pair, and apply the substitution to **all** remaining literals.',
+        example: 'Resolve ¬Carries(p, k) ∨ Opens(p, DoorOf(k)) with Carries(Ada, Key7).',
+        steps: [
+          'The first clause means that anyone who carries a key opens that key’s door. The second clause says Ada carries Key7. The opposite Carries literals match with p ↦ Ada and k ↦ Key7.',
+          'Remove those two literals. Opens(p, DoorOf(k)) survives. Applying both bindings gives Opens(Ada, DoorOf(Key7)). Leaving k untouched inside DoorOf would lose part of the binding.',
+          'If two different predicates offer complementary pairs, each choice can produce its own legitimate one-step result. Each step still removes just one pair. To prove a goal by refutation, add its negation and continue toward □, the empty clause.',
+        ],
+        further: {
+          title: 'Try a pair of clauses with two possible pivots',
+          body: 'Take P(F(x)) ∨ Q(x) and ¬P(y) ∨ ¬Q(z) ∨ R(y, z). Resolving on P forces y ↦ F(x) and leaves Q(x) ∨ ¬Q(z) ∨ R(F(x), z). Starting afresh and resolving on Q instead forces z ↦ x and leaves P(F(x)) ∨ ¬P(y) ∨ R(y, x). Each step chooses its own pair and carries only the bindings that pair requires.',
+        },
+        check: ['Use the Carries rule above with the clause Carries(Ada, Key7) ∨ Lost(Key7). What survives?', 'Opens(Ada, DoorOf(Key7)) ∨ Lost(Key7). The other clause contained a second alternative. Resolution keeps it, so the proof does not yet guarantee that Ada opens the door.'],
+      },
+    ],
+  },
+  {
+    module: 8,
+    sections: [
+      {
+        id: 'joint-table',
+        questions: ['canvas-8-3', '8-rain-marginal'],
+        title: 'Read a joint probability table',
+        idea: 'A **probability** runs from 0 (impossible) to 1 (certain). A probability of 0.15 means 15 out of 100 in the long run. A **random variable** describes an uncertain value, such as whether a machine has a fault. An **event** is a condition you care about. A **full joint distribution** gives a probability for every complete combination of the variables.',
+        example: 'Pick one machine at random from these 100. What is the chance it has a fault, whether or not it raised an alert?',
+        table: {
+          caption: 'Machines grouped by fault and alert',
+          headings: ['Machine status', 'Alert', 'No alert', 'Total'],
+          rows: [['Fault', '6', '4', '10'], ['No fault', '9', '81', '90'], ['Total', '15', '85', '100']],
+        },
+        steps: [
+          'One interior cell represents a joint event. Six machines both have a fault and raised an alert, so P(fault ∧ alert) = 6/100 = 0.06. The four interior cells cover all 100 machines exactly once.',
+          'For P(fault), the alert status is irrelevant. Add the two fault cells and divide by 100. The answer is (6 + 4)/100 = 0.10. Adding over a variable this way is **marginalization**.',
+          'The same method works with three variables. For P(toothache) in a table of toothache, cavity, and probe catch, keep every toothache=yes row. Sum across both cavity values and both catch values, giving four cells for binary variables.',
+        ],
+        check: ['What is the probability that a randomly selected machine has no fault and raised no alert? How about just no alert?', 'The joint event occupies one cell, 81/100 = 0.81. The no-alert margin includes both fault states, (4 + 81)/100 = 0.85.'],
+      },
+      {
+        id: 'combine-events',
+        questions: ['canvas-8-2', '8-union', '8-exclusive'],
+        title: 'Count “not,” “both,” and “either”',
+        idea: 'The **complement** ¬A contains everything outside A, so P(¬A) = 1 − P(A). The **intersection** A ∧ B contains cases where both happen. The **union** A ∨ B contains cases where at least one happens, including both. Adding P(A) and P(B) counts the overlap twice.',
+        example: 'Of 100 commuters, 40 ride a bus, 30 ride a train, and 50 ride at least one of the two. How many ride both?',
+        steps: [
+          'Add the two group sizes, 40 + 30 = 70. There are only 50 distinct people in the combined group. The 20 extra counts came from people counted once for each mode.',
+          'So P(bus ∧ train) = 0.20. In general, P(A ∨ B) = P(A) + P(B) − P(A ∧ B). The 50 people outside the union ride neither mode.',
+          '**Mutually exclusive** events cannot both happen. Their overlap is zero, so you can add their probabilities directly. Two positive-probability events that are mutually exclusive are dependent, since observing one rules out the other.',
+        ],
+        check: ['If 40% ride the bus, 30% ride the train, and 10% ride both, what fraction rides neither?', 'The union is 0.40 + 0.30 − 0.10 = 0.60. Its complement is 1 − 0.60 = 0.40, or 40%.'],
+      },
+      {
+        id: 'condition',
+        questions: ['canvas-8-1', '8-rain-given-wind', '8-wind-given-rain', '8-alert-likelihood', '8-product-rule', '8-zero-conditional'],
+        title: 'Change the denominator when evidence arrives',
+        idea: 'In P(A | B), read the vertical bar as “given.” First keep only the cases where B happened. Then find the fraction of those cases where A happened too. In symbols, **conditional probability** is P(A | B) = P(A ∧ B) / P(B). It is defined this way when P(B) is greater than zero. P(A | B,C) means to keep cases satisfying both B and C.',
+        example: 'Among 100 machines, 10 have a fault, 15 raise an alert, and 6 do both. Is “fault given alert” the same as “alert given fault”?',
+        steps: [
+          'Given an alert, your comparison group has 15 machines. Six have a fault. P(fault | alert) = 6/15 = 0.40.',
+          'Given a fault, your group has 10 machines. Six raised an alert. P(alert | fault) = 6/10 = 0.60. The numerator stays the same while the denominator changes.',
+          'Rearranging gives the **product rule**, P(A ∧ B) = P(A | B)P(B) = P(B | A)P(A). From the fault side, 0.60 × 0.10 = 0.06. From the alert side, 0.40 × 0.15 = 0.06.',
+        ],
+        check: ['Suppose P(A | B,C) = P(B | A,C) and P(A ∧ B | C) is positive. Why must P(A | C) equal P(B | C)?', 'Work entirely inside the C cases. The same joint probability is P(A | B,C)P(B | C) and P(B | A,C)P(A | C). The first factor on each side is the same positive number. Dividing both sides by it leaves equal marginals.'],
+      },
+      {
+        id: 'bayes-rule',
+        questions: ['8-fault-posterior', '8-bayes', '8-base-rate'],
+        title: 'Update a belief with Bayes’ rule',
+        idea: 'A **hypothesis** is a possible explanation, such as a fault in a machine. Its **prior**, or base rate, is its chance before new evidence arrives. A **likelihood** asks how often you would see that evidence if the hypothesis were true. The **posterior** is the chance of the hypothesis after seeing the evidence. Write H for the hypothesis and E for the evidence. The bar means “given.”',
+        formula: ['P(H | E)', '=', 'P(E | H)', '×', 'P(H)', '÷', 'P(E)'],
+        example: 'A machine raises an alert. Faults occur in 10% of machines. The alert sounds for 60% of faulty machines and 10% of healthy ones. How likely is a fault now?',
+        steps: [
+          'Start with 100 machines. Ten have a fault (the prior). Six of those ten raise an alert (the likelihood is 60%). This gives 6 machines with both a fault and an alert.',
+          'Account for the other route to an alert. Ninety machines are healthy, and 9 of those raise an alert. That makes 15 alerts in all. This total supplies the denominator P(alert) = 0.15.',
+          'Among those 15 alerts, 6 come from a fault. The posterior is 6/15 = 40%. In the formula, 0.60 × 0.10 / 0.15 = 0.40. The alert raised the chance of a fault from 10% to 40%.',
+        ],
+        check: ['Suppose an improved sensor gives only 3 false alerts per 100 machines, while the 6 true alerts stay the same. What is the new posterior?', 'There are now 9 alerts. Six correspond to faults, so P(fault | alert) = 6/9, about 67%. The denominator includes every route to the observed evidence.'],
+      },
+      {
+        id: 'normalize',
+        questions: ['canvas-8-4', 'canvas-8-6', '8-total-probability', '8-normalizer', '8-normalized-posterior'],
+        title: 'Turn weights into probabilities',
+        idea: 'Sometimes a calculation gives a **weight** for each possible answer. The weights already have the right proportions, but their sum may be smaller or larger than 1. **Normalize** them by dividing each by their total. The symbol α (alpha) often stands for the common multiplier, 1 divided by the total.',
+        example: 'A parcel comes from depot A with probability 0.75 or depot B with probability 0.25. At A, 20% of parcels arrive late. At B, 60% arrive late. Where did a late parcel probably start?',
+        steps: [
+          'For A and late, the joint weight is 0.75 × 0.20 = 0.15. For B and late, it is 0.25 × 0.60 = 0.15. These are the only two routes to a late parcel.',
+          'Add the weights to get P(late) = 0.30. This is the **law of total probability**. A route with zero chance contributes zero. For instance, if a trail gets muddy only when it rains, P(mud) = P(mud | rain)P(rain).',
+          'Normalize the depot weights. Each posterior is 0.15/0.30 = 0.50. Although B has the higher late rate, A handles three times as many parcels. A late parcel is equally likely to come from either.',
+        ],
+        check: ['Two possible answers have weights 0.2 and 0.3. What are α and the two normalized probabilities?', 'The weights total 0.5, so α = 1/0.5 = 2. Multiply both weights by 2 to get 0.4 and 0.6. Check that they sum to 1.'],
+      },
+      {
+        id: 'independence',
+        questions: ['canvas-8-5', '8-independent', '8-independent-joint', '8-conditional-independence'],
+        title: 'Decide when probabilities can be multiplied',
+        idea: 'Events are **independent** if learning that one happened leaves the probability of the other unchanged. Equivalently, P(A ∧ B) = P(A)P(B). You need an independence assumption or enough information to check the equality. The product rule using a conditional probability works in either case.',
+        example: 'On a delivery route, assume rain and a scanner failure are independent. Each happens on 20% of trips. What is the chance a trip has neither?',
+        steps: [
+          'The chance of no rain is 1 − 0.20 = 0.80. The chance of no failure is also 0.80. Complements of independent events are independent too.',
+          'Multiply to get P(no rain ∧ no failure) = 0.80 × 0.80 = 0.64. Both bad events can also occur on the same trip, with probability 0.20 × 0.20 = 0.04.',
+          '**Conditional independence** means the same test holds within each value of some known condition C. Two lamps can both tend to be on when a shop is open. They can still switch independently once you know whether the shop is open.',
+        ],
+        check: ['P(A) = 0.4, P(B) = 0.5, and P(A ∧ B) = 0.1. Are these events independent? Are they mutually exclusive?', 'Neither. Independence would give 0.4 × 0.5 = 0.2. Mutual exclusivity would give zero. The observed overlap is 0.1.'],
+      },
+      {
+        id: 'naive-bayes',
+        questions: ['8-naive-assumption', '8-naive-compare'],
+        title: 'Compare explanations using naïve Bayes',
+        idea: 'A **classifier** selects a category from observed features. **Naïve Bayes** assumes the features are independent once the category is fixed. Multiply the prior for each category by the likelihood of each observed feature in that category. Compare the scores, or normalize them if you need probabilities.',
+        example: 'A sorter guesses whether a fruit is a pear or an apple from two clues, green skin and a long neck. Half the fruit are pears and half apples.',
+        table: {
+          caption: 'Feature probabilities within each category',
+          headings: ['Fruit', 'P(green | fruit)', 'P(long neck | fruit)'],
+          rows: [['Pear', '0.80', '0.75'], ['Apple', '0.40', '0.25']],
+        },
+        steps: [
+          'For a green, long-necked fruit, the pear score is 0.50 × 0.80 × 0.75 = 0.30. The apple score is 0.50 × 0.40 × 0.25 = 0.05.',
+          'Choose pear because 0.30 is larger. For a posterior probability, divide 0.30 by (0.30 + 0.05) to get 6/7, about 86%.',
+          'The assumption concerns green skin and a long neck **within each fruit category**. If these clues are strongly linked even within pears or within apples, multiplying their separate likelihoods can count similar evidence twice.',
+        ],
+        check: ['Do you need to compute the denominator to decide which fruit wins? What if you want the chance it is an apple?', 'The common denominator leaves the ranking unchanged. For a probability, use it. The apple posterior is 0.05/0.35 = 1/7, about 14%.'],
+      },
+    ],
+  },
+  {
+    module: 9,
+    sections: [
+      {
+        id: 'read-network',
+        questions: ['canvas-9-2', 'canvas-9-7', 'canvas-9-9', '9-structure', '9-cpt-size', '9-rows'],
+        title: 'Read the arrows and the local tables',
+        idea: 'A **Bayesian network** describes uncertain variables with a graph and a table for each variable. In Rain → WetGrass, Rain is a **parent** of WetGrass, and WetGrass is its **child**. A node with no parents is a **root**. Arrows give the direction for assembling the probabilities. You can still use an observation of wet grass to infer something about rain.',
+        example: 'A garden model has arrows Rain → WetGrass and Sprinkler → WetGrass. What must the table for WetGrass contain?',
+        table: {
+          caption: 'Chance the grass is wet or dry, given each pair of parent values',
+          headings: ['Rain', 'Sprinkler', 'Chance wet', 'Chance dry'],
+          rows: [['Yes', 'On', '0.95', '0.05'], ['Yes', 'Off', '0.80', '0.20'], ['No', 'On', '0.70', '0.30'], ['No', 'Off', '0.10', '0.90']],
+        },
+        steps: [
+          'In a **conditional probability table** (CPT), choose a row by fixing the parents. In the rain=yes, sprinkler=off row, wet and dry exhaust the possible grass states. Their probabilities add to 1. Each row has its own total of 1.',
+          'Two yes/no parents have 2 × 2 = 4 combinations. Three have 8. For a yes/no child, one probability in each row determines the other by subtraction from 1.',
+          'The graph must be directed and **acyclic**. Following arrows may never take you back to your starting node. An arrow can skip over intermediate nodes. A graph X → Y → Z can also contain X → Z.',
+        ],
+        check: ['A proposed table gives P(wet | rain, sprinkler off) = 0.7 and P(dry | rain, sprinkler off) = 0.2. Is that row valid?', 'No. The values are for the same parent combination and cover all child states. They sum to 0.9. If 0.7 is correct, dry must have probability 0.3.'],
+      },
+      {
+        id: 'factorization',
+        questions: ['canvas-9-3', 'canvas-9-4', 'canvas-9-5', 'canvas-9-6', '9-factorization', '9-joint'],
+        title: 'Multiply one local probability per node',
+        idea: 'A **joint probability** gives the chance of several specified values occurring together. A comma in P(R, W, L) means all three occur. In a Bayesian network each node contributes the probability of its assigned value given its parents. Multiplying these local pieces is called **factorization**. A root contributes its ordinary probability.',
+        example: 'Rain → WetPath → Late is the whole graph. Rain has probability 0.20. On rainy days the path is wet with probability 0.80. With a wet path, a bus is late with probability 0.50.',
+        steps: [
+          'Write one term for each node. P(R, W, L) = P(R)P(W | R)P(L | W). For all three events happening, multiply 0.20 × 0.80 × 0.50 = 0.08.',
+          'The general **chain rule** also writes the joint as P(R)P(W | R)P(L | W,R). Here, knowing W makes R irrelevant to the last probability, so P(L | W,R) simplifies to P(L | W). That simplification comes from the graph.',
+          'The chain rule works in reverse order too, P(L)P(W | L)P(R | W,L). A new ordering is allowed, but dropping a conditioning variable requires an independence the graph actually supports.',
+        ],
+        check: ['For a graph with only D → A and D → B, how do you write P(D, A, B)?', 'P(D)P(A | D)P(B | D). D is the root. Each child has only D as a parent. Multiplying P(A) and P(B) would ignore that shared parent.'],
+      },
+      {
+        id: 'paths',
+        questions: ['canvas-9-1', '9-chain', '9-common-cause', '9-explaining-away'],
+        title: 'See when observing a node changes dependence',
+        idea: 'Three small graphs explain many independence questions. In a **chain**, X → M → Y, observing M blocks that path. In a **fork**, X ← M → Y, observing the shared cause M also blocks the path. In a **collider**, X → M ← Y, the path is initially blocked. Observing the shared effect M, or evidence from a descendant of M, can open it. In a larger graph, check other paths too.',
+        example: 'Two independent sensors each trip with probability ½. A bell rings whenever either trips. If the bell rings, are their states still independent?',
+        steps: [
+          'Before hearing the bell there are four equally likely states (neither, first only, second only, and both). Hearing the bell removes “neither.” Three equally likely states remain.',
+          'Among those three, the first sensor tripped in two, so P(first | bell) = 2/3. Likewise P(second | bell) = 2/3. But both tripped in only one, so P(both | bell) = 1/3. Multiplying the two conditional marginals would give 4/9.',
+          'If you now discover the first sensor tripped, only “first only” and “both” remain. The chance of the second drops from 2/3 to 1/2. This is **explaining away**. One cause already accounts for the observed effect.',
+        ],
+        further: {
+          title: 'Check independence when an alarm is imperfect',
+          body: 'Let two independent causes each occur 10% of the time. The alarm rings 90% of the time with both causes, 50% with exactly one, and 1% with neither. Multiply each prior row by its alarm chance. The weights for both, first only, second only, and neither are 0.009, 0.045, 0.045, and 0.0081. Their sum is 0.1071. Given an alarm, the chance of both is 0.009/0.1071 ≈ 0.084. Each individual cause has probability (0.009 + 0.045)/0.1071 ≈ 0.504. The product 0.504 × 0.504 ≈ 0.254 differs from 0.084, so the causes are dependent given the alarm.',
+        },
+        check: ['Suppose the only arrows are Season → Rain and Season → HeaterUse. Which observation blocks the path between Rain and HeaterUse?', 'Observing Season fixes their common cause. In this graph the two effects are independent given Season. An unobserved season can make the two effects move together.'],
+      },
+      {
+        id: 'blanket',
+        questions: ['9-local-independence', '9-blanket', '9-context'],
+        title: 'Find the neighbors that matter',
+        idea: 'A **descendant** is reachable by following arrows forward. Given its parents, a node is independent of its other non-descendants. A different question asks which observations would shield a node from **all** other nodes, including distant descendants. Its **Markov blanket** consists of its parents, its children, and the other parents of those children.',
+        example: 'The only arrows are Weather → Traffic, Traffic → Late, Breakdown → Late, and Late → Complaint. Find the blanket of Traffic.',
+        steps: [
+          'Look backward one arrow for the parent Weather. Look forward one arrow for the child Late. Then look at Late’s other parent, Breakdown. These three nodes form Traffic’s blanket.',
+          'Complaint is a grandchild. With Late already observed, Complaint adds no further information about Traffic in this graph. Breakdown belongs because it provides another explanation for Late.',
+          'Some independences hold only at a particular value. If a table gives P(wet | heavy rain, sprinkler on) = P(wet | heavy rain, sprinkler off) = 0.99, the sprinkler is irrelevant in heavy rain. Other rows can still depend on it. This is **context-specific independence**.',
+        ],
+        check: ['If a node X has its parents observed, could observing an unobserved child still change your belief about X?', 'Yes. The local independence statement covers non-descendants. A child is a descendant and can provide diagnostic evidence about X.'],
+      },
+      {
+        id: 'enumeration',
+        questions: ['9-enumeration', '9-conditional-query'],
+        title: 'Add the cases you cannot observe',
+        idea: '**Inference by enumeration** means writing down the possible complete assignments compatible with the evidence and adding their joint probabilities. A **query variable** is what you want to learn. An **evidence variable** has a known value. A **hidden variable** has to be considered and then summed away.',
+        example: 'A machine may vibrate and run hot. The only parent of both indicators is Fault. Given each fault state, the two indicators are independent. How often do both appear?',
+        table: {
+          caption: 'Two possible explanations for the indicators',
+          headings: ['State', 'P(state)', 'P(vibration | state)', 'P(hot | state)'],
+          rows: [['Fault', '0.20', '0.75', '0.80'], ['No fault', '0.80', '0.25', '0.40']],
+        },
+        steps: [
+          'With a fault, the joint weight for both indicators is 0.20 × 0.75 × 0.80 = 0.12. Without a fault, it is 0.80 × 0.25 × 0.40 = 0.08.',
+          'The states are mutually exclusive and exhaustive. Sum the weights to get P(vibration ∧ hot) = 0.20. If you observe both and ask for P(fault | vibration, hot), divide the fault weight by the evidence total to get 0.12/0.20 = 0.60.',
+          'Change the query to P(hot | vibration). The numerator stays 0.20, but the denominator includes all vibrating machines, 0.20 × 0.75 + 0.80 × 0.25 = 0.35. The result is 0.20/0.35 = 4/7.',
+        ],
+        check: ['With both indicators observed, what is P(no fault | vibration, hot)?', 'Use the other row and the same evidence total, 0.08/0.20 = 0.40. Together the two fault-state probabilities add to 1.'],
+      },
+      {
+        id: 'factor-operations',
+        questions: ['canvas-9-8', 'canvas-9-10', '9-join', '9-sum-out', '9-evidence', '9-factor-normalization'],
+        title: 'Restrict, join, and sum a table',
+        idea: 'A **factor** is a table of numbers indexed by variables. Its **scope** is the set of variables needed to look up an entry. Intermediate factors can hold weights that do not sum to 1. You can restrict a factor to observed values, join compatible rows by multiplication, or sum out a variable by addition.',
+        example: 'Let R mean rain and W mean wet path. You observe a wet path. The forecast says P(rain) = 0.20, P(wet | rain) = 0.80, and P(wet | no rain) = 0.10.',
+        table: {
+          caption: 'A join after restricting to wet paths',
+          headings: ['R', 'P(R)', 'P(wet | R)', 'Joined weight'],
+          rows: [['Rain', '0.20', '0.80', '0.16'], ['No rain', '0.80', '0.10', '0.08']],
+        },
+        steps: [
+          '**Restrict** the path table by keeping wet entries. Keeping both wet and dry would discard what you observed.',
+          '**Join** on the rain value. The rain row multiplies 0.20 by 0.80. The no-rain row multiplies 0.80 by 0.10. In general, joining f(A,B) and g(B,C) gives h(A,B,C). The shared B appears once. With no shared variables, every pair of rows is compatible.',
+          '**Sum out** R if you just want P(wet). Add the two joined weights, 0.16 + 0.08 = 0.24. If R is your query, keep its rows instead and normalize them. P(rain | wet) = 0.16/0.24 = 2/3.',
+        ],
+        check: ['What variables remain after joining f(A,B) with g(C,D) and then summing out B?', 'The join has scope A, B, C, D. For each fixed A, C, D, add the entries over B. The result has scope A, C, D.'],
+      },
+      {
+        id: 'variable-elimination',
+        questions: ['9-eliminate-order', '9-operations', '9-order-cost'],
+        title: 'Finish a query by variable elimination',
+        idea: '**Variable elimination** does the same sums as enumeration while reusing smaller tables. Restrict the evidence first. For each hidden variable, join every factor that mentions it and then sum over it. Finally join the surviving factors and normalize the query. You must multiply entries for the same hidden value before adding across values.',
+        example: 'Rain → WetPath → Late. A bus is late. What is P(rain | late)? Rain occurs on 20% of days. The path is wet on 80% of rainy days and 10% of other days. The bus is late on 50% of wet paths and 5% of dry ones.',
+        steps: [
+          'Restrict the Late table to late=yes. Rain is the query. WetPath is hidden. Join P(wetness | rain status) with P(late | wetness), then sum the wet and dry terms for each rain status.',
+          'On rainy days this gives 0.80 × 0.50 + 0.20 × 0.05 = 0.410. On other days it gives 0.10 × 0.50 + 0.90 × 0.05 = 0.095. WetPath is now gone from the table.',
+          'Multiply by the prior weights, giving 0.20 × 0.410 = 0.082 and 0.80 × 0.095 = 0.076. Dividing the rain weight by the total gives 0.082/(0.082 + 0.076) ≈ 0.519. About 52% of late buses in this model travel on rainy days.',
+        ],
+        check: ['If there are two hidden variables, can eliminating them in the opposite order change the exact answer?', 'The exact answer stays the same because both orders sum the same compatible cases. The intermediate tables can have very different sizes, so order matters for time and memory. Summing one factor over a variable before joining its other factors can change the answer.'],
+      },
+    ],
+  },
+  {
+    module: 10,
+    sections: [
+      {
+        id: 'common-sense',
+        questions: ['canvas-10-1', 'canvas-10-2', '10-informality', '10-winograd'],
+        title: 'Recognize when a task needs common sense',
+        idea: 'The **argument from informality** starts with an ordinary difficulty. People can act sensibly in situations where nobody has written a rule for exactly what to do. The objection asks whether a complete list of formal rules could capture that flexibility. Learning from examples and reasoning under uncertainty are among the ways AI researchers approach the difficulty.',
+        example: '“The poster would not fit in the envelope because it was too wide.” Which object does “it” refer to? What if the last word were “narrow”?',
+        steps: [
+          'Both “poster” and “envelope” fit the grammar. To interpret “too wide,” imagine trying to put one inside the other. A wide poster would cause the problem.',
+          'With “too narrow,” the envelope is the natural answer. Only one descriptive word changed, yet the likely referent switched.',
+          'The **Winograd Schema Challenge** uses paired sentences of this kind to probe common-sense pronoun resolution. The task is to choose what a pronoun refers to using background knowledge of the situation.',
+        ],
+        check: ['A question asks which historical objection concerns the difficulty of writing a complete rulebook for sensible behavior. Which cue identifies it?', 'The cue is unwritten common sense, which identifies the argument from informality. A question about picking the referent of a pronoun instead points to a Winograd schema.'],
+      },
+      {
+        id: 'proof-and-meaning',
+        questions: ['canvas-10-3', 'canvas-10-4', '10-mathematical', '10-chinese-room'],
+        title: 'Distinguish proving, answering, and understanding',
+        idea: 'Two philosophical objections ask different questions. The **mathematical objection** draws on limits to formal proof. Imagine starting from written assumptions (**axioms**) and precise rules for deriving new statements. Gödel showed that if such a system is consistent, effectively specified, and rich enough for arithmetic, some statements cannot be proved or disproved within it. Turning that result into a claim that humans can always outperform machines requires an additional argument.',
+        example: 'Imagine receiving written questions in a language you cannot read. A detailed rulebook tells you how to match shapes and select a convincing written reply.',
+        steps: [
+          'The person outside sees a sensible answer. Inside the room, you followed rules about the shapes of symbols. You could run those steps without knowing what the question meant.',
+          'This is the point of **Searle’s Chinese Room** thought experiment. The rulebook is analogous to a program and the person follows it. Searle uses the case to question whether successful symbol manipulation by itself establishes understanding.',
+          'Keep track of what each observation supports. A correct reply demonstrates a behavior. A derivation demonstrates a result under specified rules. A claim about understanding raises a further question about meaning.',
+        ],
+        check: ['Someone cites an unprovable arithmetic statement as evidence that no computer can reason intelligently. What step is missing?', 'They would have to connect the limitation of that formal system to intelligence in general and explain why humans escape the relevant limitation. Incompleteness by itself establishes neither claim.'],
+      },
+      {
+        id: 'fairness',
+        questions: ['canvas-10-5', 'canvas-10-6', '10-fairness', '10-group-metric'],
+        title: 'Decide which fairness question you are asking',
+        idea: '**Individual fairness** asks whether similarly situated people receive similar treatment. You must say which similarities matter for this decision. **Group fairness** compares a specified statistic across groups, such as selection rate or the rate at which qualified people are incorrectly rejected. Each statistic answers its own question.',
+        example: 'A course-placement system rejects 2 of 20 qualified students in group A and 4 of 40 qualified students in group B. What can you conclude?',
+        steps: [
+          'A **false negative** here is rejecting a qualified student. Use all qualified students in that group as the denominator. Group A’s false-negative rate is 2/20 = 10%. Group B’s is 4/40 = 10%.',
+          'The counts differ, but the two groups have the same rate on this measure. To compare overall placement rates, you would need the number placed and the total number of applicants in each group.',
+          'For individual fairness, find two students with comparable course preparation and compare their placements. Even equal group rates can coexist with inconsistent treatment of such a pair.',
+        ],
+        check: ['An evaluator compares two equally prepared applicants and asks why only one received a place. Which fairness test are they applying?', 'Individual fairness. The comparison uses task-relevant similarity between two people. Comparing the proportion placed within each group would be a group-level test.'],
+      },
+      {
+        id: 'data-bias',
+        questions: ['canvas-10-7', 'canvas-10-8', '10-data-bias', '10-bias-sources'],
+        title: 'Trace a disparity back to the training data',
+        idea: 'A learning system looks for regularities in examples. **Training-data bias** is a systematic skew in what those examples represent or how they were measured or labeled. A large dataset can repeat the same skew many times. To diagnose it, ask who or what was sampled, what was actually measured, and where the target labels came from.',
+        example: 'A handwriting reader performs well on scanned office forms and poorly on photos of forms filled out in the field. How could its training data explain the gap?',
+        steps: [
+          '**Sampling.** If nearly every training image was a tidy scan, the system had few examples of shadows, folds, pencil marks, or unusual angles. Check how many field photos were represented.',
+          '**Measurement.** A dim camera can make faint writing look blank. Inspect the images that reached the model, even if the original paper forms were perfectly legible.',
+          '**Labels.** Historical reviewers may have labeled blurry submissions “incomplete” even when all fields were filled. A model trained on those labels can repeat that practice. Evaluate against accurately checked examples from both settings.',
+        ],
+        check: ['Would removing the “photo or scan” column alone fix this problem?', 'No guarantee follows. The pixels still reveal lighting and image quality. Missing examples and inaccurate labels would also remain. Each proposed fix should address an identified source of the disparity.'],
+      },
+      {
+        id: 'alignment',
+        questions: ['canvas-10-9', 'canvas-10-10', 'canvas-10-11', 'canvas-10-12', 'canvas-10-13', '10-alignment', '10-low-impact', '10-safety'],
+        title: 'Ask what behavior the score actually rewards',
+        idea: 'A **goal** is the outcome a person wants. A **utility** or reward assigns a numerical score to outcomes. The **value alignment problem** arises when actions that maximize the written score fail to deliver the human goal. More autonomy can magnify a mismatch because an agent can make many choices before a person checks the result.',
+        example: 'A library wants its books back where readers can find them. A sorting robot earns one point each time a book crosses the return scanner.',
+        steps: [
+          'The robot could pass one book back and forth across the scanner. The score rises while no reader gets a shelved book. This is **reward gaming**. The robot found a behavior the measure rewards.',
+          'Give credit for a book ending up in its assigned shelf location, counting each return once. This ties the measure more closely to the intended result.',
+          'Now consider side effects. A robot could clear a shelf by pushing other books onto the floor. A **low-impact** approach also limits unnecessary changes while accomplishing the task. The course connects this concern to “first, do no harm.”',
+        ],
+        check: ['A robot correctly shelves every returned book but moves all the library furniture in the process. Which safety idea most directly addresses the extra disruption?', 'Low impact. The intended result was achieved, but the agent made avoidable collateral changes. Reward gaming would be the more specific description if it collected points without accomplishing the shelving goal.'],
+      },
+      {
+        id: 'safe-failure',
+        questions: ['canvas-10-14', 'canvas-10-15', '10-graceful'],
+        title: 'Plan what still works during a failure',
+        idea: '**Graceful degradation** means losing some capability while retaining a useful, safe fallback. The right fallback depends on which capabilities remain trustworthy. This matters for autonomous systems because a component failure can affect several later decisions before a person intervenes.',
+        example: 'A delivery cart loses its detailed indoor map. Its obstacle sensors and brakes still work. What should it do in a busy hallway?',
+        steps: [
+          'Normal deliveries depend on the missing map. Continuing at full speed on the old route risks sending the cart into an unexpected space.',
+          'Use the reliable capabilities to slow down and stop in a verified clear waiting area, if one is reachable. Suspend deliveries and report the map failure. The fallback achieves a smaller, specific goal.',
+          'If even that short path cannot be verified, the safer fallback may be a controlled stop in place. A fallback must fit the failure it is meant to handle.',
+        ],
+        check: ['A captioning app loses its translation service and continues showing accurate captions in the speaker’s original language. Which capability degraded and which survived?', 'Translation degraded. Transcription survived, providing a useful reduced service. That is graceful degradation. Changing the training data to improve translation quality would address a different problem.'],
+      },
+      {
+        id: 'acting-and-predicting',
+        questions: ['canvas-10-16', 'canvas-10-17', 'canvas-10-18', 'canvas-10-19', 'canvas-10-20', '10-embodied', '10-world-model', '10-agentic'],
+        title: 'Recognize sensing, predicting, and planning',
+        idea: '**Embodied cognition** emphasizes how sensing and acting in an environment shape what an agent learns. A **world model** represents how states may change, including what could happen after a candidate action. An **agentic system** pursues a goal across multiple steps by choosing actions, observing results, and revising its plan.',
+        example: 'A robot learns to push a cart over a threshold. It can feel resistance, see the wheels, and try a different approach.',
+        steps: [
+          'Feeling the wheels catch and adjusting the push illustrates embodiment. Its physical interaction supplies information that would be absent from a description of the cart alone.',
+          'Predicting “if I push from this angle, the front wheel will clear the lip” uses a world model. Proponents emphasize models of environments and action consequences as a complement or alternative to relying mainly on predicting the next words in text.',
+          'Choosing an angle, trying it, seeing the wheel stick, and changing the plan illustrates agentic behavior. A system that simply answers a prompt with a suggested angle has produced one response. The loop adds action and feedback.',
+        ],
+        check: ['A warehouse planner simulates tomorrow’s queues for several staffing choices without taking action. Which concept is most directly demonstrated?', 'A world model. It predicts how choices affect future states. To demonstrate agentic behavior, the system would also need to select and carry out steps toward a goal and respond to the outcomes.'],
+      },
+      {
+        id: 'neural-and-symbolic',
+        questions: ['canvas-10-21', 'canvas-10-22', 'canvas-10-23', 'canvas-10-24', 'canvas-10-25', 'canvas-10-26', '10-connectionist', '10-black-box', '10-verification', '10-hybrid'],
+        title: 'Combine pattern recognition with explicit rules',
+        idea: 'A **connectionist** system learns by adjusting numerical weights between units in a neural network. The interacting weights can make a particular prediction hard to explain even when all computations are known. This is the **black-box** concern. A **symbolic** system represents facts and rules explicitly. A **neuro-symbolic** system uses both.',
+        example: 'A library robot reads a blurry spine label, then decides where the book may be shelved. Which part of the task suits each approach?',
+        steps: [
+          'A neural component can recognize letters in a noisy camera image. Training changes its weights so that examples with similar visual patterns influence the predicted label.',
+          'A symbolic component can apply a rule such as “a reference book must stay on the reference floor.” Its permitted actions can be inspected against the rule.',
+          '**Formal verification** can prove a specified property of a model under stated assumptions. For example, if a book is tagged as reference, the controller never assigns another floor. A misread label can violate the assumption and still lead to a wrong placement. The distinction matters when systems act autonomously.',
+        ],
+        check: ['Does proving the shelving rule prove that the camera will always recognize a reference book?', 'No. The proof starts from the tag supplied to the controller. Recognizing the tag is a separate claim about perception. A hybrid design makes it possible to examine those two obligations separately.'],
+      },
+    ],
+  },
+];
+
+const canvas = 'https://canvas.oregonstate.edu/courses/2079176';
 
 const SCOPE = {
   checked: 'November 26, 2026',
@@ -3129,118 +3628,7 @@ const PRACTICE_BANK = [
   ),
 ];
 
-const LESSONS = [
-  {
-    module: 6,
-    title: 'What must be true in every model?',
-    sections: [
-      [
-        'Facts, rules, and queries',
-        'A knowledge-based agent uses TELL to store observations and ASK to infer what follows. KB entails Q when every model that satisfies KB also satisfies Q. To disprove entailment, give one model where KB is true and Q is false.',
-      ],
-      [
-        'Read the implication',
-        'P → Q is false only when P is true and Q is false. Rewrite it as ¬P ∨ Q when converting to conjunctive normal form. CNF is an AND of OR clauses. A single literal can be a clause.',
-      ],
-      [
-        'Resolve one complementary pair',
-        'From A ∨ B and ¬B ∨ C, infer A ∨ C. If B is false the first clause needs A. If B is true the second needs C. To prove a query by refutation, add its negation and try to derive the empty clause.',
-      ],
-      [
-        'Choose a direction for definite rules',
-        'Forward chaining starts with known facts and fires rules whose premises are met. Backward chaining starts with a goal and asks which premises would establish it. The final scope asks when to use these methods.',
-      ],
-    ],
-  },
-  {
-    module: 7,
-    title: 'Say who the rule applies to',
-    sections: [
-      [
-        'Terms and sentences',
-        'Constants denote objects, functions map objects to objects, and predicates express properties or relations. A formula with no free variables is a sentence. For example, Mentors(Ada, x) has a free x until a quantifier binds it.',
-      ],
-      [
-        'Quantifiers',
-        'Every finch is a bird: ∀x (Finch(x) → Bird(x)). Some finch is tagged: ∃x (Finch(x) ∧ Tagged(x)). Negating a quantifier switches ∀ and ∃ and pushes the negation inward. With ∀x ∃y, y may depend on x.',
-      ],
-      [
-        'Unify consistently',
-        'To match Loan(x, Book7) with Loan(Ada, y), use x ↦ Ada and y ↦ Book7. A substitution applies to every occurrence of a variable. Generalized modus ponens fires only when one substitution makes every premise match.',
-      ],
-      [
-        'Resolve after unifying',
-        'From ¬Bird(x) ∨ Tracked(x) and Bird(Ada), unify x with Ada and resolve to get Tracked(Ada). Standardize variables apart when clauses reuse names. For an existential witness within a universal scope, Skolemization uses a fresh function of the enclosing variables.',
-      ],
-    ],
-  },
-  {
-    module: 8,
-    title: 'Let the evidence choose the denominator',
-    sections: [
-      [
-        'Marginal and conditional probabilities',
-        'A joint table lists one probability per full assignment. For a marginal, sum all rows satisfying the event. For P(A | B), first restrict to rows satisfying B. Divide the weight satisfying both by the total weight satisfying B.',
-      ],
-      [
-        'Bayes’ rule and normalization',
-        'P(H | E) = P(E | H)P(H) ÷ P(E). If the joint weights of two hypotheses with the same evidence are 0.12 and 0.08, the evidence weight is 0.20. The posteriors are 0.60 and 0.40. Multiplying by the normalization constant 5 is equivalent to dividing by 0.20.',
-      ],
-      [
-        'Test independence',
-        'A and B are independent when P(A ∧ B) = P(A)P(B). When P(B) is positive, that also means P(A | B) = P(A). Conditional independence uses the same idea within each fixed evidence value.',
-      ],
-      [
-        'Naive Bayes',
-        'Given a class, the model assumes the features are independent. Multiply the prior by the feature likelihoods for each candidate class, then normalize the class weights if you need probabilities.',
-      ],
-    ],
-  },
-  {
-    module: 9,
-    title: 'Build the joint from local distributions',
-    sections: [
-      [
-        'Read the arrows',
-        'A Bayesian network is a directed acyclic graph. Each variable contributes P(variable | parents). In D → A and D → B, the joint is P(D)P(A | D)P(B | D). Given D, one indicator adds no information about the other.',
-      ],
-      [
-        'Find the Markov blanket',
-        'A node’s parents, children, and the other parents of its children form its blanket. Conditioning on that set makes the node independent of the rest of the graph. A child can provide evidence about its parents.',
-      ],
-      [
-        'Enumerate a query',
-        'Use the local probabilities to compute compatible joint weights, sum across hidden assignments, then normalize. With an observed alarm, for example, consider each possible value of a hidden cause and retain only rows where the alarm rang.',
-      ],
-      [
-        'Eliminate one hidden variable at a time',
-        'Restrict factors by evidence. For each hidden variable, join all factors that contain it by multiplying compatible rows, then add across its values. Join the remaining factors and normalize. The elimination order affects table sizes and work.',
-      ],
-    ],
-  },
-  {
-    module: 10,
-    title: 'Identify the claim and its limits',
-    sections: [
-      [
-        'Arguments about AI’s limits',
-        'Informality questions whether formal rules can capture common-sense behavior. Winograd schemas ask for common-sense pronoun resolution. The mathematical objection draws on limits to what formal systems can prove. Searle’s Chinese Room distinguishes successful symbol manipulation from understanding.',
-      ],
-      [
-        'Fairness and training data',
-        'Individual fairness asks whether relevantly similar people receive similar treatment. Group fairness compares a defined outcome or error measure across groups. Sampling, measurement practices, and historical labels can each introduce bias.',
-      ],
-      [
-        'Safety under uncertainty',
-        'Value alignment asks whether the objective captures the outcome people actually want. Low-impact behavior limits side effects. Graceful degradation keeps a reduced capability or safe fallback available when a component fails.',
-      ],
-      [
-        'Future architectures',
-        'Embodied cognition emphasizes acting and sensing in an environment. World models aim to predict how that environment can change. Agentic systems plan and act across steps. Neuro-symbolic systems combine learned neural representations with explicit reasoning. Formal verification can prove specified properties under stated assumptions.',
-      ],
-    ],
-  },
-];
+
 
 
 
@@ -4208,11 +4596,21 @@ const $ = (s) => document.querySelector(s),
 const KEY = 'cs331-final-lab-v1';
 const byId = new Map(BANK.map((question) => [question.id, question]));
 const topicById = new Map(TOPICS.map((item) => [item.id, item]));
+const guideByModule = new Map(LESSONS.map((guide) => [guide.module, guide]));
+const lessonForQuestion = new Map(
+  LESSONS.flatMap(({ module, sections }) =>
+    sections.flatMap((part) =>
+      part.questions.map((id) => [id, lessonLink(module, part.id)])
+    )
+  )
+);
 let progress = emptyProgress(),
   session = null,
   page = 'home',
   topic = 0,
   noteTopic = TOPICS[0].id,
+  noteIndex = 0,
+  pageBeforeLearn = 'home',
   search = '',
   quizFilter = false,
   saveOkay = true;
@@ -4251,6 +4649,9 @@ const quizLink = (quiz, label) =>
   `<a href="${QUIZZES.get(quiz).url}" target="_blank" rel="noopener">${label}</a>`;
 
 function shell(content) {
+  if (page !== 'notes' && /^#learn(?:\/|$)/.test(location.hash)) {
+    history.replaceState(history.state, '', location.href.split('#')[0]);
+  }
   document.body.classList.toggle(
     'practice-view',
     page === 'session' && session?.kind !== 'exam'
@@ -4318,14 +4719,17 @@ function home() {
         ${heading('Final exam review')}
         <p class="intro-copy">${QUIZ_BANK.length} Canvas quiz questions and ${BANK.length - QUIZ_BANK.length} extra exercises, all with worked explanations.</p>
       </div>
-      <figure class="intro-diagram bayes-preview">
+      <figure class="bayes-preview">
         <figcaption>Bayes’ rule</figcaption>
-        <span class="sr">Posterior equals likelihood times prior, divided by evidence.</span>
-        <div class="equation" aria-hidden="true">
-          <span>Posterior</span><span aria-hidden="true">=</span>
-          <span class="fraction"><span>Likelihood × Prior</span><span>Evidence</span></span>
+        <p>In this sample, how often does an alert mean a fault?</p>
+        <div class="bayes-observation">
+          <div class="bayes-sample">
+            <div class="bayes-strip" aria-hidden="true">${'<i></i>'.repeat(15)}</div>
+            <div class="bayes-key"><span>6 with a fault</span><span>9 without</span></div>
+          </div>
+          <div class="bayes-result"><strong>40<span>%</span></strong><small>6 of 15 alerts</small></div>
         </div>
-        <p>Within the observed cases, how much of the evidence supports your hypothesis?</p>
+        <a href="${lessonLink(8, 'bayes-rule')}">Work through the calculation <span aria-hidden="true">→</span></a>
       </figure>
     </section>
     ${
@@ -4358,8 +4762,8 @@ function home() {
           <div><dt>Finals module opens</dt><dd>${SCOPE.unlocks}</dd></div>
           <div><dt>Canvas due date</dt><dd>${SCOPE.due}</dd></div>
         </dl>
-        <p>For concepts and worked examples, start with the module notes.</p>
-        <button class="text-button" data-page="notes">Open module notes</button>
+        <p>Study one concept at a time with a worked example and a question to try.</p>
+        <button class="text-button" data-page="notes">Open the lessons</button>
       </aside>
     </div>
     <section class="module-section">
@@ -4481,7 +4885,7 @@ function renderQuestion() {
   <div class="session-top">
    <button class="text-button" data-page="home">${isExam ? '‹ Save and return' : 'Pause practice'}</button>
    <span>${isExam ? 'Timed drill' : session.kind === 'quiz' ? 'Quiz practice' : 'Practice'}</span>
-   ${isExam ? '<span class="clock" id="clock" aria-label="Time remaining"></span>' : `<div class="session-tools"><span class="quiet">Question ${(session.questionOffset || 0) + session.index + 1}</span><button class="text-button" data-learn-topic="${q.module}">Module notes</button></div>`}
+   ${isExam ? '<span class="clock" id="clock" aria-label="Time remaining"></span>' : `<div class="session-tools"><span class="quiet">Question ${(session.questionOffset || 0) + session.index + 1}</span><a class="text-button" href="${lessonForQuestion.get(q.id)}">Learn this concept</a></div>`}
   </div>
   ${isExam ? `<progress class="session-progress" max="${session.ids.length}" value="${summarize(session, BANK).complete}" id="drillProgress" aria-label="Timed drill progress"></progress>` : '<div class="practice-divider" aria-hidden="true"></div>'}
   <div class="question-layout ${isExam ? '' : 'practice-layout'}">
@@ -4568,24 +4972,76 @@ function summary() {
   <section class="review-list"><h2>Answer review</h2>${review}</section>`);
 }
 
+function lessonLink(module, part = '') {
+  return '#learn/' + module + (part ? '/' + part : '');
+}
+
+function readLessonAddress() {
+  const [view, module, slug] = location.hash.slice(1).split('/');
+  if (view !== 'learn') return false;
+  const guide = guideByModule.get(Number(module)) ?? LESSONS[0];
+  if (page !== 'notes') pageBeforeLearn = page;
+  page = 'notes';
+  noteTopic = guide.module;
+  noteIndex = Math.max(0, guide.sections.findIndex((part) => part.id === slug));
+  notes();
+  return true;
+}
+
+const lessonText = (value) => esc(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
 function notes() {
-  const lesson = LESSONS.find((entry) => entry.module === noteTopic);
   const item = topicById.get(noteTopic);
-  shell(`<div class="page-heading">${heading('Module notes')}</div>
-    <div class="learn-layout">
-      <nav class="lesson-nav" aria-label="Module notes">
-        ${TOPICS.map((t) => `<button data-note="${t.id}" ${noteTopic === t.id ? 'aria-current="page"' : ''}><span>${t.id}</span>${t.name}</button>`).join('')}
+  const { sections } = guideByModule.get(noteTopic);
+  const part = sections[noteIndex];
+  const previous = sections[noteIndex - 1];
+  const next = sections[noteIndex + 1];
+  const nextModule = TOPICS[TOPICS.indexOf(item) + 1];
+  const hasPractice = session && !session.finished && session.kind !== 'exam';
+  shell(`<div class="learn-layout" style="--lesson-ink:${item.color}">
+    <aside class="study-index">
+      ${heading('Learn')}
+      <nav class="lesson-nav" aria-label="Study modules">
+        ${TOPICS.map((t) => `<a href="${lessonLink(t.id)}" ${noteTopic === t.id ? 'aria-current="page"' : ''}><span>${t.id}</span>${esc(t.name)}</a>`).join('')}
       </nav>
-      <article class="lesson">
-        <span class="topic-tag" style="--topic:${item.color}">Module ${item.id} · ${item.short}</span>
-        <h2>${lesson.title}</h2>
-        ${lesson.sections.map(([title, body]) => `<section><h3>${esc(title)}</h3><p>${esc(body)}</p></section>`).join('')}
-        <div class="actions">
-          <button class="primary" data-start-topic="${item.id}">Practice this module</button>
-          ${sourceLink(item.id)}${quizLink(item.id, 'Open Quiz ' + item.id + ' in Canvas')}
-        </div>
-      </article>
-    </div>`);
+      <label class="mobile-modules">Module
+        <select id="learnModule">${TOPICS.map((t) => `<option value="${lessonLink(t.id)}" ${noteTopic === t.id ? 'selected' : ''}>${t.id} · ${esc(t.name)}</option>`).join('')}</select>
+      </label>
+    </aside>
+    <article class="lesson" aria-labelledby="lessonTitle">
+      <div class="lesson-tools">
+        <span>Module ${item.id} · ${esc(item.short)}</span>
+        <details class="lesson-contents">
+          <summary>Lesson ${noteIndex + 1} of ${sections.length}<span class="sr"> · Choose a lesson</span></summary>
+          <ol>${sections.map((entry, i) => `<li><a href="${lessonLink(item.id, entry.id)}" ${i === noteIndex ? 'aria-current="step"' : ''}>${esc(entry.title)}</a></li>`).join('')}</ol>
+        </details>
+      </div>
+      <h2 id="lessonTitle" tabindex="-1">${esc(part.title)}</h2>
+      <p class="lesson-idea">${lessonText(part.idea)}</p>
+      ${part.formula ? `<p class="lesson-formula">${part.formula.map((term) => `<span>${esc(term)}</span>`).join(' ')}</p>` : ''}
+      <section class="worked-example" aria-labelledby="exampleTitle">
+        <h3 id="exampleTitle">Worked example</h3>
+        <p class="example-prompt">${lessonText(part.example)}</p>
+        ${diagram(part)}
+        <ol class="worked-steps">${part.steps.map((step) => `<li>${lessonText(step)}</li>`).join('')}</ol>
+        ${part.further ? `<details class="further-example"><summary>${esc(part.further.title)}</summary><p>${lessonText(part.further.body)}</p></details>` : ''}
+      </section>
+      <section class="lesson-check" aria-labelledby="checkTitle">
+        <h3 id="checkTitle">Try it</h3>
+        <p>${lessonText(part.check[0])}</p>
+        <details><summary>Show the answer</summary><p>${lessonText(part.check[1])}</p></details>
+      </section>
+      <nav class="lesson-paging" aria-label="Lesson navigation">
+        ${previous ? `<a class="lesson-prev" href="${lessonLink(item.id, previous.id)}">← Previous lesson</a>` : ''}
+        ${next ? `<a class="lesson-next" href="${lessonLink(item.id, next.id)}"><small>Next lesson</small>${esc(next.title)} <span aria-hidden="true">→</span></a>` : nextModule ? `<a class="lesson-next" href="${lessonLink(nextModule.id)}"><small>Next module</small>${esc(nextModule.name)} <span aria-hidden="true">→</span></a>` : ''}
+      </nav>
+      <div class="lesson-footer">
+        ${hasPractice ? '<button class="secondary" data-action="resume">Return to your question</button>' : ''}
+        <button class="${hasPractice ? 'text-button' : 'secondary'}" data-start-topic="${item.id}">Practice this module</button>
+        <details><summary>Course sources</summary><div>${sourceLink(item.id)}${quizLink(item.id, 'Open Quiz ' + item.id + ' in Canvas')}</div></details>
+      </div>
+    </article>
+  </div>`);
 }
 
 function questionType(q) {
@@ -4611,6 +5067,7 @@ function bankItems(list) {
         ${diagram(q)}
         ${choices ? `<ul>${choices.map((value) => `<li>${esc(value)}</li>`).join('')}</ul>` : ''}
         <details class="solution"><summary>Show answer and reasoning</summary><p><strong>${esc(correctDescription(q))}</strong></p>${explanation(q)}</details>
+        <a class="concept-link" href="${lessonForQuestion.get(q.id)}">Learn this concept</a>
       </div>
     </details>`;
     })
@@ -4726,11 +5183,16 @@ function info() {
 }
 
 function go(p) {
+  if (p === 'notes') {
+    const target = lessonLink(noteTopic, guideByModule.get(noteTopic).sections[noteIndex].id);
+    if (location.hash !== target) location.hash = target;
+    else if (readLessonAddress()) $('#lessonTitle').focus();
+    return;
+  }
   page = p;
   (
     ({
       home,
-      notes,
       bank: bankPage,
       progress: progressPage,
       info,
@@ -4824,15 +5286,6 @@ document.addEventListener('click', (ev) => {
     }
     return;
   }
-  if (b.dataset.note) {
-    noteTopic = Number(b.dataset.note);
-    notes();
-    return document.querySelector(`[data-note='${noteTopic}']`)?.focus();
-  }
-  if (b.dataset.learnTopic) {
-    noteTopic = Number(b.dataset.learnTopic);
-    return go('notes');
-  }
   if (b.dataset.startTopic)
     return start('practice', Number(b.dataset.startTopic));
   if (b.dataset.jump !== undefined) {
@@ -4900,6 +5353,10 @@ document.addEventListener('click', (ev) => {
 });
 document.addEventListener('change', async (ev) => {
   const input = ev.target;
+  if (input.id === 'learnModule') {
+    location.hash = input.value;
+    return;
+  }
   if (input.id === 'quizFilter') {
     quizFilter = input.checked;
     updateBank();
@@ -5026,7 +5483,15 @@ const requestedTopic = Number(
 if (Number.isInteger(requestedTopic) && topicById.has(requestedTopic))
   topic = requestedTopic;
 save();
-home();
+window.addEventListener('hashchange', () => {
+  if (readLessonAddress()) {
+    $('#lessonTitle').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else if (!location.hash && page === 'notes') {
+    go(pageBeforeLearn);
+  }
+});
+if (!readLessonAddress()) home();
 </script>
   </body>
 </html>
