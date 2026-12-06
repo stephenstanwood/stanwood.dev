@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T20:10:11.101Z",
+  "lastUpdated": "2026-12-06T02:10:05.406Z",
   "apiSpend": {
     "months": [
       {
@@ -647,34 +647,34 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-05T20:10:11.101Z",
+        "collectedAt": "2026-12-06T02:10:05.406Z",
         "services": {
           "vercel": {
-            "totalCents": 3854,
+            "totalCents": 3894,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 3504
+                "cents": 3521
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 170
+                "cents": 179
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 93
+                "cents": 103
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 30
+                "cents": 31
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 23
+                "cents": 24
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 18
+                "cents": 20
               },
               {
                 "name": "Function Invocations",
@@ -712,7 +712,7 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 2378,
+            "totalCents": 2603,
             "breakdown": [
               {
                 "name": "claude-opus-5-5",
@@ -720,11 +720,11 @@
               },
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 956
+                "cents": 1096
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 203
+                "cents": 288
               }
             ],
             "note": "computed from API key token usage (excludes Claude Code on Max)"
