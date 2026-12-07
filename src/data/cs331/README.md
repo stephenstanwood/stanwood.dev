@@ -26,6 +26,10 @@ available in the game when moving between the two origins.
 `noindex,nofollow`. The editable source is in
 `/Users/stephenstanwood/Projects/cs331/final-prep`. Run `npm test` and
 `npm run build` there, then copy `dist/index.html` here as `final.html`.
-It contains the 61 adapted Canvas self-check questions from Modules 6–10
-and 94 additional exercises. The quiz mode includes source links and worked
-explanations. Canvas captures and student history stay outside publication.
+It contains 35 lessons, the 61 adapted Canvas self-check questions from
+Modules 6–10, and 94 additional exercises. Each lesson practices the
+questions linked to it, and the quiz mode includes source links and worked
+explanations. Saved study history lives in the visitor's browser under
+`cs331-final-lab-v1`, keyed by question ID: keep IDs stable (the source tests
+pin them) so a deploy never orphans history. Canvas captures and student
+history stay outside publication.
