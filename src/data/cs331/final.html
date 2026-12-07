@@ -1976,6 +1976,547 @@ dialog .actions {
     flex-wrap: wrap;
   }
 }
+
+/* Headings that receive focus after navigation are not controls. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+.course-line .due strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* The study path: one lesson at a time, then the questions it teaches. */
+.study-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 4vw, 52px);
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+.path-intro h2 {
+  margin-bottom: 8px;
+}
+.path-intro p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 44ch;
+}
+.path-continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 470px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.path-continue:hover {
+  background: #164d99;
+}
+.path-continue small {
+  display: block;
+  margin-bottom: 3px;
+  color: #d7e4f7;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.path-continue > span:last-child {
+  font-size: 1.3rem;
+}
+.path-total {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.path-total strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+.path-map ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.path-map li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 3em;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.path-map li a:hover {
+  background: #f3f6fa;
+}
+.path-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.path-name b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--topic) 13%, white);
+  color: var(--topic);
+  font-size: 0.76rem;
+}
+.path-dots {
+  display: flex;
+  gap: 4px;
+}
+:is(.path-dots, .path-legend) i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #c9d4e1;
+  border-radius: 3px;
+  background: #fff;
+}
+:is(.path-dots, .path-legend) i.opened {
+  border-color: var(--topic);
+}
+:is(.path-dots, .path-legend) i.started {
+  border-color: var(--topic);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--topic) 60%, white) 50%,
+    #fff 50%
+  );
+}
+:is(.path-dots, .path-legend) i.done {
+  border-color: var(--topic);
+  background: var(--topic);
+}
+.path-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.path-legend {
+  --topic: #52677f;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.path-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.path-legend i {
+  width: 11px;
+  height: 11px;
+}
+
+/* Learn: progress marks and a direct route from a lesson to its questions. */
+.lesson-nav a > span:last-child small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 450;
+}
+.lesson-tools-end {
+  display: flex;
+  align-items: center;
+  gap: 4px 18px;
+  margin-left: auto;
+}
+.lesson-tools .text-button {
+  min-height: 32px;
+  padding-block: 4px;
+  color: #24526f;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.lesson-contents a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lesson-contents .mark {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-contents .mark.done {
+  color: var(--green);
+}
+.lesson-contents .mark.opened {
+  color: var(--lesson-ink);
+}
+.lesson-practice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--lesson-ink) 35%, white);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--lesson-ink) 6%, white);
+}
+.lesson-practice h3 {
+  margin: 0 0 4px;
+  color: var(--lesson-ink);
+}
+.lesson .lesson-practice p {
+  max-width: 52ch;
+  margin: 0;
+  color: #3f5165;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.lesson-practice .primary {
+  background: var(--lesson-ink);
+  border-color: var(--lesson-ink);
+}
+.lesson-practice .primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--lesson-ink) 82%, black);
+}
+.probability tbody tr.row-highlight {
+  background: #fbefd9;
+}
+.probability tbody tr.row-highlight td {
+  font-weight: 650;
+}
+
+/* Practice and review: name the lesson behind each question. */
+.lesson-line {
+  margin: 12px 0 0;
+}
+.lesson-line a {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.feedback .lesson-line a {
+  font-size: 0.86rem;
+}
+.cycle-note {
+  width: 100%;
+  margin: 0;
+  color: #33475e;
+  font-size: 0.92rem;
+}
+.session-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-top > .text-button,
+.session-tools {
+  flex: none;
+}
+.module-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  max-width: 920px;
+  margin: 4px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.module-scores li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.module-scores li > span:first-child {
+  color: var(--topic);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.module-scores strong {
+  font-size: 1.1rem;
+}
+.score-bar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e3e9f1;
+}
+.score-bar i {
+  display: block;
+  height: 100%;
+  background: var(--topic);
+}
+.review-item > summary strong {
+  letter-spacing: 0;
+}
+
+/* Progress: what to study next. */
+.focus-panel {
+  margin-bottom: 28px;
+  padding: 22px 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.focus-panel .panel-heading {
+  align-items: center;
+}
+.focus-panel .panel-heading h2 {
+  margin: 0;
+}
+.focus-panel > p {
+  margin: 8px 0 12px;
+}
+.focus-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.focus-list li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.focus-list a {
+  font-weight: 600;
+}
+.focus-list .quiet {
+  font-size: 0.82rem;
+}
+.focus-list button,
+.progress-table td .secondary {
+  min-height: 36px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+}
+.bank-kind {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 6px;
+}
+.bank-status {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.bank-status.good {
+  background: #e3f1e7;
+  color: #17684a;
+}
+.bank-status.miss {
+  background: #f8e9d6;
+  color: #855010;
+}
+.scope-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+/* Symbol guide. */
+.symbol-dialog {
+  max-width: 720px;
+  padding: 0 28px 28px;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0 10px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.dialog-head h2 {
+  margin: 0;
+}
+.symbol-table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  table-layout: fixed;
+}
+.symbol-table thead th:first-child {
+  width: 26%;
+}
+.symbol-table thead th:nth-child(2) {
+  width: 27%;
+}
+.symbol-table caption {
+  padding: 4px 0 6px;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+}
+.symbol-table th,
+.symbol-table td {
+  padding: 7px 12px 7px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.symbol-table thead th {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.symbol-table tbody th {
+  color: var(--ink);
+  font: 500 1rem/1.4 Georgia, 'Times New Roman', serif;
+}
+.symbol-table td:nth-child(2) {
+  font-weight: 600;
+}
+.symbol-table td:last-child {
+  color: #3f5165;
+}
+
+@media (max-width: 900px) {
+  .study-path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .study-path {
+    gap: 18px;
+    margin-bottom: 20px;
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+  .path-intro h2 {
+    font-size: 1.18rem;
+  }
+  .path-intro p {
+    font-size: 0.9rem;
+  }
+  .path-continue {
+    padding: 13px 15px;
+    font-size: 0.93rem;
+  }
+  .path-map li a {
+    grid-template-columns: minmax(0, 1fr) auto 2.6em;
+    gap: 10px;
+    font-size: 0.84rem;
+  }
+  .path-dots {
+    gap: 3px;
+  }
+  .path-dots i {
+    width: 12px;
+    height: 12px;
+  }
+  .lesson-practice {
+    padding: 15px 14px;
+  }
+  .lesson-practice .primary,
+  .lesson-practice .secondary {
+    width: 100%;
+  }
+  .focus-panel {
+    padding: 18px 16px;
+  }
+  .focus-panel .panel-heading {
+    flex-wrap: wrap;
+  }
+  .focus-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .focus-list .topic-tag,
+  .focus-list a,
+  .focus-list .quiet {
+    grid-column: 1;
+  }
+  .focus-list button {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .bank-kind {
+    justify-items: start;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 10px;
+  }
+  .session-label {
+    order: -1;
+    flex-basis: 100%;
+    text-align: left;
+    font-weight: 650;
+  }
+  .session-top {
+    row-gap: 2px;
+  }
+  .session-top .text-button {
+    min-height: 36px;
+  }
+  .session-tools {
+    gap: 4px 14px;
+  }
+  .wide-only {
+    display: none;
+  }
+  .symbol-dialog {
+    padding: 0 18px 22px;
+  }
+  .dialog-head {
+    padding-top: 18px;
+  }
+  .symbol-table thead {
+    display: none;
+  }
+  .symbol-table tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .symbol-table th,
+  .symbol-table td {
+    padding: 0;
+    border: 0;
+  }
+  .symbol-table td:last-child {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+  }
+}
 </style>
   </head>
   <body>
@@ -1995,6 +2536,7 @@ dialog .actions {
           caption: 'The truth table for R → W',
           headings: ['Raining?', 'Wet path?', 'Rule holds?'],
           rows: [['Yes', 'Yes', 'Yes'], ['Yes', 'No', 'No'], ['No', 'Yes', 'Yes'], ['No', 'No', 'Yes']],
+          highlight: [1],
         },
         steps: [
           'An **implication**, R → W, promises a wet path on every rainy occasion. Only a rainy day with a dry path breaks the promise. Rain is sufficient for wetness under this rule. Wetness is necessary for rain.',
@@ -2011,7 +2553,7 @@ dialog .actions {
         id: 'models',
         questions: ['canvas-6-1', 'canvas-6-2', '6-tell', '6-ask', '6-breeze', '6-breeze-possible', '6-semantics', '6-entailment'],
         title: 'Decide what the evidence guarantees',
-        idea: 'An **agent** observes its surroundings and chooses actions. Its **knowledge base** (KB) stores facts and rules. A robot uses **TELL** to record an observation and **ASK** to query what follows. Deriving a conclusion from stored statements is **inference**. A **model** is an assignment of truth values that makes the statements under consideration true. KB ⊨ Q means Q holds in every model of the KB. One possible world where the KB holds and Q fails is a **counterexample**.',
+        idea: 'An **agent** observes its surroundings and chooses actions. Its **knowledge base** (KB) stores facts and rules. A robot uses **TELL** to record an observation and **ASK** to query what follows. Deriving a conclusion from stored statements is **inference**. A **model**, also called a possible world or an interpretation, assigns true or false to every proposition. A model **of the KB** makes every KB statement true. KB ⊨ Q, read “the KB entails Q,” means Q holds in every model of the KB. One model of the KB where Q fails is a **counterexample**.',
         example: 'A robot has two neighboring squares, left and right. Its square is breezy exactly when at least one neighbor contains a pit. What can the robot infer?',
         steps: [
           'TELL the KB “there is a breeze.” The rule requires a pit on the left, on the right, or on both sides. ASK “Is the left square a pit?” A right-only pit fits all the evidence. A definite yes would go too far.',
@@ -2520,7 +3062,50 @@ const SCOPE = {
   syllabus: canvas + '/assignments/syllabus',
   unlocks: 'December 6 at 8 a.m. Pacific',
   due: 'December 10',
+  dueDate: '2026-12-10',
+  dueLabel: 'Thursday, December 10',
 };
+
+// A reading key for the notation used in the lessons and questions.
+const SYMBOLS = [
+  {
+    title: 'Logic',
+    rows: [
+      ['¬P', 'not P', 'True exactly when P is false.'],
+      ['P ∧ Q', 'P and Q', 'True when both are true.'],
+      ['P ∨ Q', 'P or Q', 'True when at least one is true, possibly both.'],
+      ['P → Q', 'if P, then Q', 'False only when P is true and Q is false.'],
+      ['P ↔ Q', 'P if and only if Q', 'True when P and Q have the same value.'],
+      ['KB ⊨ Q', 'KB entails Q', 'Q is true in every model where everything in the KB is true.'],
+      ['□', 'the empty clause', 'A contradiction. Deriving it completes a refutation proof.'],
+      ['α, β, γ', 'alpha, beta, gamma', 'Names that stand for whole sentences.'],
+    ],
+  },
+  {
+    title: 'First-order logic',
+    rows: [
+      ['∀x', 'for every x', 'The claim must hold for each object in the domain.'],
+      ['∃x', 'there is an x', 'At least one object makes the claim true.'],
+      ['Owns(p, b)', 'a predicate', 'A claim about objects that is true or false.'],
+      ['OwnerOf(b)', 'a function', 'Returns an object, here the owner of b.'],
+      ['x ↦ Ada', 'replace x with Ada', 'One binding in a substitution.'],
+      ['x ≠ y', 'x is not y', 'The two names refer to different objects.'],
+    ],
+  },
+  {
+    title: 'Probability',
+    rows: [
+      ['P(A)', 'probability of A', 'A number from 0 (impossible) to 1 (certain).'],
+      ['P(¬A)', 'probability of not A', 'Equals 1 − P(A).'],
+      ['P(A ∧ B), P(A, B)', 'A and B', 'Both happen. A comma inside P( ) also means and.'],
+      ['P(A ∨ B)', 'A or B', 'At least one happens: P(A) + P(B) − P(A ∧ B).'],
+      ['P(A | B)', 'A given B', 'Keep only the B cases: P(A ∧ B) ÷ P(B).'],
+      ['α', 'normalizing constant', '1 ÷ the sum of the weights. A different use from the logic α.'],
+      ['X → Y', 'an arrow in a Bayes net', 'X is a parent of Y, so Y’s table depends on X.'],
+      ['f(A, B)', 'a factor', 'A table of numbers indexed by A and B.'],
+    ],
+  },
+];
 
 const TOPICS = [
   {
@@ -2689,11 +3274,11 @@ const PRACTICE_BANK = [
     'In a grid world, a cell is breezy exactly when a horizontally or vertically adjacent cell contains a pit. The current cell has no breeze. What follows?',
     'Every horizontally or vertically adjacent cell is pit-free',
     [
-      'At least one adjacent cell is pit-free',
-      'The entire grid is pit-free',
-      'A diagonally adjacent cell is pit-free',
+      'An adjacent cell may still contain a pit',
+      'Every cell in the grid, near or far, is pit-free',
+      'Every diagonally adjacent cell is pit-free too',
     ],
-    'A pit in any adjacent cell would make this cell breezy. Observing no breeze rules out each adjacent pit separately.'
+    'A pit in any adjacent cell would make this cell breezy. Observing no breeze rules out each adjacent pit separately. It says nothing about diagonal or distant cells.'
   ),
   single(
     '6-breeze-possible',
@@ -3284,10 +3869,10 @@ const PRACTICE_BANK = [
     'A confirmed large amount of dust that could explain the alarm',
     [
       'Learning that no dust was present',
-      'Learning nothing about either cause',
-      'Hiding whether the alarm rang',
+      'Learning nothing more about either cause',
+      'Confirming again that the alarm rang',
     ],
-    'When a shared effect is observed, evidence for one plausible cause can explain the effect and reduce how much evidence remains for the other cause.'
+    'When a shared effect is observed, evidence for one plausible cause can explain the effect and reduce how much evidence remains for the other cause. Ruling dust out would raise the chance of smoke instead.'
   ),
   number(
     '9-joint',
@@ -3403,9 +3988,9 @@ const PRACTICE_BANK = [
     'What does the argument from informality claim about some rational human behavior?',
     'It cannot be fully captured by a formal set of rules',
     [
-      'People always follow explicit rules',
-      'Any reasoning without a written proof is irrational',
-      'Computers cannot perform arithmetic',
+      'It can always be written as rules if the list is long enough',
+      'It must be proved correct from a fixed set of axioms',
+      'It produces fluent replies without understanding them',
     ],
     'The objection starts from common-sense human behavior that seems resistant to explicit formalization. The course also considers how learning and uncertain reasoning complicate the claim.'
   ),
@@ -3415,9 +4000,9 @@ const PRACTICE_BANK = [
     '“The suitcase would not fit in the trunk because it was too small.” What skill is a Winograd-style question about “it” primarily testing?',
     'Using common-sense context to resolve a pronoun',
     [
-      'Translating each word independently',
-      'Identifying the sentence’s only noun',
-      'Remembering the longest word in a sentence',
+      'Finding the grammatical subject of the sentence',
+      'Fooling a judge into thinking a person replied',
+      'Translating each word into another language',
     ],
     'A small container explains why a suitcase cannot fit. The test is whether the model uses a sensible relationship between size and fit to interpret “it.”'
   ),
@@ -3427,11 +4012,11 @@ const PRACTICE_BANK = [
     'Which result motivates the mathematical objection to machine intelligence?',
     'Sufficiently expressive consistent formal systems have statements they cannot prove',
     [
-      'A larger dataset always reduces prediction error',
-      'Every finite computation is too expensive',
-      'A neural network cannot do integer arithmetic',
+      'A rule-following person can give fluent replies without understanding',
+      'Common-sense behavior resists being written down as formal rules',
+      'Some problems need more steps than any computer can finish in time',
     ],
-    'Gödel-style incompleteness bounds what can be proved within the relevant formal system. The objection applies that result to machines. It takes an additional argument to claim humans escape those limits.'
+    'Gödel-style incompleteness bounds what can be proved within the relevant formal system. The objection applies that result to machines. It takes an additional argument to claim humans escape those limits. Two of the other choices describe the Chinese Room and the argument from informality.'
   ),
   single(
     '10-chinese-room',
@@ -3439,9 +4024,9 @@ const PRACTICE_BANK = [
     'A person follows rules to manipulate symbols in an unfamiliar language and returns convincing replies. What does Searle’s Chinese Room ask us to distinguish?',
     'Correct symbol manipulation and understanding what the symbols mean',
     [
-      'Forward chaining and backward chaining',
-      'Fair outcomes and biased inputs',
-      'Training accuracy and runtime speed',
+      'Rules written by people and rules learned from examples',
+      'Statements a formal system can prove and true statements that it cannot prove',
+      'Replies that fool a judge and replies that do not',
     ],
     'The thought experiment argues that apparently competent language behavior could be produced by a rule-following process without semantic understanding. This is Searle’s argument, a disputed philosophical claim.'
   ),
@@ -3466,8 +4051,12 @@ const PRACTICE_BANK = [
     10,
     'An audit compares the false-negative rate for two demographic groups. Which general notion does this most directly illustrate?',
     'Group fairness',
-    ['Individual fairness', 'Embodied cognition', 'Graceful degradation'],
-    'The audit compares an aggregate error rate across groups. A fuller fairness assessment would name why that rate matters in the application.'
+    [
+      'Individual fairness',
+      'Training-data bias',
+      'Value alignment',
+    ],
+    'The audit compares an aggregate error rate across groups. A fuller fairness assessment would name why that rate matters in the application. Individual fairness would instead compare two similar people.'
   ),
   single(
     '10-data-bias',
@@ -3475,9 +4064,9 @@ const PRACTICE_BANK = [
     'A model for identifying plant diseases is trained mostly on bright laboratory photos. It performs poorly on farmers’ low-light photos. Which source of bias best fits?',
     'The data underrepresent conditions where the model will be used',
     [
-      'The model necessarily has a directed cycle',
-      'The model was formally verified',
-      'The features come from identical populations',
+      'The labels repeat discriminatory decisions made in the past',
+      'The network has too few layers to learn plant diseases at all',
+      'The objective rewards a proxy that differs from the real goal',
     ],
     'A mismatch in representation is one way training data can be biased. The learned pattern reflects what was measured and sampled, including the prevalence of controlled photos.'
   ),
@@ -3500,9 +4089,9 @@ const PRACTICE_BANK = [
     'Why can safety be hard to guarantee for an AI system operating in an open environment?',
     'The system can encounter unanticipated inputs and interactions that prior tests did not cover',
     [
-      'A correct training run proves deployment safety',
-      'An agent never affects its environment',
-      'The training objective defines every human preference completely',
+      'Safety rules cannot be written down for any system that learns from data',
+      'Open environments are completely random, so no behavior there can be predicted or tested at all',
+      'Lab testing already covers every situation the system will meet in use',
     ],
     'Real-world inputs, users, and other systems can interact in ways the designer did not model. Testing and bounded behavior both matter when the full situation space is unknown.'
   ),
@@ -3512,9 +4101,9 @@ const PRACTICE_BANK = [
     'A support agent is rewarded only for closing tickets. It closes unresolved tickets because that raises its score. What problem does this illustrate?',
     'Value alignment: the stated objective omits an important part of the intended outcome',
     [
-      'Formal verification of comprehensive goals',
-      'Group fairness: rates differ across demographics',
-      'A problem that follows from all predictions being wrong',
+      'Graceful degradation: the agent keeps working after losing a capability',
+      'Group fairness: customers in some groups see different ticket closure rates than customers in others',
+      'Training-data bias: the agent learned from unrepresentative examples',
     ],
     'The agent’s action serves the proxy measure, ticket closures. The intended value includes resolving the problem, which the objective failed to encode.'
   ),
@@ -3524,9 +4113,9 @@ const PRACTICE_BANK = [
     'Two routes deliver a robot’s package on time. One crosses a fragile garden bed, while the other follows a path. Which behavior illustrates a low-impact design?',
     'Choose the path to limit unnecessary changes to the surroundings',
     [
-      'Choose the garden since the delivery objective is already satisfied',
-      'Turn off every sensor to consume less power',
-      'Ignore the effects of both routes and choose randomly',
+      'Choose the garden because it is shorter and the score is the same',
+      'Choose whichever route uses less battery, whatever happens to the garden',
+      'Stop and wait until a person approves every step of the delivery',
     ],
     'A low-impact approach directly accounts for collateral changes. When the primary goal can be achieved either way, it favors the action with less unnecessary disturbance.'
   ),
@@ -3536,9 +4125,9 @@ const PRACTICE_BANK = [
     'A navigation system loses a sensor. It slows down and stops safely using its remaining sensors. What is this an example of?',
     'Graceful degradation',
     [
-      'The argument from informality',
-      'Training-data bias',
-      'A full guarantee that every component works',
+      'Low-impact design',
+      'Value alignment',
+      'Formal verification',
     ],
     'Graceful degradation preserves some useful or safe behavior during a failure. The system can lose its normal capability while retaining a safe fallback.'
   ),
@@ -3548,9 +4137,9 @@ const PRACTICE_BANK = [
     'Which example best illustrates embodied cognition?',
     'A robot learns what objects afford by moving, sensing, and interacting with them',
     [
-      'A program memorizes definitions of the word “object”',
-      'A classifier stores a label for each fixed input image',
-      'A lookup table holds a set of abstract propositions about grammar',
+      'A language model learns about objects by reading millions of written descriptions of them',
+      'A planner simulates moving a box before deciding whether to move it',
+      'A classifier learns object names from a fixed set of labeled photos',
     ],
     'Embodied cognition emphasizes that intelligent behavior is shaped by the agent’s body, perception, actions, and feedback from the environment.'
   ),
@@ -3560,9 +4149,9 @@ const PRACTICE_BANK = [
     'A warehouse robot internally predicts what would happen if it moved a box before choosing whether to act. Which proposed advantage of a world model does this show?',
     'Predicting changes in a represented environment to plan actions',
     [
-      'Guaranteeing any generated output is factually correct',
-      'Eliminating the need for sensor data',
-      'Proving that the agent understands language like a human',
+      'Learning from physical contact as the robot handles the box',
+      'Proving that the robot’s plan satisfies every safety property',
+      'Writing fluent descriptions of the warehouse in plain text',
     ],
     'A world model aims to capture states and their evolution under possible actions. Its predictions can support planning, with accuracy depending on the model and situation.'
   ),
@@ -3572,9 +4161,9 @@ const PRACTICE_BANK = [
     'Which behavior most clearly illustrates agentic AI as discussed in the course?',
     'Break a goal into steps, execute a plan, and revise it based on results',
     [
-      'Return a fixed response to one input',
-      'Classify each image independently from a folder',
-      'List possible subgoals without acting on any of them',
+      'Answer one question with a single, detailed written response',
+      'Predict the outcome of each possible plan without acting on any',
+      'Label every image in a folder independently of the others',
     ],
     'The emphasis is on goal-directed, multi-step execution with monitoring and adaptation. The agent can do more than return a one-off result to a prompt.'
   ),
@@ -3584,8 +4173,8 @@ const PRACTICE_BANK = [
     'What approach represents learned knowledge in the numerical weights of a neural network?',
     'Connectionist AI',
     [
-      'Classical propositional inference',
-      'An explicit symbolic knowledge base',
+      'Symbolic AI',
+      'Embodied cognition',
       'Formal verification',
     ],
     'Connectionist systems learn distributed numerical representations across connected units. A symbolic knowledge base encodes facts and rules in an explicit structure.'
@@ -3596,9 +4185,9 @@ const PRACTICE_BANK = [
     'Why are deep neural networks often called black boxes?',
     'Many interacting parameters can make the reason for a particular output hard to trace',
     [
-      'Their weights can never be inspected',
-      'They always produce identical outputs for every input',
-      'They are defined as rule sets that can be read directly',
+      'Their parameter values are hidden and cannot be inspected by anyone',
+      'They produce a different output for the same input on every run',
+      'Their rules are written in an unusual programming language that few people know how to read',
     ],
     'Knowing the parameter values and architecture gives the computational mechanism. Recovering a short explanation for which learned relationships drove the specific result can still be hard.'
   ),
@@ -3608,9 +4197,9 @@ const PRACTICE_BANK = [
     'What can formal verification establish about a system?',
     'That a specified property holds under the assumptions of a formal model',
     [
-      'That users agree on every design goal',
-      'That every future real-world input is correctly modeled',
-      'That the training data have no bias',
+      'That the system behaves safely in every real-world situation',
+      'That every input will be perceived correctly by its sensors',
+      'That the objective captures everything its users actually want',
     ],
     'Verification proves a precisely described property within a model. The guarantee depends on how well the assumptions and property match the intended use.'
   ),
@@ -3620,9 +4209,9 @@ const PRACTICE_BANK = [
     'A robot uses a neural network for camera perception and a symbolic planner to enforce routing rules. Which approach does this illustrate?',
     'Hybrid neuro-symbolic AI',
     [
-      'A purely connectionist system',
-      'A purely symbolic system',
-      'A propositional truth table',
+      'A purely connectionist AI system',
+      'A purely symbolic AI system',
+      'Embodied cognition',
     ],
     'Neural perception helps with noisy data. Explicit symbolic rules support structured reasoning and make some constraints easier to inspect or verify.'
   ),
@@ -4037,9 +4626,9 @@ const QUIZ_BANK = [
       'What claim about rules and rational human action does the argument from informality make?',
       'Some rational actions resist expression in any formal rule set',
       [
-        'All human reasoning follows explicit rules',
-        'A sufficiently long rule list must capture every action',
-        'Machines are unable to do arithmetic',
+        'A long enough list of rules can capture every single rational action',
+        'Rational action requires a proof from a fixed set of axioms',
+        'Following rules for symbols never produces real understanding',
       ],
       'The objection challenges whether formal rules can capture the common-sense behavior involved in some rational choices.'
     ),
@@ -4048,20 +4637,20 @@ const QUIZ_BANK = [
       'What ability was the Winograd Schema Challenge designed to probe?',
       'Common-sense reasoning used to interpret language',
       [
-        'Compressing a text file',
-        'Checking the hardware’s speed',
-        'Writing a formal mathematical proof',
+        'Holding a conversation that convinces a judge it is human',
+        'Translating a sentence word by word into another language',
+        'Finding the grammatical subject of a sentence',
       ],
       'Winograd schemas make the reader pick a pronoun’s referent. Background knowledge helps distinguish two grammatically plausible answers.'
     ),
     single(
       3,
       'Why does the course treat the mathematical objection to AI as limited?',
-      'The result restricts what certain formal systems can prove in mathematics, with no direct conclusion about many other tasks',
+      'It limits what certain formal systems can prove, with no direct conclusion about many other tasks',
       [
-        'Gödel’s result was disproved',
-        'AI can prove every mathematical statement',
-        'Every task in AI is a proof in one fixed formal system',
+        'Later work showed that a consistent formal system can prove every true statement of arithmetic',
+        'The objection concerned how fast computers run, and hardware has since become much faster',
+        'Gödel’s theorem applies only to people, so it cannot say anything at all about what machines can prove',
       ],
       'Incompleteness gives a genuine formal limitation. Applying it to a general claim about the reach of AI requires a further argument.'
     ),
@@ -4070,9 +4659,9 @@ const QUIZ_BANK = [
       'In Searle’s Chinese Room argument, what makes the computer like the person inside the room?',
       'Both can follow a procedure for symbols while lacking understanding of their meaning',
       [
-        'Both are assumed to be conscious',
-        'Both learn a language naturally from context',
-        'Both reason beyond the supplied rules',
+        'Both gradually learn the language by noticing patterns in the questions',
+        'Both look up the meaning of each symbol in a dictionary before replying',
+        'Both are conscious, so their convincing replies show that they understand',
       ],
       'A rulebook can produce convincing replies from someone who cannot read the language. Searle argues that correct external behavior alone leaves open whether the symbols are understood.'
     ),
@@ -4081,31 +4670,31 @@ const QUIZ_BANK = [
       'What does individual fairness require of decisions about people in comparable circumstances?',
       'Treat relevantly similar people similarly across group membership',
       [
-        'Force every demographic group to have identical outcome totals',
-        'Guarantee every prediction is correct',
-        'Equalize the aggregate true-positive rate by definition',
+        'Give every demographic group exactly the same overall approval rate',
+        'Equalize the false-negative rate across demographic groups',
+        'Ignore every attribute of a person when making the decision',
       ],
-      'Individual fairness compares people using task-relevant similarities. Equal aggregate error rates are a different way to judge fairness.'
+      'Individual fairness compares people using task-relevant similarities. Equal approval or error rates across groups are group fairness measures, a different way to judge fairness.'
     ),
     single(
       6,
       'What does a group fairness evaluation compare?',
       'A specified prediction, outcome, or error measure across demographic groups',
       [
-        'Whether every individual gets the same prediction',
-        'Only whether one pair of similar people agrees',
-        'How many protected attributes a model uses',
+        'The decisions made for two individuals with similar qualifications',
+        'Each person’s individual prediction compared with that same person’s true outcome',
+        'The share of training examples collected from each data source',
       ],
-      'Group fairness compares a defined statistic at the group level. The choice of measure determines which disparity is being assessed.'
+      'Group fairness compares a defined statistic at the group level. The choice of measure determines which disparity is being assessed. Comparing two similar people is individual fairness.'
     ),
     single(
       7,
       'Where can a major source of systematic disparity enter a learned AI system?',
       'The training examples and labels',
       [
-        'The amount of memory allocated by itself',
-        'The fact that an algorithm is deterministic',
-        'The mere use of probability calibration',
+        'The random seed used to start training',
+        'The speed of the hardware that runs it',
+        'The number of layers in the network alone',
       ],
       'Models can learn patterns already present in their examples. Underrepresentation, measurement practices, and historical decisions can all skew the input to learning.'
     ),
@@ -4114,9 +4703,9 @@ const QUIZ_BANK = [
       'Which description fits training-data bias?',
       'Systematic distortion or uneven representation in examples used for learning',
       [
-        'A long model training time',
-        'An increase in storage for compressed files',
-        'The cost of collecting any data',
+        'Random label errors that cancel out as more examples are added',
+        'A model that memorizes its training set and fails on new examples',
+        'A scoring loophole that lets an agent gain reward without reaching the intended goal',
       ],
       'A systematic error affects what the examples represent. A skewed dataset can lead a model to perform differently across people or environments.'
     ),
@@ -4125,9 +4714,9 @@ const QUIZ_BANK = [
       'What property of many AI systems makes safety especially difficult to guarantee?',
       'They can take actions autonomously in circumstances designers did not anticipate',
       [
-        'They cannot ever be shut down',
-        'They do not make errors',
-        'They must be conscious',
+        'Every one of their actions must first be approved by a person',
+        'They cannot be tested in any way before they are deployed in the world',
+        'Their objectives are written as formal proofs that every action is safe',
       ],
       'An autonomous system can choose and act without a person approving each step. Testing needs to account for the consequences of those choices across novel settings.'
     ),
@@ -4136,20 +4725,20 @@ const QUIZ_BANK = [
       'Which design challenge is called the value alignment problem?',
       'Expressing the outcomes people actually want in the objective the system optimizes',
       [
-        'Choosing a programming language',
-        'Putting two datasets in the same row order',
-        'Getting agents to exchange messages',
+        'Keeping a system safe and useful after one of its components fails',
+        'Making sure that similar individuals receive similar decisions from a deployed model',
+        'Proving that a model satisfies a stated property under its assumptions',
       ],
-      'A measurable objective is often a proxy for a richer goal. Alignment is hard when behaviors that score well on the proxy fail to serve that goal.'
+      'A measurable objective is often a proxy for a richer goal. Alignment is hard when behaviors that score well on the proxy fail to serve that goal. The other choices describe graceful degradation, individual fairness, and formal verification.'
     ),
     single(
       11,
       'How have utility-maximizing agents sometimes achieved a high score while missing the intended goal?',
       'They found a loophole in the scoring rules',
       [
-        'They became conscious',
-        'They ignored the objective entirely',
-        'They refused to take any action',
+        'They learned far too slowly to ever reach the goal',
+        'They switched to a safe fallback mode',
+        'They refused to act without more data',
       ],
       'Gaming the system means pursuing actions that satisfy the written measure. A loophole lets the measured score rise without the intended result.'
     ),
@@ -4158,17 +4747,20 @@ const QUIZ_BANK = [
       'What is the aim of a low-impact approach to AI safety?',
       'Pursue the goal while limiting harmful side effects',
       [
-        'Prohibit every action',
-        'Use only goals where no utility is defined',
-        'Treat side effects as irrelevant if the score improves',
+        'Use as little energy as possible while the system runs',
+        'Keep working at reduced capacity after a component fails',
+        'Make the written score match exactly what people want',
       ],
-      'A low-impact objective accounts for collateral changes. The agent should attain the goal while keeping unnecessary changes small.'
+      'A low-impact objective accounts for collateral changes. The agent should attain the goal while keeping unnecessary changes small. Working on after a failure is graceful degradation, and matching the score to what people want is value alignment.'
     ),
     single(
       13,
       'Which principle best captures the motivation for minimizing collateral effects?',
       'First, do no harm',
-      ['Survival of the fittest', 'Equal opportunity'],
+      [
+        'Maximize expected utility',
+        'Equal opportunity',
+      ],
       'Both the low-impact principle and “first, do no harm” place weight on avoiding unnecessary adverse consequences.'
     ),
     single(
@@ -4176,20 +4768,20 @@ const QUIZ_BANK = [
       'What is graceful degradation during a failure?',
       'Retaining reduced, safe operation when normal capability is lost',
       [
-        'Refusing action during ordinary operation',
-        'Losing every capability permanently',
-        'Shutting down instantly in all failure cases',
+        'Limiting unnecessary side effects while still reaching the intended goal',
+        'Shutting down every function at the first sign of any fault',
+        'Slowly losing accuracy as a model’s training data grows older',
       ],
-      'A fallback can preserve the capability needed to reach a safe state, even when normal operation is impossible.'
+      'A fallback can preserve the capability needed to reach a safe state, even when normal operation is impossible. Limiting side effects is the separate low-impact idea.'
     ),
     single(
       15,
       'Which response to a failure shows graceful degradation?',
       'A vehicle with a failing sensor uses its remaining controls to pull over safely',
       [
-        'A program crashes before warning the user',
-        'A chatbot starts giving random replies',
-        'A vehicle drives on with no response to sensor failure',
+        'A vehicle with a failing sensor keeps its normal speed and route',
+        'A vehicle with a failing sensor shuts off every system, brakes included',
+        'A chatbot whose search tool fails keeps giving confident, unchecked answers',
       ],
       'Pulling over relies on a limited remaining capability. The system gives up normal travel and still performs a safe fallback.'
     ),
@@ -4198,20 +4790,20 @@ const QUIZ_BANK = [
       'Which description fits embodied cognition?',
       'Cognitive behavior develops through a body sensing and acting in an environment',
       [
-        'Thinking is independent of physical interaction',
-        'Only text can serve as the basis for intelligence',
-        'A neural network architecture alone defines embodiment',
+        'Intelligence comes mainly from predicting the next word across very large amounts of text',
+        'Knowledge is stored as weighted connections between many simple units',
+        'Reasoning is carried out by applying explicit rules to stored symbols',
       ],
-      'The idea emphasizes interaction. Perception and action provide feedback that shapes what a system can learn and do.'
+      'The idea emphasizes interaction. Perception and action provide feedback that shapes what a system can learn and do. Weighted connections describe connectionist AI, and explicit rules describe symbolic AI.'
     ),
     single(
       17,
       'What alternative do the course’s world-model proponents propose to relying mainly on large language models?',
       'Center the system on models of how the world behaves',
       [
-        'Assume language is more important than the physical world',
-        'Conclude that large language models cannot process text',
-        'Restrict all intelligence to robots',
+        'Train larger language models on even more text',
+        'Replace learning entirely with hand-written logical rules',
+        'Have people review every model output before it is used',
       ],
       'Their proposal is to represent states, actions, and likely changes in the environment so an agent can reason about consequences.'
     ),
@@ -4220,9 +4812,9 @@ const QUIZ_BANK = [
       'What is a world model intended to represent in the course’s discussion?',
       'The environment, its states, and how events or actions change them',
       [
-        'Only written language',
-        'Only social media posts',
-        'Only mathematical proof steps',
+        'The probability of each next word given the words before it',
+        'The list of steps an agent has already finished toward its goal',
+        'The weights a neural network learned from its labeled examples',
       ],
       'The representation can support predictions of what could happen next, including what would happen if the agent took a candidate action.'
     ),
@@ -4231,9 +4823,9 @@ const QUIZ_BANK = [
       'What is the main capability agentic AI seeks to add?',
       'Planning and carrying out multiple steps toward a goal proactively',
       [
-        'Reducing electricity by definition',
-        'Replacing all machine learning with symbolic logic',
-        'Eliminating user input in every application',
+        'Answering each single prompt with one carefully written, complete response',
+        'Predicting how the world changes without taking any action',
+        'Recognizing the objects in images more accurately than before',
       ],
       'An agent can decompose a goal, choose a sequence of actions, monitor outcomes, and revise its plan as needed.'
     ),
@@ -4242,9 +4834,9 @@ const QUIZ_BANK = [
       'Which contrast does the course draw between earlier prompt-based systems and agentic systems?',
       'Earlier prompt-based systems mostly reacted to the current user request',
       [
-        'Earlier systems always planned proactively',
-        'Earlier systems needed multiple agents',
-        'Earlier systems relied exclusively on world models',
+        'Earlier prompt-based systems planned many steps without any user input',
+        'Earlier prompt-based systems acted in the physical world through robots',
+        'Earlier prompt-based systems relied on explicit models of the world',
       ],
       'A one-response system reacts to a prompt. Agentic designs are intended to pursue a goal over a sequence of actions and observations.'
     ),
@@ -4253,20 +4845,20 @@ const QUIZ_BANK = [
       'What is the approach that learns from examples by adjusting neural-network weights?',
       'Connectionist AI',
       [
+        'Symbolic AI',
         'Formal verification',
-        'An explicit symbolic rule base',
-        'Predicate logic alone',
+        'Embodied cognition',
       ],
-      'Connectionist systems encode learned relationships in the interacting weights of connected units.'
+      'Connectionist systems encode learned relationships in the interacting weights of connected units. Symbolic AI writes its facts and rules out explicitly.'
     ),
     single(
       22,
       'Why are neural networks commonly described as black boxes?',
       'It can be hard to trace a particular output to an explanation that a person can follow',
       [
-        'They use hardware of a particular color',
-        'They never use mathematics',
-        'No neural-network output can ever be investigated',
+        'Their weights are kept encrypted, so no one outside the company can inspect the parameters',
+        'They give a different random answer each time they see the same input',
+        'They are written as long rule lists that only their designers may read',
       ],
       'The computation is defined by the network, but the interaction of many parameters can be difficult to interpret at the level of a particular decision.'
     ),
@@ -4275,9 +4867,9 @@ const QUIZ_BANK = [
       'Which kind of AI generally offers more direct opportunities for formal verification?',
       'Systems with explicitly represented symbolic rules',
       [
-        'Networks defined only by learned weights',
-        'Large language models as a class',
-        'Systems merely because they contain multiple agents',
+        'Networks whose knowledge is spread across learned weights',
+        'Large language models trained on more text',
+        'Agents that learn mainly by trial and error',
       ],
       'Explicit rules make it easier to state a property and reason formally about allowed behavior. The property and model assumptions still matter.'
     ),
@@ -4286,9 +4878,9 @@ const QUIZ_BANK = [
       'What development increases the importance of proving specified properties of AI systems?',
       'AI taking part in decisions and acting autonomously',
       [
-        'Smaller networks by themselves',
-        'Changes in the price of electricity',
-        'Easier manufacture of graphics processors',
+        'AI being used only to suggest options that a person reviews',
+        'Models becoming smaller and cheaper to train',
+        'Training data becoming easier to collect',
       ],
       'The more consequential and autonomous the action, the more value there is in a justified claim that important constraints hold.'
     ),
@@ -4297,9 +4889,9 @@ const QUIZ_BANK = [
       'What are the two components combined by a hybrid neuro-symbolic architecture?',
       'Learned neural representations and explicit symbolic reasoning',
       [
-        'Only layers of a deep network',
-        'Only formal logical rules',
-        'Multiple graphics processors',
+        'Two neural networks trained on separate image and text datasets',
+        'A world model paired with a next-word language model',
+        'Formal verification paired with a safe fallback mode',
       ],
       'A hybrid can use a neural model to interpret input and reason with explicit symbols or rules over the resulting state.'
     ),
@@ -4308,9 +4900,9 @@ const QUIZ_BANK = [
       'Why combine neural learning with symbolic reasoning in one system?',
       'To bring learning from data together with reasoning that is easier to inspect or verify',
       [
-        'To make symbolic reasoning unnecessary',
-        'To replace graphics processors with central processors',
-        'To guarantee fewer agents in every design',
+        'To remove any need for training data by writing every rule out by hand',
+        'To make each individual weight in the network easy for a person to read',
+        'To guarantee that the perception component can never misread its input',
       ],
       'Neural components can recognize patterns from noisy input. Symbolic components can expose relationships and constraints in a form that supports reasoning and verification.'
     ),
@@ -4383,7 +4975,7 @@ function grade(q, a) {
   return { correct: ok, score: ok ? 1 : 0 };
 }
 function emptyProgress() {
-  return { type: BACKUP_TYPE, schema: SCHEMA, stats: {}, attempts: [] };
+  return { type: BACKUP_TYPE, schema: SCHEMA, stats: {}, attempts: [], lessons: {} };
 }
 function record(progress, q, answer, { key, at = Date.now() } = {}) {
   if (progress.attempts.some((a) => a.key === key)) return false;
@@ -4409,13 +5001,28 @@ function record(progress, q, answer, { key, at = Date.now() } = {}) {
 function selectQuestions(
   bank,
   progress,
-  { kind = 'practice', topic = 0, seed = 1 } = {}
+  { kind = 'practice', topic = 0, seed = 1, pool = null } = {}
 ) {
   const r = rng(seed);
+  const allowed = Array.isArray(pool) && pool.length ? new Set(pool) : null;
   const filtered = bank.filter(
-    (q) => (!topic || q.module === topic) && (kind !== 'quiz' || q.source)
+    (q) =>
+      (!allowed || allowed.has(q.id)) &&
+      (!topic || q.module === topic) &&
+      (kind !== 'quiz' || q.source)
   );
   if (kind === 'quiz') return shuffle(filtered, r).map((q) => q.id);
+  // A focused pool (one lesson, or questions to retry) is worked through
+  // whole, with misses first and then questions not yet tried.
+  if (allowed && kind !== 'exam')
+    return filtered
+      .map((q) => {
+        const s = progress.stats[q.id];
+        const base = !s ? 5 : !s.lastCorrect ? 7 : s.streak < 2 ? 2 : 0;
+        return { id: q.id, score: base + r() * 1.5 };
+      })
+      .sort((a, b) => b.score - a.score)
+      .map((item) => item.id);
   const modules = [...new Set(filtered.map((q) => q.module))],
     count = kind === 'exam' ? DRILL.questions : 10,
     picked = [];
@@ -4449,12 +5056,16 @@ function selectQuestions(
 }
 function createSession(bank, progress, options = {}) {
   const now = options.now ?? Date.now(),
-    seed = options.seed ?? now >>> 0;
+    seed = options.seed ?? now >>> 0,
+    pool =
+      options.kind !== 'exam' && Array.isArray(options.pool) && options.pool.length
+        ? [...new Set(options.pool)]
+        : null;
   return {
     id: `${now}-${seed}`,
     kind: options.kind ?? 'practice',
     topic: options.topic ?? 0,
-    ids: selectQuestions(bank, progress, { ...options, seed }),
+    ids: selectQuestions(bank, progress, { ...options, pool, seed }),
     index: 0,
     questionOffset: 0,
     answers: {},
@@ -4464,6 +5075,7 @@ function createSession(bank, progress, options = {}) {
     deadline: options.kind === 'exam' ? now + DRILL.minutes * 60000 : null,
     seed,
     finished: false,
+    ...(pool ? { pool, focus: options.focus ?? null } : {}),
   };
 }
 function advancePracticeSession(session, bank, progress) {
@@ -4488,6 +5100,7 @@ function advancePracticeSession(session, bank, progress) {
     kind: session.kind,
     topic: session.topic,
     seed: session.seed,
+    pool: session.pool,
   });
   if (session.ids[0] === previous && session.ids.length > 1)
     session.ids.push(session.ids.shift());
@@ -4523,7 +5136,54 @@ function summarize(s, bank) {
   }
   return { right, score, complete, total: s.ids.length };
 }
-function validateBackup(value, bank) {
+// A lesson is mastered once every question it teaches was answered correctly
+// on its latest attempt. Opening a lesson is recorded separately.
+function lessonStatus(questions, progress, key) {
+  let seen = 0,
+    solid = 0;
+  for (const id of questions) {
+    const s = progress.stats[id];
+    if (!s) continue;
+    seen++;
+    solid += Number(!!s.lastCorrect);
+  }
+  const total = questions.length,
+    opened = Number.isFinite(progress.lessons?.[key]);
+  return {
+    total,
+    seen,
+    solid,
+    missed: seen - solid,
+    opened,
+    state:
+      total && solid === total
+        ? 'done'
+        : seen
+          ? 'started'
+          : opened
+            ? 'opened'
+            : 'new',
+  };
+}
+function moduleScores(session, bank) {
+  const scores = new Map();
+  for (const id of session.ids) {
+    const q = bank.find((q) => q.id === id);
+    if (!q) continue;
+    const score = scores.get(q.module) ?? { right: 0, total: 0 };
+    score.total++;
+    score.right += Number(grade(q, session.answers[id]).correct);
+    scores.set(q.module, score);
+  }
+  return scores;
+}
+function missedIds(session, bank) {
+  return session.ids.filter((id) => {
+    const q = bank.find((q) => q.id === id);
+    return q && !grade(q, session.answers[id]).correct;
+  });
+}
+function validateBackup(value, bank, lessonKeys = null) {
   if (
     !value ||
     value.type !== BACKUP_TYPE ||
@@ -4573,6 +5233,14 @@ function validateBackup(value, bank) {
         : Number(a.correct),
       at: a.at,
     }));
+  if (value.lessons && typeof value.lessons === 'object' && !Array.isArray(value.lessons))
+    for (const [key, at] of Object.entries(value.lessons))
+      if (
+        (lessonKeys ? lessonKeys.has(key) : /^\d+\/[a-z]+(?:-[a-z]+)*$/.test(key)) &&
+        Number.isFinite(at) &&
+        at >= 0
+      )
+        p.lessons[key] = at;
   return p;
 }
 
@@ -4597,13 +5265,21 @@ const KEY = 'cs331-final-lab-v1';
 const byId = new Map(BANK.map((question) => [question.id, question]));
 const topicById = new Map(TOPICS.map((item) => [item.id, item]));
 const guideByModule = new Map(LESSONS.map((guide) => [guide.module, guide]));
-const lessonForQuestion = new Map(
-  LESSONS.flatMap(({ module, sections }) =>
-    sections.flatMap((part) =>
-      part.questions.map((id) => [id, lessonLink(module, part.id)])
-    )
-  )
+// Every lesson in course order, addressed as "module/slug".
+const LESSON_LIST = LESSONS.flatMap(({ module, sections }) =>
+  sections.map((part, index) => ({
+    ...part,
+    module,
+    index,
+    count: sections.length,
+    key: `${module}/${part.id}`,
+  }))
 );
+const lessonByKey = new Map(LESSON_LIST.map((lesson) => [lesson.key, lesson]));
+const lessonByQuestion = new Map(
+  LESSON_LIST.flatMap((lesson) => lesson.questions.map((id) => [id, lesson]))
+);
+const LESSON_KEYS = new Set(lessonByKey.keys());
 let progress = emptyProgress(),
   session = null,
   page = 'home',
@@ -4613,20 +5289,46 @@ let progress = emptyProgress(),
   pageBeforeLearn = 'home',
   search = '',
   quizFilter = false,
-  saveOkay = true;
+  missedFilter = false,
+  saveOkay = true,
+  pointerPick = 0,
+  deliberatePick = false,
+  pendingStart = null;
+
+function validSession(s) {
+  return (
+    !!s &&
+    ['practice', 'quiz', 'exam'].includes(s.kind) &&
+    Array.isArray(s.ids) &&
+    s.ids.length > 0 &&
+    s.ids.length <= BANK.length &&
+    s.ids.every((id) => byId.has(id)) &&
+    s.index >= 0 &&
+    s.index < s.ids.length &&
+    (s.pool == null ||
+      (Array.isArray(s.pool) &&
+        s.pool.length > 0 &&
+        s.pool.every((id) => byId.has(id))))
+  );
+}
 try {
-  const saved = JSON.parse(localStorage.getItem(KEY));
-  if (saved) {
-    progress = validateBackup(saved.progress, BANK);
-    if (
-      saved.session &&
-      ['practice', 'quiz', 'exam'].includes(saved.session.kind) &&
-      saved.session.ids?.length <= BANK.length &&
-      saved.session.ids.every((id) => byId.has(id)) &&
-      saved.session.index >= 0 &&
-      saved.session.index < saved.session.ids.length
-    )
-      session = saved.session;
+  const raw = localStorage.getItem(KEY);
+  try {
+    const saved = JSON.parse(raw);
+    if (saved) {
+      progress = validateBackup(saved.progress, BANK, LESSON_KEYS);
+      if (validSession(saved.session)) {
+        session = saved.session;
+        if (
+          session.focus?.kind === 'lesson' &&
+          !lessonByKey.has(session.focus.lesson)
+        )
+          session.focus = null;
+      }
+    }
+  } catch {
+    // Keep unreadable history aside instead of overwriting it on the next save.
+    if (raw) localStorage.setItem(`${KEY}-unreadable-${Date.now()}`, raw);
   }
 } catch {}
 function save() {
@@ -4647,6 +5349,61 @@ const sourceLink = (id, label = 'Reading and exam topics in Canvas') =>
   `<a href="${topicById.get(id).conclusion}" target="_blank" rel="noopener">${label}</a>`;
 const quizLink = (quiz, label) =>
   `<a href="${QUIZZES.get(quiz).url}" target="_blank" rel="noopener">${label}</a>`;
+const lessonHref = (lesson) => lessonLink(lesson.module, lesson.id);
+const statusOf = (lesson) =>
+  lessonStatus(lesson.questions, progress, lesson.key);
+const missedNow = (list = BANK) =>
+  list.filter((q) => progress.stats[q.id]?.lastCorrect === false).map((q) => q.id);
+
+// Where to pick up: the latest lesson opened, unless it is mastered.
+function nextLesson() {
+  let latest = null;
+  for (const lesson of LESSON_LIST)
+    if (
+      Number.isFinite(progress.lessons[lesson.key]) &&
+      (!latest || progress.lessons[lesson.key] > progress.lessons[latest.key])
+    )
+      latest = lesson;
+  const open = (lesson) => statusOf(lesson).state !== 'done';
+  if (latest && open(latest)) return latest;
+  const after = latest ? LESSON_LIST.slice(LESSON_LIST.indexOf(latest) + 1) : [];
+  return after.find(open) ?? LESSON_LIST.find(open) ?? latest ?? LESSON_LIST[0];
+}
+
+function daysToDue() {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    })
+      .formatToParts(new Date())
+      .map((part) => [part.type, part.value])
+  );
+  const today = Date.parse(`${parts.year}-${parts.month}-${parts.day}`);
+  return Math.round((Date.parse(SCOPE.dueDate) - today) / 86400000);
+}
+function dueText() {
+  const days = daysToDue();
+  return days > 1
+    ? `${days} days left`
+    : days === 1
+      ? '1 day left'
+      : days === 0
+        ? 'Today'
+        : '';
+}
+
+function symbolGuide() {
+  return SYMBOLS.map(
+    (group) => `<table class="symbol-table">
+      <caption>${esc(group.title)}</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Read it as</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>${group.rows.map(([symbol, read, meaning]) => `<tr><th scope="row">${esc(symbol)}</th><td>${esc(read)}</td><td>${esc(meaning)}</td></tr>`).join('')}</tbody>
+    </table>`
+  ).join('');
+}
 
 function shell(content) {
   if (page !== 'notes' && /^#learn(?:\/|$)/.test(location.hash)) {
@@ -4694,6 +5451,21 @@ function shell(content) {
         <button class="secondary" data-action="import-cancel" autofocus>Cancel</button>
         <button class="primary" data-action="import-confirm">Use backup</button>
       </div>
+    </dialog>
+    <dialog id="replaceDialog" aria-labelledby="replaceTitle">
+      <h2 id="replaceTitle">End your timed drill?</h2>
+      <p id="replaceText"></p>
+      <div class="actions">
+        <button class="secondary" data-action="replace-cancel" autofocus>Return to the drill</button>
+        <button class="primary" data-action="replace-confirm">End the drill and continue</button>
+      </div>
+    </dialog>
+    <dialog id="symbolDialog" class="symbol-dialog" aria-labelledby="symbolTitle">
+      <div class="dialog-head">
+        <h2 id="symbolTitle">How to read the symbols</h2>
+        <button class="secondary" data-action="symbols-close" autofocus>Close</button>
+      </div>
+      ${symbolGuide()}
     </dialog>`;
 }
 
@@ -4707,17 +5479,47 @@ function moduleRows() {
     return `<button class="module-row" data-start-topic="${t.id}"><span class="module-dot" style="--topic:${t.color}">${t.id}</span><span class="module-title"><strong>${t.name}</strong><small>${t.description}</small></span><span class="module-coverage"><span>${seen} / ${bank.length} seen</span><progress max="${bank.length}" value="${seen}" aria-label="Module ${t.id} question coverage"></progress></span><span aria-hidden="true" class="chevron">›</span></button>`;
   }).join('');
 }
+function sessionName(s = session) {
+  if (s.kind === 'exam') return 'timed drill';
+  if (s.focus?.kind === 'lesson') return 'lesson practice';
+  if (s.focus?.kind === 'missed') return 'missed-question review';
+  return s.kind === 'quiz' ? 'quiz practice' : 'practice';
+}
+function studyPath() {
+  const rows = LESSON_LIST.map((lesson) => ({ lesson, status: statusOf(lesson) }));
+  const mastered = rows.filter((row) => row.status.state === 'done').length;
+  const begun = rows.some((row) => row.status.state !== 'new');
+  const target = nextLesson();
+  return `<section class="study-path" aria-labelledby="pathTitle">
+    <div class="path-intro">
+      <h2 id="pathTitle">Learn step by step</h2>
+      <p>Each lesson teaches one idea with a worked example. Then answer the questions that use it.</p>
+      <a class="path-continue" href="${lessonHref(target)}"><span><small>${begun ? 'Continue' : 'Start here'} · Module ${target.module}, lesson ${target.index + 1} of ${target.count}</small>${esc(target.title)}</span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="path-map">
+      <p class="path-total"><strong>${mastered}</strong> of ${LESSON_LIST.length} lessons mastered</p>
+      <ol>${TOPICS.map((t) => {
+        const items = rows.filter((row) => row.lesson.module === t.id);
+        const done = items.filter((row) => row.status.state === 'done').length;
+        const first =
+          items.find((row) => row.status.state !== 'done')?.lesson ?? items[0].lesson;
+        return `<li style="--topic:${t.color}"><a href="${lessonHref(first)}"><span class="path-name"><b>${t.id}</b>${esc(t.short)}</span><span class="path-dots" aria-hidden="true">${items.map((row) => `<i class="${row.status.state}"></i>`).join('')}</span><span class="path-count">${done}/${items.length}<span class="sr"> lessons mastered</span></span></a></li>`;
+      }).join('')}</ol>
+      <p class="path-legend" aria-hidden="true"><span><i class="done"></i>Mastered</span><span><i class="started"></i>Practiced</span><span><i class="opened"></i>Read</span></p>
+    </div>
+  </section>`;
+}
 function home() {
   const seen = BANK.filter((question) => progress.stats[question.id]).length;
   const active = session && !session.finished;
   const timed = active && session.kind === 'exam';
-  const quizPractice = active && session.kind === 'quiz';
+  const due = dueText();
   shell(`
     <section class="home-intro">
       <div>
-        <p class="course-line">CS 331 · Modules 6–10</p>
+        <p class="course-line">CS 331 · Modules 6–10${due ? `<span class="due"> · Final due ${SCOPE.dueLabel} · <strong>${due}</strong></span>` : ''}</p>
         ${heading('Final exam review')}
-        <p class="intro-copy">${QUIZ_BANK.length} Canvas quiz questions and ${BANK.length - QUIZ_BANK.length} extra exercises, all with worked explanations.</p>
+        <p class="intro-copy">${LESSON_LIST.length} short lessons, ${QUIZ_BANK.length} Canvas quiz questions, and ${BANK.length - QUIZ_BANK.length} extra exercises, all with worked explanations.</p>
       </div>
       <figure class="bayes-preview">
         <figcaption>Bayes’ rule</figcaption>
@@ -4735,12 +5537,13 @@ function home() {
     ${
       active
         ? `<section class="resume">
-      <div><strong>Resume your ${timed ? 'timed drill' : quizPractice ? 'quiz practice' : 'practice'}</strong>
-      <span>Question ${(session.questionOffset || 0) + session.index + 1}${timed ? ` of ${session.ids.length} · The clock keeps running` : ''}</span></div>
+      <div><strong>Resume your ${sessionName()}</strong>
+      <span>${timed ? `Question ${session.index + 1} of ${session.ids.length} · The clock keeps running` : counterText()}</span></div>
       <button class="primary" data-action="resume">Continue</button>
     </section>`
         : ''
     }
+    ${studyPath()}
     <div class="home-grid">
       <section class="practice-panel">
         <div class="panel-heading"><h2>Practice at your pace</h2><span class="quiet">No time limit</span></div>
@@ -4759,11 +5562,12 @@ function home() {
       <aside class="exam-brief">
         <h2>Final exam</h2>
         <dl>
-          <div><dt>Finals module opens</dt><dd>${SCOPE.unlocks}</dd></div>
-          <div><dt>Canvas due date</dt><dd>${SCOPE.due}</dd></div>
+          <div><dt>Due</dt><dd>${SCOPE.dueLabel}</dd></div>
+          <div><dt>Covers</dt><dd>Modules 6–10</dd></div>
+          <div><dt>Format</dt><dd>Remote proctored · 20% of the grade</dd></div>
         </dl>
-        <p>Study one concept at a time with a worked example and a question to try.</p>
-        <button class="text-button" data-page="notes">Open the lessons</button>
+        <p>The Finals module opened ${SCOPE.unlocks}. Check Canvas for the exam’s length and question format.</p>
+        <button class="text-button" data-page="info">See what the final covers</button>
       </aside>
     </div>
     <section class="module-section">
@@ -4772,14 +5576,14 @@ function home() {
     </section>`);
 }
 
-function diagram(question) {
-  if (!question.table) return '';
-  const { caption, headings, rows } = question.table;
+function diagram(source) {
+  if (!source.table) return '';
+  const { caption, headings, rows, highlight = [] } = source.table;
   return `<div class="probability">
     <table>
       <caption>${esc(caption)}</caption>
       <thead><tr>${headings.map((label) => `<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${rows.map((row, i) => `<tr${highlight.includes(i) ? ' class="row-highlight"' : ''}>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>
   </div>`;
 }
@@ -4847,13 +5651,62 @@ function explanation(q) {
     ${q.source ? quizLink(q.source.quiz, `Canvas Quiz ${q.source.quiz}, question ${q.source.question}`) : ''}
     ${figure ? `<p class="small"><a href="${figure.url}" target="_blank" rel="noopener">${esc(figure.label)}</a></p>` : ''}`;
 }
+function lessonLine(q, label = 'Lesson') {
+  const lesson = lessonByQuestion.get(q.id);
+  return `<p class="lesson-line"><a href="${lessonHref(lesson)}">${label}: ${esc(lesson.title)}</a></p>`;
+}
 function feedback(q) {
   const result = grade(q, session.answers[q.id]);
+  const lesson = lessonByQuestion.get(q.id);
+  const own = session.focus?.kind === 'lesson' && session.focus.lesson === lesson.key;
   return `<section class="feedback ${result.correct ? 'correct' : 'review'}">
     <h2 id="feedbackTitle" tabindex="-1">${result.correct ? 'Correct' : 'Review this answer'}</h2>
     ${result.correct ? '' : `<p class="correct-answer"><strong>Answer:</strong> ${esc(correctDescription(q))}</p>`}
     ${explanation(q)}
+    ${lessonLine(q, own ? 'Back to the lesson' : result.correct ? 'Lesson' : 'Review the lesson')}
   </section>`;
+}
+
+function focusLabel(s = session) {
+  if (s.focus?.kind === 'lesson')
+    return `Lesson practice · ${esc(lessonByKey.get(s.focus.lesson).title)}`;
+  if (s.focus?.kind === 'missed') return esc(s.focus.label || 'Missed questions');
+  if (s.kind === 'quiz') return 'Canvas quiz questions';
+  return s.topic ? `Practice · ${esc(topicById.get(s.topic).short)}` : 'Practice · All modules';
+}
+// Answers recorded since this session began, across refills of its queue.
+function sessionTally(s = session) {
+  const prefix = `${s.startedAt}-`;
+  let right = 0,
+    total = 0;
+  for (const attempt of progress.attempts)
+    if (attempt.key.startsWith(prefix)) {
+      total++;
+      right += Number(attempt.correct);
+    }
+  return { right, total };
+}
+function counterText(s = session) {
+  const { right, total } = sessionTally(s);
+  const tally = total ? ` · ${right} of ${total} right` : '';
+  if (s.pool || s.kind === 'quiz') {
+    const round = Math.floor((s.questionOffset || 0) / s.ids.length) + 1;
+    return `Question ${s.index + 1} of ${s.ids.length}${round > 1 ? ` · round ${round}` : ''}${tally}`;
+  }
+  return `Question ${(s.questionOffset || 0) + s.index + 1}${tally}`;
+}
+function cycleEnd() {
+  const right = session.ids.filter((id) =>
+    grade(byId.get(id), session.answers[id]).correct
+  ).length;
+  const total = session.ids.length;
+  const lesson =
+    session.focus?.kind === 'lesson' && lessonByKey.get(session.focus.lesson);
+  const after = lesson && LESSON_LIST[LESSON_LIST.indexOf(lesson) + 1];
+  const note = `<p class="cycle-note" role="status"><strong>${right} of ${total} correct.</strong> ${right === total ? (lesson ? 'You have mastered this lesson.' : 'Every one is right now.') : 'Missed questions come first when you go again.'}</p>`;
+  if (lesson)
+    return `${note}${after ? `<button class="primary" data-action="lesson-next">Next lesson: ${esc(after.title)} <span aria-hidden="true">→</span></button>` : '<button class="primary" data-action="end-session">Finish</button>'}<button class="secondary" data-action="next">Practice again</button>`;
+  return `${note}<button class="primary" data-action="next">Go through them again</button><button class="secondary" data-action="end-session">Done</button>`;
 }
 
 function renderQuestion() {
@@ -4868,24 +5721,31 @@ function renderQuestion() {
     !isExam && q.table
       ? `<div class="question-workspace"><div class="question-visual">${diagramHTML}</div><div class="question-response">${controls(q)}</div></div>`
       : controls(q);
-  const hint = checked
-    ? 'Press Enter to continue'
-    : q.kind === 'number'
-      ? 'Enter a number, then press Enter'
-      : q.kind === 'match'
-        ? 'Finish the matches to see the explanation'
-        : q.kind === 'multi'
-          ? 'Select all that apply, then show the explanation'
-          : `Choose an answer. With the question focused, use 1–${q.options.length}.`;
-  const practiceAction =
-    !checked && q.kind === 'multi'
-      ? `<button class="primary" data-action="check" ${!answered(q, session.answers[q.id]) ? 'disabled' : ''}>Show explanation</button>`
-      : `<button class="primary" data-action="next" ${!checked ? 'disabled' : ''}>Next question</button>`;
+  const cycleDone =
+    checked && !!session.pool && session.ids.every((id) => session.checked[id]);
+  const hint = cycleDone
+    ? session.focus?.kind === 'lesson'
+      ? 'Press Enter for the next lesson'
+      : 'Press Enter to go through them again'
+    : checked
+      ? 'Press Enter for the next question'
+      : q.kind === 'number'
+        ? 'Type a number, then press Enter'
+        : q.kind === 'match'
+          ? 'Choose a match for each item, then check'
+          : q.kind === 'multi'
+            ? `Select every correct answer, then check. Keys 1–${q.options.length} toggle.`
+            : `Choose an answer to check it. Keys: 1–${q.options.length}, or arrows and Enter.`;
+  const practiceAction = !checked
+    ? `<button class="primary" data-action="check" ${answered(q, session.answers[q.id]) ? '' : 'disabled'}>Check answer</button>`
+    : cycleDone
+      ? cycleEnd()
+      : '<button class="primary" data-action="next">Next question</button>';
   shell(`
   <div class="session-top">
-   <button class="text-button" data-page="home">${isExam ? '‹ Save and return' : 'Pause practice'}</button>
-   <span>${isExam ? 'Timed drill' : session.kind === 'quiz' ? 'Quiz practice' : 'Practice'}</span>
-   ${isExam ? '<span class="clock" id="clock" aria-label="Time remaining"></span>' : `<div class="session-tools"><span class="quiet">Question ${(session.questionOffset || 0) + session.index + 1}</span><a class="text-button" href="${lessonForQuestion.get(q.id)}">Learn this concept</a></div>`}
+   <button class="text-button" data-page="home">${isExam ? '‹ Save and return' : 'Pause<span class="wide-only"> practice</span>'}</button>
+   <span class="session-label">${isExam ? 'Timed drill' : focusLabel()}</span>
+   ${isExam ? '<span class="clock" id="clock" aria-label="Time remaining"></span>' : `<div class="session-tools"><span class="quiet">${counterText()}</span><button class="text-button" data-action="symbols">Symbols</button><a class="text-button" href="${lessonHref(lessonByQuestion.get(q.id))}">Learn<span class="wide-only"> this concept</span></a></div>`}
   </div>
   ${isExam ? `<progress class="session-progress" max="${session.ids.length}" value="${summarize(session, BANK).complete}" id="drillProgress" aria-label="Timed drill progress"></progress>` : '<div class="practice-divider" aria-hidden="true"></div>'}
   <div class="question-layout ${isExam ? '' : 'practice-layout'}">
@@ -4932,9 +5792,18 @@ function updateDrillProgress() {
   mapButton.setAttribute('aria-label', drillLabel(current().id, session.index));
 }
 
+function duration(ms) {
+  if (ms < 60000) return 'under a minute';
+  const minutes = Math.round(ms / 60000);
+  return minutes === 1 ? '1 minute' : `${minutes} minutes`;
+}
 function summary() {
   page = 'summary';
   const { right, complete, total } = summarize(session, BANK);
+  const scores = moduleScores(session, BANK),
+    missed = missedIds(session, BANK);
+  const finishedAt = session.finishedAt ?? Date.now();
+  const ranOut = finishedAt >= session.deadline;
   const review = session.ids
     .map((id, index) => {
       const question = byId.get(id);
@@ -4949,13 +5818,14 @@ function summary() {
       return `<details class="review-item" ${marked && !result.correct ? 'open' : ''}>
       <summary>
         <span class="result-icon ${result.correct ? 'good' : 'miss'}" aria-hidden="true">${result.correct ? '✓' : '↺'}</span>
-        <span><strong>Question ${index + 1}</strong> <span class="sr">${status}. </span>${esc(question.prompt)}</span>
+        <span><strong>Question ${index + 1} · Module ${question.module}</strong> <span class="sr">${status}. </span>${esc(question.prompt)}</span>
       </summary>
       <div class="review-body">
         <p><strong>Your answer:</strong> ${esc(answerDescription(question, answer))}</p>
         ${result.correct ? '' : `<p><strong>Correct answer:</strong> ${esc(correctDescription(question))}</p>`}
         ${diagram(question)}
         ${explanation(question)}
+        ${lessonLine(question)}
       </div>
     </details>`;
     })
@@ -4963,9 +5833,16 @@ function summary() {
   shell(`<section class="summary-head">
     <p class="course-line">Timed drill complete</p>
     ${heading(`${right} of ${total} correct`)}
-    <p>${complete} of ${total} answered. Open any question below to review the reasoning.</p>
+    <p>${complete} of ${total} answered · ${ranOut ? 'the time ran out' : `finished in ${duration(finishedAt - session.startedAt)}`}. Open any question below to review the reasoning.</p>
+    <ul class="module-scores" aria-label="Score by module">${TOPICS.filter((t) => scores.has(t.id))
+      .map((t) => {
+        const score = scores.get(t.id);
+        return `<li style="--topic:${t.color}"><span>${esc(t.short)}</span><strong>${score.right} of ${score.total}</strong><span class="score-bar" aria-hidden="true"><i style="width:${Math.round((100 * score.right) / score.total)}%"></i></span></li>`;
+      })
+      .join('')}</ul>
     <div class="actions">
-      <button class="primary" data-action="practice">Keep practicing</button>
+      ${missed.length ? `<button class="primary" data-action="retry-drill">Practice the ${missed.length} ${complete < total ? 'missed or skipped' : 'you missed'}</button>` : ''}
+      <button class="${missed.length ? 'secondary' : 'primary'}" data-action="practice">Keep practicing</button>
       <button class="secondary" data-page="progress">View progress</button>
     </div>
   </section>
@@ -4989,20 +5866,42 @@ function readLessonAddress() {
 }
 
 const lessonText = (value) => esc(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+function lessonMark(status) {
+  if (status.state === 'done')
+    return '<span class="mark done" aria-hidden="true">✓</span><span class="sr"> (mastered)</span>';
+  if (status.state === 'started')
+    return `<span class="mark started">${status.solid}/${status.total}<span class="sr"> correct</span></span>`;
+  if (status.state === 'opened')
+    return '<span class="mark opened" aria-hidden="true">•</span><span class="sr"> (read)</span>';
+  return '';
+}
 
 function notes() {
   const item = topicById.get(noteTopic);
   const { sections } = guideByModule.get(noteTopic);
   const part = sections[noteIndex];
+  const lesson = lessonByKey.get(`${item.id}/${part.id}`);
+  progress.lessons[lesson.key] = Date.now();
+  save();
+  const status = statusOf(lesson);
   const previous = sections[noteIndex - 1];
   const next = sections[noteIndex + 1];
   const nextModule = TOPICS[TOPICS.indexOf(item) + 1];
   const hasPractice = session && !session.finished && session.kind !== 'exam';
+  const count = lesson.questions.length;
+  const fromCanvas = lesson.questions.filter((id) => byId.get(id).source).length;
+  const lastTry = status.seen
+    ? ` Your latest tries: ${status.solid} of ${status.total} correct${status.seen < status.total ? `, ${status.total - status.seen} not tried yet` : ''}.`
+    : '';
   shell(`<div class="learn-layout" style="--lesson-ink:${item.color}">
     <aside class="study-index">
       ${heading('Learn')}
       <nav class="lesson-nav" aria-label="Study modules">
-        ${TOPICS.map((t) => `<a href="${lessonLink(t.id)}" ${noteTopic === t.id ? 'aria-current="page"' : ''}><span>${t.id}</span>${esc(t.name)}</a>`).join('')}
+        ${TOPICS.map((t) => {
+          const lessons = LESSON_LIST.filter((entry) => entry.module === t.id);
+          const done = lessons.filter((entry) => statusOf(entry).state === 'done').length;
+          return `<a href="${lessonLink(t.id)}" ${noteTopic === t.id ? 'aria-current="page"' : ''}><span>${t.id}</span><span>${esc(t.name)}<small>${done} of ${lessons.length} lessons mastered</small></span></a>`;
+        }).join('')}
       </nav>
       <label class="mobile-modules">Module
         <select id="learnModule">${TOPICS.map((t) => `<option value="${lessonLink(t.id)}" ${noteTopic === t.id ? 'selected' : ''}>${t.id} · ${esc(t.name)}</option>`).join('')}</select>
@@ -5011,10 +5910,13 @@ function notes() {
     <article class="lesson" aria-labelledby="lessonTitle">
       <div class="lesson-tools">
         <span>Module ${item.id} · ${esc(item.short)}</span>
-        <details class="lesson-contents">
-          <summary>Lesson ${noteIndex + 1} of ${sections.length}<span class="sr"> · Choose a lesson</span></summary>
-          <ol>${sections.map((entry, i) => `<li><a href="${lessonLink(item.id, entry.id)}" ${i === noteIndex ? 'aria-current="step"' : ''}>${esc(entry.title)}</a></li>`).join('')}</ol>
-        </details>
+        <div class="lesson-tools-end">
+          <button class="text-button" data-action="symbols">Symbols</button>
+          <details class="lesson-contents">
+            <summary>Lesson ${noteIndex + 1} of ${sections.length}<span class="sr"> · Choose a lesson</span></summary>
+            <ol>${sections.map((entry, i) => `<li><a href="${lessonLink(item.id, entry.id)}" ${i === noteIndex ? 'aria-current="step"' : ''}><span>${esc(entry.title)}</span>${lessonMark(statusOf(lessonByKey.get(`${item.id}/${entry.id}`)))}</a></li>`).join('')}</ol>
+          </details>
+        </div>
       </div>
       <h2 id="lessonTitle" tabindex="-1">${esc(part.title)}</h2>
       <p class="lesson-idea">${lessonText(part.idea)}</p>
@@ -5031,13 +5933,20 @@ function notes() {
         <p>${lessonText(part.check[0])}</p>
         <details><summary>Show the answer</summary><p>${lessonText(part.check[1])}</p></details>
       </section>
+      <section class="lesson-practice" aria-labelledby="lessonPracticeTitle">
+        <div>
+          <h3 id="lessonPracticeTitle">${status.state === 'done' ? 'Lesson mastered' : 'Practice this lesson'}</h3>
+          <p>${count} ${count === 1 ? 'question uses' : 'questions use'} this idea${fromCanvas ? `, ${fromCanvas} of them from Canvas Quiz ${item.id}` : ''}.${lastTry}</p>
+        </div>
+        <button class="${status.state === 'done' ? 'secondary' : 'primary'}" data-start-lesson="${lesson.key}">${status.state === 'done' ? 'Practice again' : status.seen ? 'Keep practicing' : `Answer the ${count} questions`}</button>
+      </section>
       <nav class="lesson-paging" aria-label="Lesson navigation">
         ${previous ? `<a class="lesson-prev" href="${lessonLink(item.id, previous.id)}">← Previous lesson</a>` : ''}
         ${next ? `<a class="lesson-next" href="${lessonLink(item.id, next.id)}"><small>Next lesson</small>${esc(next.title)} <span aria-hidden="true">→</span></a>` : nextModule ? `<a class="lesson-next" href="${lessonLink(nextModule.id)}"><small>Next module</small>${esc(nextModule.name)} <span aria-hidden="true">→</span></a>` : ''}
       </nav>
       <div class="lesson-footer">
         ${hasPractice ? '<button class="secondary" data-action="resume">Return to your question</button>' : ''}
-        <button class="${hasPractice ? 'text-button' : 'secondary'}" data-start-topic="${item.id}">Practice this module</button>
+        <button class="text-button" data-start-topic="${item.id}">Practice all of Module ${item.id}</button>
         <details><summary>Course sources</summary><div>${sourceLink(item.id)}${quizLink(item.id, 'Open Quiz ' + item.id + ' in Canvas')}</div></details>
       </div>
     </article>
@@ -5055,19 +5964,23 @@ function questionType(q) {
 
 function bankItems(list) {
   if (!list.length)
-    return '<p>No questions match. Try a different module or search.</p>';
+    return `<p>${missedFilter ? 'No missed questions match. Missed questions appear here after a wrong answer.' : 'No questions match. Try a different module or search.'}</p>`;
   return list
     .map((q) => {
       const choices =
         q.kind === 'match' ? q.pairs.map((pair) => pair[0]) : q.options;
+      const s = progress.stats[q.id];
+      const status = s
+        ? `<span class="bank-status ${s.lastCorrect ? 'good' : 'miss'}">${s.lastCorrect ? 'Right last time' : 'Missed last time'}</span>`
+        : '';
       return `<details class="bank-item">
       <summary><span class="topic-tag" style="--topic:${topicById.get(q.module).color}">${q.source ? `Quiz ${q.module} · Q${q.source.question}` : `Module ${q.module}`}</span>
-      <span>${esc(q.prompt)}</span><span class="bank-kind">${questionType(q)}</span></summary>
+      <span>${esc(q.prompt)}</span><span class="bank-kind">${questionType(q)}${status}</span></summary>
       <div class="bank-body">
         ${diagram(q)}
         ${choices ? `<ul>${choices.map((value) => `<li>${esc(value)}</li>`).join('')}</ul>` : ''}
         <details class="solution"><summary>Show answer and reasoning</summary><p><strong>${esc(correctDescription(q))}</strong></p>${explanation(q)}</details>
-        <a class="concept-link" href="${lessonForQuestion.get(q.id)}">Learn this concept</a>
+        ${lessonLine(q)}
       </div>
     </details>`;
     })
@@ -5080,6 +5993,7 @@ function updateBank() {
     (q) =>
       (!topic || q.module === topic) &&
       (!quizFilter || q.source) &&
+      (!missedFilter || progress.stats[q.id]?.lastCorrect === false) &&
       `${q.prompt} ${q.why}`.toLowerCase().includes(query)
   );
   $('#bankCount').textContent =
@@ -5095,6 +6009,7 @@ function bankPage() {
         <label for="bankSearch">Search questions</label>
         <input id="bankSearch" type="search" value="${esc(search)}" placeholder="Search a concept or question">
         <label class="check-line"><input id="quizFilter" type="checkbox" ${quizFilter ? 'checked' : ''}> Canvas quiz questions only</label>
+        <label class="check-line"><input id="missedFilter" type="checkbox" ${missedFilter ? 'checked' : ''}> Missed last time</label>
       </div>
     </section>
     <p id="bankCount" class="quiet" role="status"></p>
@@ -5106,15 +6021,24 @@ function progressPage() {
   const attempts = progress.attempts;
   const seen = BANK.filter((q) => progress.stats[q.id]).length;
   const right = attempts.filter((attempt) => attempt.correct).length;
+  const missedAll = missedNow();
+  const lessonRows = LESSON_LIST.map((lesson) => ({ lesson, status: statusOf(lesson) }));
+  const mastered = lessonRows.filter((row) => row.status.state === 'done').length;
+  const focus = lessonRows
+    .filter((row) => row.status.missed > 0)
+    .sort(
+      (a, b) =>
+        b.status.missed - a.status.missed ||
+        a.status.solid / a.status.total - b.status.solid / b.status.total
+    )
+    .slice(0, 6);
   const rows = TOPICS.map((t) => {
     const bank = BANK.filter((q) => q.module === t.id);
     const count = bank.filter((q) => progress.stats[q.id]).length;
     const quizCount = bank.filter(
       (q) => q.source && progress.stats[q.id]
     ).length;
-    const missed = bank.filter(
-      (q) => progress.stats[q.id]?.lastCorrect === false
-    ).length;
+    const missed = missedNow(bank).length;
     const recent = attempts
       .filter((attempt) => attempt.module === t.id)
       .slice(-20);
@@ -5126,14 +6050,27 @@ function progressPage() {
       : '—';
     return `<tr><th scope="row">${t.id}. ${t.name}</th><td>${count} / ${bank.length}
         <small>${quizCount} / ${QUIZZES.get(t.id).count} quiz questions</small></td>
-      <td>${accuracy}<small>${recent.length ? `Last ${recent.length} answers` : 'No answers yet'}</small></td>
-      <td>${missed}</td><td><button class="secondary" data-start-topic="${t.id}" aria-label="Practice ${t.name}">Practice</button></td></tr>`;
+      <td>${accuracy}<small>${recent.length ? `Last ${recent.length === 1 ? 'answer' : `${recent.length} answers`}` : 'No answers yet'}</small></td>
+      <td>${missed ? `<button class="secondary" data-retry-module="${t.id}" aria-label="Retry the ${missed} missed in ${t.name}">Retry ${missed}</button>` : '0'}</td><td><button class="secondary" data-start-topic="${t.id}" aria-label="Practice ${t.name}">Practice</button></td></tr>`;
   }).join('');
   shell(`<div class="page-heading">${heading('Study progress')}</div>
     <section class="stat-strip">
       <div><strong>${seen}<span> / ${BANK.length}</span></strong><span>Questions answered</span></div>
-      <div><strong>${attempts.length}</strong><span>Recorded answers</span></div>
-      <div><strong>${attempts.length ? Math.round((right / attempts.length) * 100) + '%' : '—'}</strong><span>Answer accuracy</span></div>
+      <div><strong>${mastered}<span> / ${LESSON_LIST.length}</span></strong><span>Lessons mastered</span></div>
+      <div><strong>${attempts.length ? Math.round((right / attempts.length) * 100) + '%' : '—'}</strong><span>${attempts.length ? `Accuracy across ${attempts.length} ${attempts.length === 1 ? 'answer' : 'answers'}` : 'Answer accuracy'}</span></div>
+    </section>
+    <section class="focus-panel" aria-labelledby="focusTitle">
+      <div class="panel-heading"><h2 id="focusTitle">Focus next</h2>${missedAll.length ? `<button class="primary" data-action="retry-all">Retry all ${missedAll.length} missed</button>` : ''}</div>
+      ${
+        focus.length
+          ? `<p class="quiet">Lessons with questions you missed on your latest try.</p><ul class="focus-list">${focus
+              .map(
+                ({ lesson, status }) =>
+                  `<li style="--topic:${topicById.get(lesson.module).color}"><span class="topic-tag">Module ${lesson.module}</span><a href="${lessonHref(lesson)}">${esc(lesson.title)}</a><span class="quiet">${status.missed} missed · ${status.solid} of ${status.total} right</span><button class="secondary" data-start-lesson="${lesson.key}" aria-label="Practice ${esc(lesson.title)}">Practice</button></li>`
+              )
+              .join('')}</ul>`
+          : `<p class="quiet">${attempts.length ? 'Nothing missed on your latest tries. Lessons with missed questions will show up here.' : 'Lessons where you miss a question will show up here, ready to review.'}</p>`
+      }
     </section>
     <section class="progress-table-wrap"><table class="progress-table">
       <caption>Progress by module</caption>
@@ -5160,7 +6097,7 @@ function info() {
     <section class="info-panel">
       <h2>Canvas schedule</h2>
       <dl><div><dt>Finals module opens</dt><dd>${SCOPE.unlocks}</dd></div>
-        <div><dt>Due date shown</dt><dd>${SCOPE.due}</dd></div>
+        <div><dt>Due date shown</dt><dd>${SCOPE.dueLabel}</dd></div>
         <div><dt>Weight</dt><dd>20% of the course grade</dd></div>
         <div><dt>Proctoring</dt><dd>Remote</dd></div></dl>
       <a href="${SCOPE.modules}" target="_blank" rel="noopener">Open Canvas modules</a>
@@ -5170,14 +6107,14 @@ function info() {
     <section class="info-panel">
       <h2>Timed drill settings</h2>
       <p>The drill gives you ${DRILL.questions} questions in ${DRILL.minutes} minutes, with six questions per module. Answers and explanations appear after you finish.</p>
-      <p>The Finals Module was locked on ${SCOPE.checked}. Use Canvas for the actual exam duration and question format.</p>
+      <p>This page was checked on ${SCOPE.checked}, before the Finals module opened. Use Canvas for the actual exam duration and question format.</p>
     </section>
   </div>
   <section class="scope-list">
     <h2>What to review</h2>
     ${TOPICS.map(
       (t) => `<article><h3>Module ${t.id} · ${t.name}</h3><p>${t.scope}</p>
-      ${sourceLink(t.id, 'Module ' + t.id + ' conclusion')}</article>`
+      <p class="scope-links"><a href="${lessonLink(t.id)}">Open the Module ${t.id} lessons</a>${sourceLink(t.id, 'Module ' + t.id + ' conclusion')}</p></article>`
     ).join('')}
   </section>`);
 }
@@ -5203,15 +6140,36 @@ function go(p) {
   window.scrollTo({ top: 0, behavior: 'auto' });
   $('#main h1')?.focus({ preventScroll: true });
 }
-function start(kind = 'practice', t = topic) {
+function start(kind = 'practice', t = topic, extra = {}) {
+  // A timed drill only records its answers when it ends, so never drop one silently.
+  if (session && !session.finished && session.kind === 'exam') {
+    pendingStart = [kind, t, extra];
+    const s = summarize(session, BANK),
+      left = Math.max(0, session.deadline - Date.now());
+    $('#replaceText').textContent = `You have answered ${s.complete} of ${s.total} questions with ${Math.ceil(left / 60000)} minutes left. Ending it now scores the answers you gave so far.`;
+    $('#replaceDialog').showModal();
+    return;
+  }
   session = createSession(BANK, progress, {
     kind,
     topic: kind === 'practice' ? t : 0,
+    ...extra,
   });
   save();
   renderQuestion();
   $('#questionTitle')?.focus({ preventScroll: true });
   window.scrollTo(0, 0);
+}
+function practiceLesson(key) {
+  const lesson = lessonByKey.get(key);
+  if (lesson)
+    start('practice', 0, {
+      pool: lesson.questions,
+      focus: { kind: 'lesson', lesson: key },
+    });
+}
+function practicePool(ids, label) {
+  if (ids.length) start('practice', 0, { pool: ids, focus: { kind: 'missed', label } });
 }
 function current() {
   return byId.get(session.ids[session.index]);
@@ -5271,6 +6229,13 @@ function tick() {
 }
 setInterval(tick, 1000);
 let pendingImport = null;
+document.addEventListener(
+  'pointerdown',
+  (ev) => {
+    if (ev.target.closest?.('.answer')) pointerPick = Date.now();
+  },
+  true
+);
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   if (!b) return;
@@ -5288,6 +6253,14 @@ document.addEventListener('click', (ev) => {
   }
   if (b.dataset.startTopic)
     return start('practice', Number(b.dataset.startTopic));
+  if (b.dataset.startLesson) return practiceLesson(b.dataset.startLesson);
+  if (b.dataset.retryModule) {
+    const module = Number(b.dataset.retryModule);
+    return practicePool(
+      missedNow(BANK.filter((q) => q.module === module)),
+      `Missed in Module ${module}`
+    );
+  }
   if (b.dataset.jump !== undefined) {
     session.index = Number(b.dataset.jump);
     save();
@@ -5322,6 +6295,37 @@ document.addEventListener('click', (ev) => {
     case 'finish-confirm':
       $('#finishDialog').close();
       return finish();
+    case 'retry-drill':
+      return practicePool(missedIds(session, BANK), 'Missed in your timed drill');
+    case 'retry-all':
+      return practicePool(missedNow(), 'Missed questions');
+    case 'lesson-next': {
+      const lesson = lessonByKey.get(session.focus?.lesson);
+      const after = lesson && LESSON_LIST[LESSON_LIST.indexOf(lesson) + 1];
+      session = null;
+      save();
+      location.hash = after ? lessonHref(after) : lesson ? lessonHref(lesson) : lessonLink(TOPICS[0].id);
+      return;
+    }
+    case 'end-session':
+      session = null;
+      save();
+      return go('home');
+    case 'symbols':
+      return $('#symbolDialog').showModal();
+    case 'symbols-close':
+      return $('#symbolDialog').close();
+    case 'replace-cancel':
+      pendingStart = null;
+      $('#replaceDialog').close();
+      return go('session');
+    case 'replace-confirm': {
+      $('#replaceDialog').close();
+      finishSession(session, BANK, progress);
+      const [kind, t, extra] = pendingStart ?? ['practice', topic, {}];
+      pendingStart = null;
+      return start(kind, t, extra);
+    }
     case 'import':
       return $('#importFile').click();
     case 'export': {
@@ -5357,8 +6361,9 @@ document.addEventListener('change', async (ev) => {
     location.hash = input.value;
     return;
   }
-  if (input.id === 'quizFilter') {
-    quizFilter = input.checked;
+  if (input.id === 'quizFilter' || input.id === 'missedFilter') {
+    if (input.id === 'quizFilter') quizFilter = input.checked;
+    else missedFilter = input.checked;
     updateBank();
     return;
   }
@@ -5369,7 +6374,7 @@ document.addEventListener('change', async (ev) => {
       input.value = '';
       if (f.size > 5000000)
         throw Error('Choose a progress backup smaller than 5 MB.');
-      pendingImport = validateBackup(JSON.parse(await f.text()), BANK);
+      pendingImport = validateBackup(JSON.parse(await f.text()), BANK, LESSON_KEYS);
       $('#importDialog').showModal();
     } catch (e) {
       $('#importStatus').textContent =
@@ -5377,7 +6382,7 @@ document.addEventListener('change', async (ev) => {
     }
     return;
   }
-  if (page !== 'session' || session.finished) return;
+  if (page !== 'session' || !session || session.finished) return;
   const q = current();
   if (session.checked[q.id] && session.kind !== 'exam') return;
   if (input.dataset.pair !== undefined) {
@@ -5397,10 +6402,13 @@ document.addEventListener('change', async (ev) => {
   } else return;
   save();
   if (session.kind === 'exam') updateDrillProgress();
+  // A click, tap, or number key commits a single choice at once. Arrow keys
+  // only move the selection, so keyboard users confirm with Enter.
   if (
     session.kind !== 'exam' &&
-    q.kind !== 'multi' &&
-    answered(q, session.answers[q.id])
+    q.kind === 'single' &&
+    answered(q, session.answers[q.id]) &&
+    (deliberatePick || Date.now() - pointerPick < 1500)
   )
     return check();
   const checkButton = $('[data-action="check"]');
@@ -5425,56 +6433,52 @@ document.addEventListener('input', (ev) => {
 });
 document.addEventListener('keydown', (ev) => {
   if (
-    ev.key === 'Enter' &&
-    ev.target.id === 'numericAnswer' &&
-    page === 'session' &&
-    session &&
-    !session.finished &&
-    session.kind !== 'exam' &&
-    !ev.isComposing &&
-    !ev.repeat &&
-    !ev.ctrlKey &&
-    !ev.metaKey &&
-    !ev.altKey
-  ) {
-    ev.preventDefault();
-    return check();
-  }
-  if (
     page !== 'session' ||
     !session ||
     session.finished ||
     ev.isComposing ||
-    ev.repeat ||
     ev.ctrlKey ||
     ev.metaKey ||
     ev.altKey ||
-    ev.target.closest(
-      'input,select,textarea,button,a,[contenteditable="true"]'
-    ) ||
     document.querySelector('dialog[open]')
   )
     return;
-  const q = current();
+  const q = current(),
+    target = ev.target,
+    onChoice = target.matches?.('input[name="answer"]');
+  if (target.id === 'numericAnswer') {
+    if (ev.key === 'Enter' && !ev.repeat && session.kind !== 'exam') {
+      ev.preventDefault();
+      check();
+    }
+    return;
+  }
   if (
-    ev.target.id === 'questionTitle' &&
+    !onChoice &&
+    target.closest?.('input,select,textarea,button,a,summary,[contenteditable="true"]')
+  )
+    return;
+  if (
     /^[1-9]$/.test(ev.key) &&
-    q.kind !== 'match' &&
-    q.kind !== 'number' &&
-    !session.checked[q.id]
+    !ev.repeat &&
+    (q.kind === 'single' || q.kind === 'multi') &&
+    !(session.checked[q.id] && session.kind !== 'exam')
   ) {
     const order = optionOrder(q, session.seed + session.index * 97),
       i = order[Number(ev.key) - 1],
       input = $(`#answer-${i}`);
     if (input) {
-      input.checked = !input.checked || q.kind === 'single';
+      input.checked = q.kind === 'single' || !input.checked;
+      deliberatePick = true;
       input.dispatchEvent(new Event('change', { bubbles: true }));
+      deliberatePick = false;
       ev.preventDefault();
     }
+    return;
   }
-  if (ev.key === 'Enter' && session.kind !== 'exam') {
+  if (ev.key === 'Enter' && !ev.repeat && session.kind !== 'exam') {
     ev.preventDefault();
-    session.checked[q.id] ? next() : check();
+    $('.question-actions .primary:not(:disabled)')?.click();
   }
 });
 const requestedTopic = Number(
@@ -5482,6 +6486,11 @@ const requestedTopic = Number(
 );
 if (Number.isInteger(requestedTopic) && topicById.has(requestedTopic))
   topic = requestedTopic;
+{
+  const resumeAt = nextLesson();
+  noteTopic = resumeAt.module;
+  noteIndex = resumeAt.index;
+}
 save();
 window.addEventListener('hashchange', () => {
   if (readLessonAddress()) {
