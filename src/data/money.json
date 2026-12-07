@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T02:10:05.674Z",
+  "lastUpdated": "2026-12-07T07:10:08.912Z",
   "apiSpend": {
     "months": [
       {
@@ -647,38 +647,38 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-07T02:10:05.674Z",
+        "collectedAt": "2026-12-07T07:10:08.912Z",
         "services": {
           "vercel": {
-            "totalCents": 4068,
+            "totalCents": 4147,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 3646
+                "cents": 3716
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 186
+                "cents": 187
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 114
+                "cents": 116
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 35
-              },
-              {
-                "name": "Fluid Active CPU",
-                "cents": 29
+                "cents": 36
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 28
+                "cents": 30
+              },
+              {
+                "name": "Fluid Active CPU",
+                "cents": 30
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 9
+                "cents": 10
               },
               {
                 "name": "Function Invocations",
@@ -689,15 +689,15 @@
                 "cents": 6
               },
               {
+                "name": "Image Optimization Transformation",
+                "cents": 2
+              },
+              {
                 "name": "Blob Simple Operations",
                 "cents": 2
               },
               {
                 "name": "Image Optimization Cache Writes",
-                "cents": 1
-              },
-              {
-                "name": "Image Optimization Transformation",
                 "cents": 1
               },
               {
