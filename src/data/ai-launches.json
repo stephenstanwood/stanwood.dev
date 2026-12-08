@@ -1,5 +1,13 @@
 [
   {
+    "name": "HappyWan",
+    "org": "Alibaba",
+    "date": "2026-12-07",
+    "type": "model",
+    "summary": "Generate up to 45 seconds of video with dialogue, music, and consistent characters from text, images, or reference clips. Call it pay-per-use on fal, which is half price for the launch week.",
+    "url": "https://fal.ai/happy-wan"
+  },
+  {
     "name": "Qwen4-35B-A3B",
     "org": "Alibaba",
     "date": "2026-12-04",
@@ -14,14 +22,6 @@
     "type": "model",
     "summary": "Turn a screenshot and a brief into a web prototype, or hand off a change that spans a codebase. Try it in MiniMax Code or use the pay-as-you-go API.",
     "url": "https://www.minimax.io/blog/m4"
-  },
-  {
-    "name": "Loupe 2.2",
-    "org": "Brent Ritchie",
-    "date": "2026-12-04",
-    "type": "tool",
-    "summary": "Point at a button or label in your running Mac app and send a fix request to your coding agent. The free update keeps notes attached when controls move and alerts you when the agent has a question.",
-    "url": "https://github.com/britchie4/Loupe/releases/tag/v2.2.0"
   },
   {
     "name": "InkoAI Music Video",
@@ -56,11 +56,11 @@
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
   },
   {
-    "name": "SubQ Savant",
-    "org": "Subquadratic",
-    "date": "2026-12-02",
+    "name": "Ergo",
+    "org": "Amazon",
+    "date": "2026-12-01",
     "type": "model",
-    "summary": "Compare findings across years of reports or search a large research archive in one request. The pay-as-you-go API is open in preview.",
-    "url": "https://subq.ai/introducing-subq-savant"
+    "summary": "Hand off multi-step coding work, like building a feature from a design doc, to an open-weights agent model. Self-host it or call it on Bedrock for about $1 per million input tokens.",
+    "url": "https://www.aboutamazon.com/amazon-ergo"
   }
 ]
