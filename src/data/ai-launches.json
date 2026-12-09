@@ -1,11 +1,35 @@
 [
   {
+    "name": "Nano Banana 3",
+    "org": "Google",
+    "date": "2026-12-08",
+    "type": "model",
+    "summary": "Tap any object in an image to edit just that part, split scenes into layers, or export transparent PNGs and editable SVGs. Use it in Gemini and Flow, or build it into your app with the Gemini API.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  },
+  {
+    "name": "Cora",
+    "org": "Canva",
+    "date": "2026-12-08",
+    "type": "tool",
+    "summary": "Describe a whole project, like a launch deck, site, and social posts, and one AI agent builds and edits it in Canva. It can build a brand kit from your website and is rolling out to free and Pro users.",
+    "url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/"
+  },
+  {
     "name": "HappyWan",
     "org": "Alibaba",
     "date": "2026-12-07",
     "type": "model",
     "summary": "Generate up to 45 seconds of video with dialogue, music, and consistent characters from text, images, or reference clips. Call it pay-per-use on fal, which is half price for the launch week.",
     "url": "https://fal.ai/happy-wan"
+  },
+  {
+    "name": "Transcribe 2",
+    "org": "Cohere",
+    "date": "2026-12-07",
+    "type": "model",
+    "summary": "Add accurate transcription with word timestamps to your app in 14 languages. Download the Apache 2.0 weights, including a 450M Nano version small enough for modest hardware, or try it free on Hugging Face.",
+    "url": "https://cohere.com/blog/transcribe-2"
   },
   {
     "name": "Qwen4-35B-A3B",
@@ -24,14 +48,6 @@
     "url": "https://www.minimax.io/blog/m4"
   },
   {
-    "name": "InkoAI Music Video",
-    "org": "DomoAI",
-    "date": "2026-12-04",
-    "type": "tool",
-    "summary": "Upload a song and build a music video cut to its beat. Approve the storyboard before the tool generates clips, then redo individual shots in the browser.",
-    "url": "https://www.domoai.app/agent"
-  },
-  {
     "name": "Pillowfort",
     "org": "Google",
     "date": "2026-12-03",
@@ -40,27 +56,11 @@
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
   },
   {
-    "name": "FLUX 3.1 Image",
-    "org": "Black Forest Labs",
-    "date": "2026-12-03",
-    "type": "model",
-    "summary": "Brush over part of a product photo or mockup and describe the edit. Try it free in Image Studio, or add image generation and editing to your app through an API starting at 1.5¢ per image.",
-    "url": "https://bfl.ai/blog/flux-3-1"
-  },
-  {
     "name": "Gemini 4 Live and Live Translate",
     "org": "Google",
     "date": "2026-12-02",
     "type": "model",
     "summary": "Build a voice assistant that can help with what the camera sees, or add live speech translation in more than 70 languages. Both models are rolling out in Google AI Studio and the Gemini Live API.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
-  },
-  {
-    "name": "Ergo",
-    "org": "Amazon",
-    "date": "2026-12-01",
-    "type": "model",
-    "summary": "Hand off multi-step coding work, like building a feature from a design doc, to an open-weights agent model. Self-host it or call it on Bedrock for about $1 per million input tokens.",
-    "url": "https://www.aboutamazon.com/amazon-ergo"
   }
 ]
