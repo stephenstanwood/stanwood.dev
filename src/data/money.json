@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T20:10:13.538Z",
+  "lastUpdated": "2026-12-09T02:10:08.854Z",
   "apiSpend": {
     "months": [
       {
@@ -647,42 +647,42 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-08T20:10:13.538Z",
+        "collectedAt": "2026-12-09T02:10:08.854Z",
         "services": {
           "vercel": {
-            "totalCents": 5653,
+            "totalCents": 5757,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 5019
+                "cents": 5110
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 271
+                "cents": 273
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 197
+                "cents": 200
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 43
+                "cents": 44
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 41
+                "cents": 44
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 39
+                "cents": 41
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 14
+                "cents": 15
               },
               {
                 "name": "Function Invocations",
-                "cents": 9
+                "cents": 10
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
@@ -720,15 +720,15 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 2854,
+            "totalCents": 2969,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 1284
+                "cents": 1385
               },
               {
                 "name": "claude-opus-5-5",
-                "cents": 1219
+                "cents": 1233
               },
               {
                 "name": "claude-fable-5-1",
