@@ -1,5 +1,13 @@
 [
   {
+    "name": "Ideogram 4.6 Dev",
+    "org": "Ideogram",
+    "date": "2026-12-09",
+    "type": "model",
+    "summary": "Edit an image with one sentence while the rest stays put, or generate new ones up to 4K. Download the weights and run a compressed version on a 24 GB GPU. Commercial use is allowed under $1M in annual revenue.",
+    "url": "https://ideogram.ai/models/4.6-dev"
+  },
+  {
     "name": "Nano Banana 3",
     "org": "Google",
     "date": "2026-12-08",
@@ -54,13 +62,5 @@
     "type": "tool",
     "summary": "Build a playable 2D or 3D game from a sketch or prompt, then edit it on screen and share a link or export the project. Available to adults in seven countries, including the US.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
-  },
-  {
-    "name": "Gemini 4 Live and Live Translate",
-    "org": "Google",
-    "date": "2026-12-02",
-    "type": "model",
-    "summary": "Build a voice assistant that can help with what the camera sees, or add live speech translation in more than 70 languages. Both models are rolling out in Google AI Studio and the Gemini Live API.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
   }
 ]
