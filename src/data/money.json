@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T20:10:14.117Z",
+  "lastUpdated": "2026-12-10T02:10:16.142Z",
   "apiSpend": {
     "months": [
       {
@@ -647,34 +647,34 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-09T20:10:14.117Z",
+        "collectedAt": "2026-12-10T02:10:16.142Z",
         "services": {
           "vercel": {
-            "totalCents": 5937,
+            "totalCents": 6093,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 5260
+                "cents": 5405
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 280
+                "cents": 283
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 211
+                "cents": 215
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 48
+                "cents": 49
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 47
+                "cents": 48
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 44
+                "cents": 45
               },
               {
                 "name": "Runtime Cache Writes",
@@ -686,7 +686,7 @@
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
-                "cents": 8
+                "cents": 9
               },
               {
                 "name": "Blob Simple Operations",
@@ -720,11 +720,11 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 2969,
+            "totalCents": 3057,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 1385
+                "cents": 1473
               },
               {
                 "name": "claude-opus-5-5",
