@@ -1,11 +1,35 @@
 [
   {
+    "name": "Gemini Transcribe 1",
+    "org": "Google",
+    "date": "2026-12-10",
+    "type": "model",
+    "summary": "Turn recordings up to 8 hours long into text with word timestamps in 93 languages, or use the Live version for voice apps. The Gemini API has a free tier, then it runs about 19 cents per audio hour.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+  },
+  {
+    "name": "Claude Duet",
+    "org": "Anthropic",
+    "date": "2026-12-10",
+    "type": "tool",
+    "summary": "Get a morning brief from your connected apps and hand off background tasks, with a check-in before it sends or buys anything. Now out of preview with no waitlist on Pro and up, except in the EEA, UK, and Switzerland.",
+    "url": "https://claude.com/resources/articles/claude-duet"
+  },
+  {
     "name": "Ideogram 4.6 Dev",
     "org": "Ideogram",
     "date": "2026-12-09",
     "type": "model",
     "summary": "Edit an image with one sentence while the rest stays put, or generate new ones up to 4K. Download the weights and run a compressed version on a 24 GB GPU. Commercial use is allowed under $1M in annual revenue.",
     "url": "https://ideogram.ai/models/4.6-dev"
+  },
+  {
+    "name": "Magenta RealTime 3",
+    "org": "Google",
+    "date": "2026-12-08",
+    "type": "model",
+    "summary": "Play or hum into your Mac and an AI bandmate jams along live. The free app and open weights run locally, but you need an M2 Max, an M3 Pro, or a newer Pro or Max chip.",
+    "url": "https://magenta.withgoogle.com/magenta-realtime-3"
   },
   {
     "name": "Nano Banana 3",
@@ -28,16 +52,8 @@
     "org": "Alibaba",
     "date": "2026-12-07",
     "type": "model",
-    "summary": "Generate up to 45 seconds of video with dialogue, music, and consistent characters from text, images, or reference clips. Call it pay-per-use on fal, which is half price for the launch week.",
+    "summary": "Generate up to 45 seconds of video with dialogue, music, and consistent characters from text, images, or reference clips. Call it pay-per-use on fal.",
     "url": "https://fal.ai/happy-wan"
-  },
-  {
-    "name": "Transcribe 2",
-    "org": "Cohere",
-    "date": "2026-12-07",
-    "type": "model",
-    "summary": "Add accurate transcription with word timestamps to your app in 14 languages. Download the Apache 2.0 weights, including a 450M Nano version small enough for modest hardware, or try it free on Hugging Face.",
-    "url": "https://cohere.com/blog/transcribe-2"
   },
   {
     "name": "Qwen4-35B-A3B",
@@ -46,21 +62,5 @@
     "type": "model",
     "summary": "Build an assistant that can read long documents, screenshots, and video. Download the Apache 2.0 model to run it locally or use a hosted API.",
     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
-  },
-  {
-    "name": "MiniMax M4",
-    "org": "MiniMax",
-    "date": "2026-12-04",
-    "type": "model",
-    "summary": "Turn a screenshot and a brief into a web prototype, or hand off a change that spans a codebase. Try it in MiniMax Code or use the pay-as-you-go API.",
-    "url": "https://www.minimax.io/blog/m4"
-  },
-  {
-    "name": "Pillowfort",
-    "org": "Google",
-    "date": "2026-12-03",
-    "type": "tool",
-    "summary": "Build a playable 2D or 3D game from a sketch or prompt, then edit it on screen and share a link or export the project. Available to adults in seven countries, including the US.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
   }
 ]
