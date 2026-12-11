@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T07:10:09.553Z",
+  "lastUpdated": "2026-12-11T14:10:10.497Z",
   "apiSpend": {
     "months": [
       {
@@ -647,38 +647,38 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-11T07:10:09.553Z",
+        "collectedAt": "2026-12-11T14:10:10.497Z",
         "services": {
           "vercel": {
-            "totalCents": 6333,
+            "totalCents": 6391,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 5585
+                "cents": 5624
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 296
+                "cents": 305
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 235
+                "cents": 239
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 57
+                "cents": 59
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 53
+                "cents": 54
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 53
+                "cents": 54
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 18
+                "cents": 19
               },
               {
                 "name": "Function Invocations",
@@ -697,6 +697,10 @@
                 "cents": 2
               },
               {
+                "name": "Image Optimization Cache Reads",
+                "cents": 2
+              },
+              {
                 "name": "Runtime Cache Reads",
                 "cents": 2
               },
@@ -706,10 +710,6 @@
               },
               {
                 "name": "Image Optimization Cache Writes",
-                "cents": 1
-              },
-              {
-                "name": "Image Optimization Cache Reads",
                 "cents": 1
               },
               {
