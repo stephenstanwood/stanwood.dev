@@ -1,5 +1,21 @@
 [
   {
+    "name": "GPT-6.3 Astra",
+    "org": "OpenAI",
+    "date": "2026-12-11",
+    "type": "model",
+    "summary": "Upload a product demo to ChatGPT on Plus or Pro and ask where the voiceover gets ahead of the clicks. In Codex, persistent mode can spend hours building and testing a feature from one prompt.",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "name": "Lumo Code",
+    "org": "Proton",
+    "date": "2026-12-10",
+    "type": "tool",
+    "summary": "Point this open-source terminal assistant at a failing test, let it try a fix, then review the changes line by line. You can use a local model through Ollama or LM Studio.",
+    "url": "https://proton.me/blog/lumo-code-api"
+  },
+  {
     "name": "Gemini Transcribe 1",
     "org": "Google",
     "date": "2026-12-10",
@@ -12,7 +28,7 @@
     "org": "Anthropic",
     "date": "2026-12-10",
     "type": "tool",
-    "summary": "Get a morning brief from your connected apps and hand off background tasks, with a check-in before it sends or buys anything. Now out of preview with no waitlist on Pro and up, except in the EEA, UK, and Switzerland.",
+    "summary": "Get a morning brief from your connected apps or have it find unpaid invoices in Stripe and draft reminders. It’s now available without a waitlist on Pro and up, except in the EEA, UK, and Switzerland.",
     "url": "https://claude.com/resources/articles/claude-duet"
   },
   {
@@ -20,8 +36,8 @@
     "org": "Ideogram",
     "date": "2026-12-09",
     "type": "model",
-    "summary": "Edit an image with one sentence while the rest stays put, or generate new ones up to 4K. Download the weights and run a compressed version on a 24 GB GPU. Commercial use is allowed under $1M in annual revenue.",
-    "url": "https://ideogram.ai/models/4.6-dev"
+    "summary": "Edit photos locally with a text prompt using the compressed model on a 24 GB GPU. The free license limits commercial use to businesses and clients under $1M in annual revenue and excludes hosting the model for others.",
+    "url": "https://ideogram.ai/models/4.6-dev/"
   },
   {
     "name": "Magenta RealTime 3",
@@ -46,21 +62,5 @@
     "type": "tool",
     "summary": "Describe a whole project, like a launch deck, site, and social posts, and one AI agent builds and edits it in Canva. It can build a brand kit from your website and is rolling out to free and Pro users.",
     "url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/"
-  },
-  {
-    "name": "HappyWan",
-    "org": "Alibaba",
-    "date": "2026-12-07",
-    "type": "model",
-    "summary": "Generate up to 45 seconds of video with dialogue, music, and consistent characters from text, images, or reference clips. Call it pay-per-use on fal.",
-    "url": "https://fal.ai/happy-wan"
-  },
-  {
-    "name": "Qwen4-35B-A3B",
-    "org": "Alibaba",
-    "date": "2026-12-04",
-    "type": "model",
-    "summary": "Build an assistant that can read long documents, screenshots, and video. Download the Apache 2.0 model to run it locally or use a hosted API.",
-    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
   }
 ]
