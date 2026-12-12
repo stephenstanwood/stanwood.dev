@@ -2,6 +2,7 @@
  * Wording shared by the /workouts page and its live script.
  */
 
+import { pluralize } from "../text";
 import type { ClubKey, DayWindow } from "./types";
 
 const NOON = 12 * 60;
@@ -10,6 +11,10 @@ export const CLUB_NAMES: Record<ClubKey, string> = {
   courtside: "Courtside",
   clublg: "Club LG",
 };
+
+export function classCountUnit(count: number): string {
+  return pluralize(count, "class", "classes");
+}
 
 /** 990 → "4:30 PM", 480 → "8:00 AM", 720 → "noon". */
 export function clockLabel(minutes: number): string {

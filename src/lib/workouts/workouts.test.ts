@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cleanClubLgName, cleanCourtsideTitle, displayName, isAdultGroupClass, isCalledOff } from "./clean";
 import { dayOfMonth, pacificClock, parseInstant, weekdayShort } from "./clock";
 import { extractFlightPayload, parseFlightRows, resolveRefs } from "./flight";
-import { clockLabel, clockParts, countWord, daySummary, endLabel, windowLabel, windowName } from "./labels";
+import { classCountUnit, clockLabel, clockParts, countWord, daySummary, endLabel, windowLabel, windowName } from "./labels";
 import { modalityOf } from "./modality";
 import {
   WEEKDAY_WINDOWS,
@@ -143,6 +143,7 @@ describe("clock and labels", () => {
     expect(weekdayShort("2026-11-30")).toBe("Mon");
     expect(weekdayShort("2026-12-06")).toBe("Sun");
     expect(dayOfMonth("2026-12-01")).toBe(1);
+    expect([0, 1, 2].map(classCountUnit)).toEqual(["classes", "class", "classes"]);
   });
 
   it("spells out counts that open a sentence", () => {
