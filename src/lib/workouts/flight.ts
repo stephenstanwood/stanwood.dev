@@ -38,6 +38,9 @@ export function parseFlightRows(payload: string): Map<string, unknown> {
     if (bytes[pos] === 0x54) {
       // 'T' text row: the length is in UTF-8 bytes, and the text can contain newlines.
       const comma = bytes.indexOf(0x2c, pos);
+      // CLEANUP-FLAG: The widget supplies this byte count. A finite number can
+      // still move the cursor backwards or past the payload. Define how a bad
+      // row should affect the schedule before changing partial-feed handling.
       const length = comma < 0 ? NaN : parseInt(decoder.decode(bytes.subarray(pos + 1, comma)), 16);
       if (!Number.isFinite(length)) break;
       rows.set(id, decoder.decode(bytes.subarray(comma + 1, comma + 1 + length)));

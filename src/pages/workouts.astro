@@ -8,6 +8,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { dayOfMonth, weekdayShort } from "../lib/workouts/clock";
 import {
   CLUB_NAMES,
+  classCountUnit,
   clockLabel,
   clockParts,
   daySummary,
@@ -22,6 +23,8 @@ import type { ClubKey, ScheduleDay } from "../lib/workouts/types";
 import { PACIFIC_TZ, formatHourMinuteInTz } from "../lib/dateFormat";
 
 const schedule = await getWorkoutSchedule();
+// CLEANUP-FLAG: The server skips caching failed feeds, but the CDN can still
+// serve a partial schedule after a club recovers. The two cache policies should agree.
 Astro.response.headers.set("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=600");
 
 const SCHEDULE_URLS: Record<ClubKey, string> = {
@@ -47,7 +50,6 @@ function summaryFor(day: ScheduleDay): string {
   return daySummary(day.classes.map((item) => ({ start: item.startMin, name: item.title })), 0);
 }
 
-const classesWord = (count: number) => (count === 1 ? "class" : "classes");
 const rowId = (id: string) => `c-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 const updated = formatHourMinuteInTz(schedule.generatedAt, PACIFIC_TZ);
 const days = schedule.days.map((day) => ({ ...day, groups: slotsByWindow(day) }));
@@ -118,7 +120,7 @@ const clubChoices: [string, string][] = [
                 <span class="wk-num">{dayOfMonth(day.date)}</span>
               </span>
               <span class="wk-count">
-                <span data-wk-count>{day.classes.length}</span><span class="wk-unit" data-wk-unit> {classesWord(day.classes.length)}</span>
+                <span data-wk-count>{day.classes.length}</span><span class="wk-unit" data-wk-unit> {classCountUnit(day.classes.length)}</span>
               </span>
             </a>
           </li>
@@ -239,39 +241,26 @@ const clubChoices: [string, string][] = [
 </BaseLayout>
 
 <script>
-  // Keeps the board current without pressure: classes that have ended drop away, the one under
-  // way is marked, the week strip counts what's left, and once today's classes are done the
-  // reserve day keeps a full week on screen. Updates each minute.
-  import { CLUB_NAMES, daySummary } from "../lib/workouts/labels";
+  import { safeGetString, safeSetString } from "../lib/localStorage";
+  import { MS_PER_MINUTE } from "../lib/time";
+  import { pacificClock } from "../lib/workouts/clock";
+  import { CLUB_NAMES, classCountUnit, daySummary } from "../lib/workouts/labels";
+  import type { ClubKey } from "../lib/workouts/types";
 
-  const TZ = "America/Los_Angeles";
-  const STALE_MS = 15 * 60_000;
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: TZ,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  });
+  const STALE_MS = 15 * MS_PER_MINUTE;
+  const STORAGE_KEY = "workouts-club";
 
-  // ?at=16:40 previews the page at another time of day.
-  const at = /^(\d{1,2}):(\d{2})$/.exec(new URLSearchParams(location.search).get("at") ?? "");
-
-  function pacificNow() {
-    const p: Record<string, string> = {};
-    for (const part of parts.formatToParts(new Date())) p[part.type] = part.value;
-    const minutes = at ? Number(at[1]) * 60 + Number(at[2]) : Number(p.hour) * 60 + Number(p.minute);
-    return { date: `${p.year}-${p.month}-${p.day}`, minutes };
-  }
+  // ?at=16:40 overrides the clock, while the date still rolls over at Pacific midnight.
+  const previewTime = /^(\d{1,2}):(\d{2})$/.exec(new URLSearchParams(location.search).get("at") ?? "");
+  const previewMinutes = previewTime ? Number(previewTime[1]) * 60 + Number(previewTime[2]) : undefined;
 
   const root = document.querySelector<HTMLElement>("[data-workouts]");
   const week = root?.querySelector<HTMLElement>("[data-week]");
-  type ClubFilter = "both" | "courtside" | "clublg";
-  const STORAGE_KEY = "workouts-club";
-  let selectedClub: ClubFilter = "both";
+  type ClubFilter = "both" | ClubKey;
+  const savedClub = safeGetString(STORAGE_KEY);
+  let selectedClub: ClubFilter = savedClub === "courtside" || savedClub === "clublg" ? savedClub : "both";
 
+  const classRows = (container: HTMLElement) => [...container.querySelectorAll<HTMLElement>(".cls")];
   const startOf = (row: HTMLElement) => Number(row.dataset.start);
   const endOf = (row: HTMLElement) => Number(row.dataset.end);
   const isShown = (row: HTMLElement) => !row.hidden && !row.classList.contains("is-over");
@@ -286,14 +275,14 @@ const clubChoices: [string, string][] = [
       : `No ${CLUB_NAMES[selectedClub]} classes during ${day.dataset.windowLabel}.`;
   }
 
-  /** Marks today's finished and under-way classes; true once nothing is left to start or finish. */
   function markToday(today: HTMLElement, minutes: number): boolean {
-    const rows = [...today.querySelectorAll<HTMLElement>(".cls")];
-    let underway = 0;
+    const rows = classRows(today);
+    // With no classes, wait for the last window to close before showing the reserve day.
+    let allEnded = rows.length > 0;
     for (const row of rows) {
       const over = endOf(row) <= minutes;
       const live = startOf(row) <= minutes && !over;
-      if (live) underway++;
+      if (!over) allEnded = false;
       row.classList.toggle("is-over", over);
       row.classList.toggle("is-underway", live);
       const state = row.querySelector<HTMLElement>("[data-state]");
@@ -302,16 +291,13 @@ const clubChoices: [string, string][] = [
         state.textContent = live ? "Under way now" : "";
       }
     }
-    return (
-      minutes >= Number(today.dataset.windowEnd) ||
-      (rows.length > 0 && rows.every((row) => startOf(row) <= minutes) && underway === 0)
-    );
+    return allEnded || minutes >= Number(today.dataset.windowEnd);
   }
 
   function summarizeToday(today: HTMLElement, minutes: number, over: boolean) {
     const summary = today.querySelector<HTMLElement>("[data-day-summary]");
     if (!summary) return;
-    const rows = [...today.querySelectorAll<HTMLElement>(".cls")].filter((row) => !row.hidden);
+    const rows = classRows(today).filter((row) => !row.hidden);
     if (!rows.length) {
       summary.textContent = emptyMessage(today);
     } else if (over || rows.every((row) => endOf(row) <= minutes)) {
@@ -325,7 +311,7 @@ const clubChoices: [string, string][] = [
 
   function update() {
     if (!root) return;
-    const now = pacificNow();
+    const now = pacificClock(new Date());
     if (now.date !== root.dataset.today) {
       // Rendered on an earlier day: fetch a fresh copy (the query string skips the CDN copy).
       const url = new URL(location.href);
@@ -336,21 +322,22 @@ const clubChoices: [string, string][] = [
       return;
     }
 
+    const minutes = previewMinutes ?? now.minutes;
     const today = root.querySelector<HTMLElement>(".day.is-today");
-    const todayOver = today ? markToday(today, now.minutes) : false;
+    const todayOver = today ? markToday(today, minutes) : false;
 
     root.querySelectorAll<HTMLElement>(".day").forEach((day) => {
       const isToday = day === today;
-      const rows = [...day.querySelectorAll<HTMLElement>(".cls")];
+      const rows = classRows(day);
       for (const row of rows) row.hidden = selectedClub !== "both" && row.dataset.club !== selectedClub;
 
       day.querySelectorAll<HTMLElement>("[data-slot]").forEach((slot) => {
-        const shown = [...slot.querySelectorAll<HTMLElement>(".cls")].filter(isShown);
+        const shown = classRows(slot).filter(isShown);
         slot.hidden = shown.length === 0;
         slot.classList.toggle("is-underway", shown.length > 0 && shown.every((row) => row.classList.contains("is-underway")));
       });
-      day.querySelectorAll<HTMLElement>("[data-win]").forEach((win) => {
-        win.hidden = !win.querySelector("[data-slot]:not([hidden])");
+      day.querySelectorAll<HTMLElement>("[data-win]").forEach((windowSection) => {
+        windowSection.hidden = !windowSection.querySelector("[data-slot]:not([hidden])");
       });
 
       const left = isToday && todayOver ? 0 : rows.filter(isShown).length;
@@ -369,11 +356,11 @@ const clubChoices: [string, string][] = [
         const count = chip.querySelector<HTMLElement>("[data-wk-count]");
         const unit = chip.querySelector<HTMLElement>("[data-wk-unit]");
         if (count) count.textContent = String(left);
-        if (unit) unit.textContent = left === 1 ? " class" : " classes";
+        if (unit) unit.textContent = ` ${classCountUnit(left)}`;
       }
     });
 
-    if (today) summarizeToday(today, now.minutes, todayOver);
+    if (today) summarizeToday(today, minutes, todayOver);
     // Once today is over, the reserve day keeps a full week on the page.
     root.querySelectorAll<HTMLElement>("[data-extra]").forEach((section) => {
       section.hidden = !todayOver;
@@ -412,29 +399,19 @@ const clubChoices: [string, string][] = [
     requestAnimationFrame(spy);
   }
 
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "both" || saved === "courtside" || saved === "clublg") selectedClub = saved;
-  } catch {
-    // Filtering still works when the browser doesn't allow saved preferences.
-  }
   root?.querySelectorAll<HTMLInputElement>('input[name="club"]').forEach((input) => {
     input.checked = input.value === selectedClub;
     input.addEventListener("change", () => {
       if (!input.checked) return;
       selectedClub = input.value as ClubFilter;
-      try {
-        localStorage.setItem(STORAGE_KEY, selectedClub);
-      } catch {
-        // Keep the current selection for this visit.
-      }
+      safeSetString(STORAGE_KEY, selectedClub);
       update();
     });
   });
   update();
   const filter = root?.querySelector<HTMLElement>("[data-club-filter]");
   if (filter) filter.hidden = false;
-  setInterval(update, 60_000);
+  setInterval(update, MS_PER_MINUTE);
   window.addEventListener("scroll", queueSpy, { passive: true });
   window.addEventListener("resize", queueSpy);
   document.addEventListener("visibilitychange", () => {
