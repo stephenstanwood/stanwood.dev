@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T14:10:08.385Z",
+  "lastUpdated": "2026-12-12T20:10:10.221Z",
   "apiSpend": {
     "months": [
       {
@@ -647,14 +647,14 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-12T14:10:08.385Z",
+        "collectedAt": "2026-12-12T20:10:10.221Z",
         "services": {
           "vercel": {
-            "totalCents": 6707,
+            "totalCents": 6711,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 5870
+                "cents": 5873
               },
               {
                 "name": "Blob Data Transfer",
@@ -682,7 +682,7 @@
               },
               {
                 "name": "Function Invocations",
-                "cents": 14
+                "cents": 15
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
