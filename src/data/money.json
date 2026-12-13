@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T20:10:10.221Z",
+  "lastUpdated": "2026-12-13T02:10:07.887Z",
   "apiSpend": {
     "months": [
       {
@@ -647,7 +647,7 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-12T20:10:10.221Z",
+        "collectedAt": "2026-12-13T02:10:07.887Z",
         "services": {
           "vercel": {
             "totalCents": 6711,
@@ -720,11 +720,11 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 3329,
+            "totalCents": 3500,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 1684
+                "cents": 1781
               },
               {
                 "name": "claude-opus-5-5",
@@ -732,7 +732,7 @@
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 412
+                "cents": 486
               }
             ],
             "note": "computed from API key token usage; skipped unpriced Anthropic tokens"
