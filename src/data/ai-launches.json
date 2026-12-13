@@ -1,11 +1,27 @@
 [
   {
+    "name": "ACE Music v1 Flash",
+    "org": "ACE Music",
+    "date": "2026-12-11",
+    "type": "model",
+    "summary": "Make a backing track for a demo or turn your lyrics into a full song. You can edit the melody and chords before generating the audio locally, even on a laptop with 8 GB of video memory.",
+    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+  },
+  {
     "name": "GPT-6.3 Astra",
     "org": "OpenAI",
     "date": "2026-12-11",
     "type": "model",
     "summary": "Upload a product demo to ChatGPT on Plus or Pro and ask where the voiceover gets ahead of the clicks. In Codex, persistent mode can spend hours building and testing a feature from one prompt.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "name": "Ivy",
+    "org": "FLORA",
+    "date": "2026-12-10",
+    "type": "tool",
+    "summary": "Turn a screenshot into an editable Figma file or a static design into an After Effects project with named layers. The free app requires an Apple silicon Mac running macOS 15 or later.",
+    "url": "https://flora.ai/blog/introducing-ivy"
   },
   {
     "name": "Lumo Code",
@@ -32,35 +48,19 @@
     "url": "https://claude.com/resources/articles/claude-duet"
   },
   {
+    "name": "FLUX 3.1 Video",
+    "org": "Black Forest Labs",
+    "date": "2026-12-09",
+    "type": "model",
+    "summary": "Turn a product photo into a short ad using the motion from a video clip and your own soundtrack. The API accepts up to eight reference files and makes videos 5 to 20 seconds long.",
+    "url": "https://bfl.ai/blog/flux-3-1-video"
+  },
+  {
     "name": "Ideogram 4.6 Dev",
     "org": "Ideogram",
     "date": "2026-12-09",
     "type": "model",
     "summary": "Edit photos locally with a text prompt using the compressed model on a 24 GB GPU. The free license limits commercial use to businesses and clients under $1M in annual revenue and excludes hosting the model for others.",
     "url": "https://ideogram.ai/models/4.6-dev/"
-  },
-  {
-    "name": "Magenta RealTime 3",
-    "org": "Google",
-    "date": "2026-12-08",
-    "type": "model",
-    "summary": "Play or hum into your Mac and an AI bandmate jams along live. The free app and open weights run locally, but you need an M2 Max, an M3 Pro, or a newer Pro or Max chip.",
-    "url": "https://magenta.withgoogle.com/magenta-realtime-3"
-  },
-  {
-    "name": "Nano Banana 3",
-    "org": "Google",
-    "date": "2026-12-08",
-    "type": "model",
-    "summary": "Tap any object in an image to edit just that part, split scenes into layers, or export transparent PNGs and editable SVGs. Use it in Gemini and Flow, or build it into your app with the Gemini API.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
-  },
-  {
-    "name": "Cora",
-    "org": "Canva",
-    "date": "2026-12-08",
-    "type": "tool",
-    "summary": "Describe a whole project, like a launch deck, site, and social posts, and one AI agent builds and edits it in Canva. It can build a brand kit from your website and is rolling out to free and Pro users.",
-    "url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/"
   }
 ]
