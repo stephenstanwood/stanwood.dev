@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T02:10:06.127Z",
+  "lastUpdated": "2026-12-14T14:10:14.899Z",
   "apiSpend": {
     "months": [
       {
@@ -647,7 +647,7 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-14T02:10:06.127Z",
+        "collectedAt": "2026-12-14T14:10:14.899Z",
         "services": {
           "vercel": {
             "totalCents": 6711,
@@ -756,6 +756,13 @@
   },
   "subscriptions": [
     {
+      "name": "Anthropic",
+      "cents": 22511,
+      "category": "ai",
+      "url": "https://console.anthropic.com/settings/billing",
+      "note": "Mercury actual Dec 2026; 2 Mercury charges combined"
+    },
+    {
       "name": "Cursor",
       "cents": 20000,
       "category": "ai",
@@ -817,13 +824,6 @@
       "category": "media",
       "url": "https://account.adobe.com/plans",
       "note": "PDF wrangling — AI Assistant tier cancelled"
-    },
-    {
-      "name": "Anthropic",
-      "cents": 2511,
-      "category": "ai",
-      "url": "https://console.anthropic.com/settings/billing",
-      "note": "Mercury actual Dec 2026"
     },
     {
       "name": "Neon via Vercel",
