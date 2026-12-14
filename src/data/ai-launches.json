@@ -16,6 +16,14 @@
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
   },
   {
+    "name": "Unreal Engine 5.9",
+    "org": "Epic Games",
+    "date": "2026-12-10",
+    "type": "tool",
+    "summary": "Let Claude Code, Codex, Cursor or OpenCode edit Blueprints, build levels and test gameplay right inside the free engine. Experimental tools also generate concept art and 3D meshes from prompts and export games that run in a web browser.",
+    "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available"
+  },
+  {
     "name": "Ivy",
     "org": "FLORA",
     "date": "2026-12-10",
@@ -54,13 +62,5 @@
     "type": "model",
     "summary": "Turn a product photo into a short ad using the motion from a video clip and your own soundtrack. The API accepts up to eight reference files and makes videos 5 to 20 seconds long.",
     "url": "https://bfl.ai/blog/flux-3-1-video"
-  },
-  {
-    "name": "Ideogram 4.6 Dev",
-    "org": "Ideogram",
-    "date": "2026-12-09",
-    "type": "model",
-    "summary": "Edit photos locally with a text prompt using the compressed model on a 24 GB GPU. The free license limits commercial use to businesses and clients under $1M in annual revenue and excludes hosting the model for others.",
-    "url": "https://ideogram.ai/models/4.6-dev/"
   }
 ]
