@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T02:10:09.190Z",
+  "lastUpdated": "2026-12-15T07:10:09.209Z",
   "apiSpend": {
     "months": [
       {
@@ -647,7 +647,7 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-15T02:10:09.190Z",
+        "collectedAt": "2026-12-15T07:10:09.209Z",
         "services": {
           "vercel": {
             "totalCents": 6711,
@@ -738,8 +738,9 @@
             "note": "computed from API key token usage; skipped unpriced Anthropic tokens"
           },
           "openai": {
-            "totalCents": null,
-            "note": "OpenAI API 429: {\n  \"error\": {\n    \"message\": \"You've exceeded the 30 request(s) every 1 minute(s) rate limit, please slow down and try again.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"ra"
+            "totalCents": 0,
+            "breakdown": [],
+            "note": null
           },
           "neon": {
             "totalCents": null,
