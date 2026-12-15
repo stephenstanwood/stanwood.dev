@@ -1,5 +1,29 @@
 [
   {
+    "name": "PixVerse V7",
+    "org": "PixVerse",
+    "date": "2026-12-15",
+    "type": "model",
+    "summary": "Make a product video up to 60 seconds long with sound and multiple shots, using your own images, clips and audio as references. Type timestamps to place cuts and dialogue. It’s on the web, mobile and API, with the 60-second mode in beta.",
+    "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+  },
+  {
+    "name": "Skydive",
+    "org": "OpenAI",
+    "date": "2026-12-14",
+    "type": "tool",
+    "summary": "Talk your way through work on your Mac while ChatGPT clicks and types, or have it circle the right buttons as you learn an app. It needs a Pro plan and isn’t in the EEA, UK or Switzerland yet.",
+    "url": "https://openai.com/index/meet-skydive"
+  },
+  {
+    "name": "Gemini agent",
+    "org": "Google",
+    "date": "2026-12-14",
+    "type": "tool",
+    "summary": "Have it draft Gmail replies, flag urgent emails and call businesses to compare quotes. It’s free and rolling out over the coming days in the US, Canada, Australia and South Korea, though calling doesn’t work in South Korea.",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+  },
+  {
     "name": "ACE Music v1 Flash",
     "org": "ACE Music",
     "date": "2026-12-11",
@@ -32,35 +56,11 @@
     "url": "https://flora.ai/blog/introducing-ivy"
   },
   {
-    "name": "Lumo Code",
-    "org": "Proton",
-    "date": "2026-12-10",
-    "type": "tool",
-    "summary": "Point this open-source terminal assistant at a failing test, let it try a fix, then review the changes line by line. You can use a local model through Ollama or LM Studio.",
-    "url": "https://proton.me/blog/lumo-code-api"
-  },
-  {
-    "name": "Gemini Transcribe 1",
-    "org": "Google",
-    "date": "2026-12-10",
-    "type": "model",
-    "summary": "Turn recordings up to 8 hours long into text with word timestamps in 93 languages, or use the Live version for voice apps. The Gemini API has a free tier, then it runs about 19 cents per audio hour.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
-  },
-  {
     "name": "Claude Duet",
     "org": "Anthropic",
     "date": "2026-12-10",
     "type": "tool",
     "summary": "Get a morning brief from your connected apps or have it find unpaid invoices in Stripe and draft reminders. It’s now available without a waitlist on Pro and up, except in the EEA, UK, and Switzerland.",
     "url": "https://claude.com/resources/articles/claude-duet"
-  },
-  {
-    "name": "FLUX 3.1 Video",
-    "org": "Black Forest Labs",
-    "date": "2026-12-09",
-    "type": "model",
-    "summary": "Turn a product photo into a short ad using the motion from a video clip and your own soundtrack. The API accepts up to eight reference files and makes videos 5 to 20 seconds long.",
-    "url": "https://bfl.ai/blog/flux-3-1-video"
   }
 ]
