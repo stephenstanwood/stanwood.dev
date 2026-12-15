@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T14:10:14.899Z",
+  "lastUpdated": "2026-12-15T02:10:09.190Z",
   "apiSpend": {
     "months": [
       {
@@ -647,7 +647,7 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-14T14:10:14.899Z",
+        "collectedAt": "2026-12-15T02:10:09.190Z",
         "services": {
           "vercel": {
             "totalCents": 6711,
@@ -720,11 +720,11 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 3637,
+            "totalCents": 3816,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 1832
+                "cents": 1948
               },
               {
                 "name": "claude-opus-5-5",
@@ -732,15 +732,14 @@
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 572
+                "cents": 635
               }
             ],
             "note": "computed from API key token usage; skipped unpriced Anthropic tokens"
           },
           "openai": {
-            "totalCents": 0,
-            "breakdown": [],
-            "note": null
+            "totalCents": null,
+            "note": "OpenAI API 429: {\n  \"error\": {\n    \"message\": \"You've exceeded the 30 request(s) every 1 minute(s) rate limit, please slow down and try again.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"ra"
           },
           "neon": {
             "totalCents": null,
