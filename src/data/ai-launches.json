@@ -1,11 +1,27 @@
 [
   {
+    "name": "Lyria 4",
+    "org": "Google",
+    "date": "2026-12-15",
+    "type": "model",
+    "summary": "Upload a guitar riff or drum loop and turn it into a song up to five minutes long. You can then swap the drums or rewrite one line without redoing the rest. Try it in Google Flow Music or build with the Gemini API.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+  },
+  {
     "name": "PixVerse V7",
     "org": "PixVerse",
     "date": "2026-12-15",
     "type": "model",
     "summary": "Make a product video up to 60 seconds long with sound and multiple shots, using your own images, clips and audio as references. Type timestamps to place cuts and dialogue. It’s on the web, mobile and API, with the 60-second mode in beta.",
     "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+  },
+  {
+    "name": "Claude widgets",
+    "org": "Anthropic",
+    "date": "2026-12-14",
+    "type": "tool",
+    "summary": "Describe a phone widget and put it on your home screen, like a launch countdown with the tasks left or a brief before your next meeting. It’s in beta on Pro, Max and Ultra, and needs iOS 26.4 or Android 12 or later.",
+    "url": "https://claude.com/resources/articles/make-widgets"
   },
   {
     "name": "Skydive",
@@ -22,14 +38,6 @@
     "type": "tool",
     "summary": "Have it draft Gmail replies, flag urgent emails and call businesses to compare quotes. It’s free and rolling out over the coming days in the US, Canada, Australia and South Korea, though calling doesn’t work in South Korea.",
     "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
-  },
-  {
-    "name": "ACE Music v1 Flash",
-    "org": "ACE Music",
-    "date": "2026-12-11",
-    "type": "model",
-    "summary": "Make a backing track for a demo or turn your lyrics into a full song. You can edit the melody and chords before generating the audio locally, even on a laptop with 8 GB of video memory.",
-    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
   },
   {
     "name": "GPT-6.3 Astra",
@@ -54,13 +62,5 @@
     "type": "tool",
     "summary": "Turn a screenshot into an editable Figma file or a static design into an After Effects project with named layers. The free app requires an Apple silicon Mac running macOS 15 or later.",
     "url": "https://flora.ai/blog/introducing-ivy"
-  },
-  {
-    "name": "Claude Duet",
-    "org": "Anthropic",
-    "date": "2026-12-10",
-    "type": "tool",
-    "summary": "Get a morning brief from your connected apps or have it find unpaid invoices in Stripe and draft reminders. It’s now available without a waitlist on Pro and up, except in the EEA, UK, and Switzerland.",
-    "url": "https://claude.com/resources/articles/claude-duet"
   }
 ]
