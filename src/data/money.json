@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T02:10:11.450Z",
+  "lastUpdated": "2026-12-16T20:10:10.295Z",
   "apiSpend": {
     "months": [
       {
@@ -647,57 +647,57 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-16T02:10:11.450Z",
+        "collectedAt": "2026-12-16T20:10:10.295Z",
         "services": {
           "vercel": {
-            "totalCents": 6711,
+            "totalCents": 6788,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 5873
+                "cents": 5917
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 325
+                "cents": 333
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 264
+                "cents": 275
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 69
+                "cents": 73
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 59
+                "cents": 62
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 58
+                "cents": 61
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 21
+                "cents": 22
               },
               {
                 "name": "Function Invocations",
-                "cents": 15
+                "cents": 16
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
-                "cents": 11
+                "cents": 12
               },
               {
                 "name": "Blob Simple Operations",
                 "cents": 5
               },
               {
-                "name": "Image Optimization Cache Writes",
-                "cents": 2
+                "name": "Image Optimization Transformation",
+                "cents": 3
               },
               {
-                "name": "Image Optimization Transformation",
+                "name": "Image Optimization Cache Writes",
                 "cents": 2
               },
               {
