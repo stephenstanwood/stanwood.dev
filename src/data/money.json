@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T14:10:09.058Z",
+  "lastUpdated": "2026-12-17T20:10:10.533Z",
   "apiSpend": {
     "months": [
       {
@@ -647,42 +647,42 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-17T14:10:09.058Z",
+        "collectedAt": "2026-12-17T20:10:10.533Z",
         "services": {
           "vercel": {
-            "totalCents": 7016,
+            "totalCents": 7140,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 6116
+                "cents": 6224
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 339
+                "cents": 342
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 284
+                "cents": 288
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 77
+                "cents": 79
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 65
+                "cents": 67
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 64
+                "cents": 66
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 26
+                "cents": 27
               },
               {
                 "name": "Function Invocations",
-                "cents": 16
+                "cents": 17
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
@@ -697,6 +697,10 @@
                 "cents": 3
               },
               {
+                "name": "Blob Advanced Operations",
+                "cents": 3
+              },
+              {
                 "name": "Image Optimization Cache Writes",
                 "cents": 2
               },
@@ -706,10 +710,6 @@
               },
               {
                 "name": "Runtime Cache Reads",
-                "cents": 2
-              },
-              {
-                "name": "Blob Advanced Operations",
                 "cents": 2
               },
               {
