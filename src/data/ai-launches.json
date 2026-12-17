@@ -1,19 +1,27 @@
 [
   {
+    "name": "Muse Video 2",
+    "org": "Meta",
+    "date": "2026-12-16",
+    "type": "model",
+    "summary": "Turn product photos or a rough clip into a video up to 30 seconds long with sound, then extend it or describe edits in plain words. It’s rolling out in the Muse app and available through Meta’s API, with output capped at 720p.",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features"
+  },
+  {
+    "name": "Gemini Live 1",
+    "org": "Google",
+    "date": "2026-12-16",
+    "type": "model",
+    "summary": "Build a voice agent that answers questions or takes bookings in more than 70 languages. You can prototype for free in the Gemini API, though Google may use free-tier data to improve its products. Paid audio costs about two cents a minute.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  },
+  {
     "name": "Lyria 4",
     "org": "Google",
     "date": "2026-12-15",
     "type": "model",
     "summary": "Upload a guitar riff or drum loop and turn it into a song up to five minutes long. You can then swap the drums or rewrite one line without redoing the rest. Try it in Google Flow Music or build with the Gemini API.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
-  },
-  {
-    "name": "PixVerse V7",
-    "org": "PixVerse",
-    "date": "2026-12-15",
-    "type": "model",
-    "summary": "Make a product video up to 60 seconds long with sound and multiple shots, using your own images, clips and audio as references. Type timestamps to place cuts and dialogue. It’s on the web, mobile and API, with the 60-second mode in beta.",
-    "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
   },
   {
     "name": "Claude widgets",
@@ -46,14 +54,6 @@
     "type": "model",
     "summary": "Upload a product demo to ChatGPT on Plus or Pro and ask where the voiceover gets ahead of the clicks. In Codex, persistent mode can spend hours building and testing a feature from one prompt.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
-  },
-  {
-    "name": "Unreal Engine 5.9",
-    "org": "Epic Games",
-    "date": "2026-12-10",
-    "type": "tool",
-    "summary": "Let Claude Code, Codex, Cursor or OpenCode edit Blueprints, build levels and test gameplay right inside the free engine. Experimental tools also generate concept art and 3D meshes from prompts and export games that run in a web browser.",
-    "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available"
   },
   {
     "name": "Ivy",
