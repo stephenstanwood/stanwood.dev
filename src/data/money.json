@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T20:10:10.533Z",
+  "lastUpdated": "2026-12-18T02:10:09.850Z",
   "apiSpend": {
     "months": [
       {
@@ -647,38 +647,38 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-17T20:10:10.533Z",
+        "collectedAt": "2026-12-18T02:10:09.850Z",
         "services": {
           "vercel": {
-            "totalCents": 7140,
+            "totalCents": 7333,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 6224
+                "cents": 6396
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 342
+                "cents": 345
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 288
+                "cents": 293
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 79
-              },
-              {
-                "name": "Fluid Active CPU",
-                "cents": 67
+                "cents": 85
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 66
+                "cents": 68
+              },
+              {
+                "name": "Fluid Active CPU",
+                "cents": 68
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 27
+                "cents": 28
               },
               {
                 "name": "Function Invocations",
@@ -686,7 +686,7 @@
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
-                "cents": 12
+                "cents": 13
               },
               {
                 "name": "Blob Simple Operations",
@@ -694,6 +694,14 @@
               },
               {
                 "name": "Image Optimization Transformation",
+                "cents": 3
+              },
+              {
+                "name": "Image Optimization Cache Reads",
+                "cents": 3
+              },
+              {
+                "name": "Runtime Cache Reads",
                 "cents": 3
               },
               {
@@ -705,14 +713,6 @@
                 "cents": 2
               },
               {
-                "name": "Image Optimization Cache Reads",
-                "cents": 2
-              },
-              {
-                "name": "Runtime Cache Reads",
-                "cents": 2
-              },
-              {
                 "name": "ISR Reads",
                 "cents": 1
               }
@@ -720,19 +720,19 @@
             "note": null
           },
           "anthropic": {
-            "totalCents": 4150,
+            "totalCents": 4403,
             "breakdown": [
               {
                 "name": "claude-sonnet-5-5",
-                "cents": 2139
+                "cents": 2240
               },
               {
                 "name": "claude-opus-5-5",
-                "cents": 1240
+                "cents": 1331
               },
               {
                 "name": "claude-fable-5-1",
-                "cents": 771
+                "cents": 832
               }
             ],
             "note": "computed from API key token usage; skipped unpriced Anthropic tokens"
