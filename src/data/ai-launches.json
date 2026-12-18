@@ -1,5 +1,13 @@
 [
   {
+    "name": "Mistral 5 Flash and Nano",
+    "org": "Mistral",
+    "date": "2026-12-17",
+    "type": "model",
+    "summary": "Build coding agents or document tools on open weights you can host yourself, or call them cheaply: Flash costs $0.21 per million input tokens and Nano half that. Both are previews on Mistral’s API and OpenRouter.",
+    "url": "https://mistral.ai/news/mistral-5/"
+  },
+  {
     "name": "Muse Video 2",
     "org": "Meta",
     "date": "2026-12-16",
@@ -54,13 +62,5 @@
     "type": "model",
     "summary": "Upload a product demo to ChatGPT on Plus or Pro and ask where the voiceover gets ahead of the clicks. In Codex, persistent mode can spend hours building and testing a feature from one prompt.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
-  },
-  {
-    "name": "Ivy",
-    "org": "FLORA",
-    "date": "2026-12-10",
-    "type": "tool",
-    "summary": "Turn a screenshot into an editable Figma file or a static design into an After Effects project with named layers. The free app requires an Apple silicon Mac running macOS 15 or later.",
-    "url": "https://flora.ai/blog/introducing-ivy"
   }
 ]
