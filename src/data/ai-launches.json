@@ -1,5 +1,29 @@
 [
   {
+    "name": "Muse Glimmer 1.5",
+    "org": "Meta",
+    "date": "2026-12-18",
+    "type": "model",
+    "summary": "Run a coding agent on your own Mac or PC, even offline, with no per-token bill. The 30B model also reads images and video, fits on a machine with 32 GB of RAM and is free to download under Apache 2.0.",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+  },
+  {
+    "name": "Gemini Helium",
+    "org": "Google",
+    "date": "2026-12-18",
+    "type": "model",
+    "summary": "Hand off bug fixes, multi-step debugging and document work without paying for a top-tier model. There’s a free tier in the Gemini API, though Google may use that data, and paid input costs $1.50 per million tokens.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+    "name": "Lovable mobile apps",
+    "org": "Lovable",
+    "date": "2026-12-17",
+    "type": "tool",
+    "summary": "Describe an iPhone and Android app, or convert your Lovable web app, then test it and prepare the store submission without a Mac. It’s in beta, and you’ll need your own Apple ($99 a year) or Google ($25 once) developer account to publish.",
+    "url": "https://lovable.dev/mobile-apps"
+  },
+  {
     "name": "Mistral 5 Flash and Nano",
     "org": "Mistral",
     "date": "2026-12-17",
@@ -30,30 +54,6 @@
     "type": "model",
     "summary": "Upload a guitar riff or drum loop and turn it into a song up to five minutes long. You can then swap the drums or rewrite one line without redoing the rest. Try it in Google Flow Music or build with the Gemini API.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
-  },
-  {
-    "name": "Claude widgets",
-    "org": "Anthropic",
-    "date": "2026-12-14",
-    "type": "tool",
-    "summary": "Describe a phone widget and put it on your home screen, like a launch countdown with the tasks left or a brief before your next meeting. It’s in beta on Pro, Max and Ultra, and needs iOS 26.4 or Android 12 or later.",
-    "url": "https://claude.com/resources/articles/make-widgets"
-  },
-  {
-    "name": "Skydive",
-    "org": "OpenAI",
-    "date": "2026-12-14",
-    "type": "tool",
-    "summary": "Talk your way through work on your Mac while ChatGPT clicks and types, or have it circle the right buttons as you learn an app. It needs a Pro plan and isn’t in the EEA, UK or Switzerland yet.",
-    "url": "https://openai.com/index/meet-skydive"
-  },
-  {
-    "name": "Gemini agent",
-    "org": "Google",
-    "date": "2026-12-14",
-    "type": "tool",
-    "summary": "Have it draft Gmail replies, flag urgent emails and call businesses to compare quotes. It’s free and rolling out over the coming days in the US, Canada, Australia and South Korea, though calling doesn’t work in South Korea.",
-    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
   },
   {
     "name": "GPT-6.3 Astra",
