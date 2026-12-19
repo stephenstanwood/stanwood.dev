@@ -2,11 +2,10 @@
 import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { installFixturePages, mockPrivateState } from './qa-app-fixtures.mjs';
+import { blockPosts, flagValue, HIDE_DEV_TOOLBAR, waitForIslands } from './lib/qa-browser.mjs';
 
 const origin = process.env.QA_ORIGIN || 'http://127.0.0.1:4325';
-const outputDir = process.argv.includes('--output')
-  ? process.argv[process.argv.indexOf('--output') + 1]
-  : 'docs/nicer/apps/evidence/interactions';
+const outputDir = flagValue('--output', 'docs/nicer/apps/evidence/interactions');
 await mkdir(outputDir, { recursive: true });
 // CLEANUP-FLAG: startup happens before the teardown guard, so a browser launch
 // failure leaves temporary fixture routes behind. A separate lifecycle change
@@ -14,9 +13,7 @@ await mkdir(outputDir, { recursive: true });
 const removeFixturePages = await installFixturePages();
 const browser = await chromium.launch({ headless: true });
 const results = [];
-const onlyWorkflows = process.argv.includes('--only')
-  ? process.argv[process.argv.indexOf('--only') + 1].split(',')
-  : null;
+const onlyWorkflows = flagValue('--only')?.split(',');
 
 async function runWorkflow(name, verify) {
   if (onlyWorkflows && !onlyWorkflows.includes(name)) return;
@@ -26,38 +23,15 @@ async function runWorkflow(name, verify) {
     hasTouch: name === 'aquarium',
     permissions: ['clipboard-read', 'clipboard-write'],
   });
-  await context.route('**/*', (route) => {
-    if (route.request().method() !== 'POST') return route.continue();
-    return route.fulfill({
-      status: 503,
-      json: { error: 'Synthetic service unavailable. Try again.' },
-    });
-  });
+  await blockPosts(context, 'Synthetic service unavailable. Try again.');
   await mockPrivateState(context);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   async function navigate(route) {
     await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        await page.waitForFunction(
-          () =>
-            !document.querySelector(
-              'astro-island[ssr][client="load"],astro-island[ssr][client="only"]',
-            ),
-          {},
-          { timeout: 10000 },
-        );
-        break;
-      } catch (error) {
-        if (attempt === 2) throw error;
-        await page.reload();
-      }
-    }
-    await page.addStyleTag({
-      content: 'astro-dev-toolbar{display:none!important}',
-    });
+    await waitForIslands(page, { timeout: 10000, reloadUntil: 'load' });
+    await page.addStyleTag({ content: HIDE_DEV_TOOLBAR });
   }
   try {
     await verify({ page, context, navigate });

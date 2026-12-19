@@ -1,6 +1,7 @@
 /** Warm all Campbell panels at desktop and both phone widths. No source writes. */
 import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { blockPosts } from './lib/qa-browser.mjs';
 const origin = process.env.QA_ORIGIN || 'http://127.0.0.1:4325';
 const output = 'docs/nicer/apps/evidence/senior-campbell';
 await mkdir(output, { recursive: true });
@@ -25,7 +26,7 @@ async function warm(page) {
 try {
   for (const width of [1440,390,320]) {
     const context = await browser.newContext({ viewport:{width,height:900}, reducedMotion:'reduce', hasTouch:width<500 });
-    await context.route('**/*', route => route.request().method()==='POST' ? route.fulfill({status:503,json:{error:'Test only'}}) : route.continue());
+    await blockPosts(context);
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

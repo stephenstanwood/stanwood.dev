@@ -1,16 +1,14 @@
 /** Bounded landscape, no-JS, print, metadata and local performance evidence. */
 import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import { loadEnv } from 'vite';
 import { installFixturePages, mockPrivateState } from './qa-app-fixtures.mjs';
+import { addMoneySession, blockPosts, flagValue, HIDE_DEV_TOOLBAR, routePath, waitForIslands } from './lib/qa-browser.mjs';
 
 const origin = process.env.QA_ORIGIN || 'http://127.0.0.1:4325';
-const args = process.argv.slice(2);
-const option = (key, fallback) => args.includes(key) ? args[args.indexOf(key) + 1] : fallback;
-const output = option('--output', 'docs/nicer/apps/evidence/senior-sweep');
-const modes = new Set(option('--modes', 'landscape,no-js,print').split(','));
-const routes = option('--routes', '/,swim,tldr,nearest-coffee,green-light,museum-label,redesign-rolodex,which-model,radar,ship-clock,wtwtw,mlb-gamerank,driverless,campbell,pixel-tide,pixel-aquarium,show-swipe,shop,tv,familyroom,money,qa-app-li,qa-app-lg,li-login,money-login,lg/login').split(',');
+const output = flagValue('--output', 'docs/nicer/apps/evidence/senior-sweep');
+const modes = new Set(flagValue('--modes', 'landscape,no-js,print').split(','));
+const routes = flagValue('--routes', '/,swim,tldr,nearest-coffee,green-light,museum-label,redesign-rolodex,which-model,radar,ship-clock,wtwtw,mlb-gamerank,driverless,campbell,pixel-tide,pixel-aquarium,show-swipe,shop,tv,familyroom,money,qa-app-li,qa-app-lg,li-login,money-login,lg/login').split(',');
 const noJSRoutes = ['/', 'swim', 'tldr', 'museum-label', 'which-model', 'driverless', 'campbell', 'money', 'qa-app-li', 'li-login', 'money-login', 'lg/login'].filter(route => routes.includes(route));
 const printRoutes = ['/', 'swim', 'driverless', 'campbell', 'money'].filter(route => routes.includes(route));
 const performanceRoutes = new Set(['/', 'swim', 'tldr', 'driverless', 'campbell']);
@@ -20,28 +18,20 @@ const env = loadEnv('development', process.cwd(), '');
 const browser = await chromium.launch({ headless: true });
 /** @type {any[]} */
 const results = [];
-const url = route => origin + (route === '/' ? '/' : `/${route}`);
+const url = route => origin + routePath(route);
 const file = route => route === '/' ? 'home' : route.replaceAll('/', '-');
 
 async function context(options) {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', ...options });
-  await ctx.route('**/*', r => r.request().method() === 'POST' ? r.fulfill({ status: 503, json: { error: 'Test only' } }) : r.continue());
+  await blockPosts(ctx);
   await mockPrivateState(ctx);
-  if (env.MONEY_PASSWORD) await ctx.addCookies([{ name: 'money_session', value: createHash('sha256').update(env.MONEY_PASSWORD).digest('hex'), url: origin }]);
+  await addMoneySession(ctx, env, origin);
   return ctx;
 }
 
 async function ready(page) {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      await page.waitForFunction(() => !document.querySelector('astro-island[ssr][client="load"],astro-island[ssr][client="only"]'), {}, { timeout: 8000 });
-      break;
-    } catch (e) {
-      if (attempt === 2) throw e;
-      await page.reload({ waitUntil: 'domcontentloaded' });
-    }
-  }
-  await page.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' });
+  await waitForIslands(page);
+  await page.addStyleTag({ content: HIDE_DEV_TOOLBAR });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 }

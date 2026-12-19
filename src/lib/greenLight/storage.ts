@@ -24,7 +24,6 @@ export function saveProfile(
   profile: TasteProfile,
   constraints: DietaryConstraints,
   quizAnswers: QuizAnswer[],
-  recentRestaurants: string[] = [],
 ): void {
   const existing = loadProfile();
   const now = new Date().toISOString();
@@ -33,11 +32,19 @@ export function saveProfile(
     profile,
     constraints,
     quizAnswers,
-    recentRestaurants: existing?.recentRestaurants ?? recentRestaurants,
+    recentRestaurants: existing?.recentRestaurants ?? [],
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
   };
   safeSet(LS_KEY, data);
+}
+
+/** Put a restaurant at the front of the recent list, dropping any earlier mention of it. */
+export function withRecentRestaurant(recent: string[], name: string): string[] {
+  const otherRestaurants = recent.filter(
+    (restaurant) => restaurant.toLowerCase() !== name.toLowerCase(),
+  );
+  return [name, ...otherRestaurants].slice(0, MAX_RECENT);
 }
 
 export function addRecentRestaurant(name: string): void {
@@ -45,13 +52,7 @@ export function addRecentRestaurant(name: string): void {
   if (!stored) return;
   const normalized = name.trim();
   if (!normalized) return;
-  const recent = [
-    normalized,
-    ...stored.recentRestaurants.filter(
-      (r) => r.toLowerCase() !== normalized.toLowerCase(),
-    ),
-  ].slice(0, MAX_RECENT);
-  stored.recentRestaurants = recent;
+  stored.recentRestaurants = withRecentRestaurant(stored.recentRestaurants, normalized);
   stored.updatedAt = new Date().toISOString();
   safeSet(LS_KEY, stored);
 }

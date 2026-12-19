@@ -22,12 +22,12 @@ export interface InternetVideo {
   default_language?: string;
 }
 
-export const INTERNET_MAX_AGE_DAYS = 14;
+const INTERNET_MAX_AGE_DAYS = 14;
 export const INTERNET_MAX_PER_SOURCE = 1;
-export const INTERNET_MAX_PER_TOPIC = 3;
-export const INTERNET_TOPIC_CAPS: Record<string, number> = { ai_practice: 4 };
-export const INTERNET_LONG_SECONDS = 60 * 60;
-export const INTERNET_MAX_LONG = 3;
+const INTERNET_MAX_PER_TOPIC = 3;
+const INTERNET_TOPIC_CAPS: Record<string, number> = { ai_practice: 4 };
+const INTERNET_LONG_SECONDS = 60 * 60;
+const INTERNET_MAX_LONG = 3;
 const INTERNET_MIN_RANK = 3;
 
 // The nightly builder (scripts/tv-queue/selection.py) applies these same
@@ -83,7 +83,7 @@ function titleTokens(title: string): Set<string> {
   return new Set(words.filter((word) => word.length > 2 && !TITLE_STOP_WORDS.has(word)));
 }
 
-export function similarTitles(firstTitle: string, secondTitle: string): boolean {
+function similarTitles(firstTitle: string, secondTitle: string): boolean {
   const firstTokens = titleTokens(firstTitle);
   const secondTokens = titleTokens(secondTitle);
   if (firstTokens.size === 0 || secondTokens.size === 0) return false;

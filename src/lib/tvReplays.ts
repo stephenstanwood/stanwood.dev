@@ -32,7 +32,7 @@ export interface ReplayCard {
 }
 export interface ReplayFeed { cards: ReplayCard[]; builtAt: string }
 
-export function involves(event: ESPNEvent, teams: string[]): boolean {
+function involves(event: ESPNEvent, teams: string[]): boolean {
   return competitorsOf(event).some(c => teams.includes(c.team?.abbreviation?.toUpperCase() ?? ""));
 }
 
