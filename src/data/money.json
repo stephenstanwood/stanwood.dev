@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T07:10:10.544Z",
+  "lastUpdated": "2026-12-19T14:10:09.646Z",
   "apiSpend": {
     "months": [
       {
@@ -647,34 +647,34 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-19T07:10:10.544Z",
+        "collectedAt": "2026-12-19T14:10:09.646Z",
         "services": {
           "vercel": {
-            "totalCents": 7776,
+            "totalCents": 7884,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 6752
+                "cents": 6844
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 364
+                "cents": 368
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 318
+                "cents": 322
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 94
+                "cents": 97
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 75
+                "cents": 77
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 75
+                "cents": 76
               },
               {
                 "name": "Runtime Cache Writes",
@@ -682,11 +682,11 @@
               },
               {
                 "name": "Function Invocations",
-                "cents": 19
+                "cents": 20
               },
               {
                 "name": "CDN Requests - Additional CPU Duration",
-                "cents": 14
+                "cents": 15
               },
               {
                 "name": "Blob Simple Operations",
@@ -757,10 +757,10 @@
   "subscriptions": [
     {
       "name": "Anthropic",
-      "cents": 22511,
+      "cents": 25019,
       "category": "ai",
       "url": "https://console.anthropic.com/settings/billing",
-      "note": "Mercury actual Dec 2026; 2 Mercury charges combined"
+      "note": "Mercury actual Dec 2026; 3 Mercury charges combined"
     },
     {
       "name": "Cursor",
