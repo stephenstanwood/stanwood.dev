@@ -33,7 +33,7 @@ const CLUBLG_WIDGET_URL =
   "https://go.mindbodyonline.com/book/widgets/schedules/view/5b42230c593/schedule";
 
 /** Bay Club's own dated listing; a tap on the class there opens its details. */
-export function courtsideListingUrl(date: string): string {
+function courtsideListingUrl(date: string): string {
   return `${COURTSIDE_SCHEDULE_URL}&d=${date}`;
 }
 

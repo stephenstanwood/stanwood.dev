@@ -14,6 +14,7 @@ import {
   loadProfile,
   saveProfile,
   addRecentRestaurant,
+  withRecentRestaurant,
   updateTasteProfile,
   clearProfile,
   defaultConstraints,
@@ -100,12 +101,7 @@ export default function GreenLight() {
       setRecommendResponse(data);
       setSelectedRec(null);
       addRecentRestaurant(restaurantName);
-      setRecentRestaurants((prev) => {
-        const filtered = prev.filter(
-          (r) => r.toLowerCase() !== restaurantName.toLowerCase(),
-        );
-        return [restaurantName, ...filtered].slice(0, 5);
-      });
+      setRecentRestaurants((prev) => withRecentRestaurant(prev, restaurantName));
       setView("picking");
     } catch {
       setError("Could not reach the server. Please try again.");

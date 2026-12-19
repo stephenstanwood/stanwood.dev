@@ -1,31 +1,31 @@
 /** Browser evidence for the app collection. Private captures stay in ignored evidence. */
 import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { createHash, createHmac } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import { loadEnv } from 'vite';
 import { installFixturePages, mockPrivateState } from './qa-app-fixtures.mjs';
+import { flagValue, HIDE_DEV_TOOLBAR, passwordCookie, routePath, waitForIslands } from './lib/qa-browser.mjs';
 
-const args = process.argv.slice(2);
-const option = (key, fallback) => args.includes(key) ? args[args.indexOf(key) + 1] : fallback;
-const phase = option('--phase', 'after');
-const origin = option('--origin', 'http://127.0.0.1:4325');
-const output = option('--output', `docs/nicer/apps/evidence/${phase}/website`);
-const routes = option('--routes', '/,swim,tldr,nearest-coffee,green-light,museum-label,redesign-rolodex,which-model,radar,ship-clock,wtwtw,mlb-gamerank,driverless,campbell,pixel-tide,pixel-aquarium,show-swipe,shop,tv,familyroom,money,li,lg').split(',');
-const widths = option('--widths', '375,768,1440').split(',').map(Number);
-const cleanupFixtures = args.includes('--fixtures') ? await installFixturePages() : async()=>{};
+const useFixtures = process.argv.includes('--fixtures');
+const phase = flagValue('--phase', 'after');
+const origin = flagValue('--origin', 'http://127.0.0.1:4325');
+const output = flagValue('--output', `docs/nicer/apps/evidence/${phase}/website`);
+const routes = flagValue('--routes', '/,swim,tldr,nearest-coffee,green-light,museum-label,redesign-rolodex,which-model,radar,ship-clock,wtwtw,mlb-gamerank,driverless,campbell,pixel-tide,pixel-aquarium,show-swipe,shop,tv,familyroom,money,li,lg').split(',');
+const widths = flagValue('--widths', '375,768,1440').split(',').map(Number);
+const cleanupFixtures = useFixtures ? await installFixturePages() : async()=>{};
 const env = loadEnv('development', process.cwd(), '');
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ reducedMotion: 'reduce' });
 const cookies = [];
 for (const [key, name] of [['MONEY_PASSWORD', 'money_session'], ['LI_PASSWORD', 'li_session']]) {
-  if (env[key]) cookies.push({ name, value: createHash('sha256').update(env[key]).digest('hex'), url: origin });
+  if (env[key]) cookies.push(passwordCookie(name, env[key], origin));
 }
 if (env.SCATOS_PASSWORD && env.SCATOS_SESSION_SECRET) {
   const payload = `stephen.${Math.floor(Date.now() / 1000) + 86400}`;
   cookies.push({ name: 'scatos_session', value: `${payload}.${createHmac('sha256', env.SCATOS_SESSION_SECRET).update(payload).digest('hex')}`, url: origin });
 }
 await context.addCookies(cookies);
-if (args.includes('--fixtures')) await mockPrivateState(context);
+if (useFixtures) await mockPrivateState(context);
 await mkdir(output, { recursive: true });
 const results = [];
 try {
@@ -35,16 +35,13 @@ try {
       await page.setViewportSize({ width, height: 900 });
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      const path = route === '/' ? '/' : `/${route}`;
+      const path = routePath(route);
       try {
         const response = await page.goto(`${origin}${path}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
         await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
-        for(let attempt=0;attempt<3;attempt++) {
-          try { await page.waitForFunction(()=>!document.querySelector('astro-island[ssr][client="load"],astro-island[ssr][client="only"]'),{},{timeout:8000});break; }
-          catch(e) { if(attempt===2)throw new Error('App island did not hydrate'); await page.reload({waitUntil:'domcontentloaded'}); }
-        }
+        await waitForIslands(page, { failureMessage: 'App island did not hydrate' });
         await page.waitForTimeout(1200);
-        await page.addStyleTag({content:'astro-dev-toolbar{display:none!important}'});
+        await page.addStyleTag({ content: HIDE_DEV_TOOLBAR });
         await page.evaluate(async () => {
           await document.fonts.ready;
           for (let y = 0; y < document.body.scrollHeight; y += 700) window.scrollTo(0, y);
