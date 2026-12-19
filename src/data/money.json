@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T14:10:09.646Z",
+  "lastUpdated": "2026-12-19T20:10:10.211Z",
   "apiSpend": {
     "months": [
       {
@@ -647,38 +647,38 @@
       },
       {
         "month": "2026-12",
-        "collectedAt": "2026-12-19T14:10:09.646Z",
+        "collectedAt": "2026-12-19T20:10:10.211Z",
         "services": {
           "vercel": {
-            "totalCents": 7884,
+            "totalCents": 8039,
             "breakdown": [
               {
                 "name": "Build CPU Minutes",
-                "cents": 6844
+                "cents": 6967
               },
               {
                 "name": "Blob Data Transfer",
-                "cents": 368
+                "cents": 379
               },
               {
                 "name": "Fast Origin Transfer",
-                "cents": 322
+                "cents": 336
               },
               {
                 "name": "Web Analytics Events",
-                "cents": 97
+                "cents": 100
               },
               {
                 "name": "Fluid Provisioned Memory",
-                "cents": 77
+                "cents": 78
               },
               {
                 "name": "Fluid Active CPU",
-                "cents": 76
+                "cents": 77
               },
               {
                 "name": "Runtime Cache Writes",
-                "cents": 43
+                "cents": 44
               },
               {
                 "name": "Function Invocations",
@@ -693,12 +693,12 @@
                 "cents": 5
               },
               {
-                "name": "Runtime Cache Reads",
+                "name": "Image Optimization Transformation",
                 "cents": 4
               },
               {
-                "name": "Image Optimization Transformation",
-                "cents": 3
+                "name": "Runtime Cache Reads",
+                "cents": 4
               },
               {
                 "name": "Image Optimization Cache Reads",
